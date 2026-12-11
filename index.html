@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pixels&amp;Co | Product and creative marketing studio for SaaS</title>
+    <meta
+      name="description"
+      content="Pixels&amp;Co designs and builds SaaS products, then the brand, website and campaigns that sell them. One senior team from first commit to launch."
+    />
+    <meta name="theme-color" content="#fdf8f1" />
+    <meta property="og:title" content="Pixels&amp;Co | Product and creative marketing studio for SaaS" />
+    <meta
+      property="og:description"
+      content="We build software and make people want it. Product design, SaaS development, brand, websites and launch campaigns."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script>
+      // Cover the page before first paint so the homepage never flashes ahead of the intro.
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var root = document.documentElement;
+        root.classList.add('intro-on', 'intro-hide-brand', 'intro-hide-content');
+        // If the intro script never starts, give the page back.
+        setTimeout(function () {
+          if (!root.classList.contains('intro-running')) {
+            root.classList.remove('intro-on', 'intro-hide-brand', 'intro-hide-content');
+          }
+        }, 4000);
+      })();
+    </script>
+    <!-- three.js for the 3D scenes and Lenis for smooth scrolling, from a CDN. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+          "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs"
+        }
+      }
+    </script>
+    <script src="assets/js/site.js" defer></script>
+    <script src="assets/js/gl.js" defer></script>
+    <script src="assets/js/intro.js" defer></script>
+  </head>
+  <body>
+    <!-- Gradients for the intro's tiles. Each uses its own cell's box. -->
+    <svg class="defs" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="pc-a" cx="1" cy=".5" r=".62" gradientTransform="translate(1 .5) scale(1 1.5) translate(-1 -.5)">
+          <stop offset="0" stop-color="#1747ff" />
+          <stop offset=".35" stop-color="#1747ff" stop-opacity=".72" />
+          <stop offset="1" stop-color="#1747ff" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="pc-c" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2cb9ff" />
+          <stop offset="1" stop-color="#0032ff" />
+        </linearGradient>
+        <linearGradient id="pc-f" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#c9ecff" />
+          <stop offset=".42" stop-color="#05b2ff" />
+          <stop offset="1" stop-color="#0a4dff" />
+        </linearGradient>
+        <linearGradient id="pc-g" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffffff" />
+          <stop offset=".3" stop-color="#ffffff" />
+          <stop offset="1" stop-color="#58a0ff" />
+        </linearGradient>
+        <radialGradient id="pc-h" cx="1" cy="1" r="1.3">
+          <stop offset="0" stop-color="#05050d" />
+          <stop offset=".42" stop-color="#001565" />
+          <stop offset=".95" stop-color="#0646ff" />
+        </radialGradient>
+        <linearGradient id="pc-i" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#a8ccff" />
+          <stop offset=".55" stop-color="#0a3cff" />
+          <stop offset="1" stop-color="#000000" />
+        </linearGradient>
+        <radialGradient id="pc-j" cx="0" cy=".5" r=".62" gradientTransform="translate(0 .5) scale(1 1.5) translate(0 -.5)">
+          <stop offset="0" stop-color="#2c6bff" />
+          <stop offset=".35" stop-color="#2c6bff" stop-opacity=".72" />
+          <stop offset="1" stop-color="#2c6bff" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+    </svg>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><i class="cursor__dot"></i><i class="cursor__ring"></i></div>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="Pixels&amp;Co, back to top">
+        <img class="brand-logo" src="assets/img/pixelsco-logo.png" width="784" height="192" alt="" />
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#work" data-reveal="1">Work</a>
+        <a href="#services" data-reveal="1">Services</a>
+        <a href="#process" data-reveal="1">Process</a>
+        <a href="#contact" data-reveal="1">Contact</a>
+      </nav>
+      <a class="btn btn--small nav__cta" href="#contact" data-reveal="2">Start a project</a>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-reveal="2">Menu</button>
+    </header>
+
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Mobile">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="#contact">Start a project</a>
+    </div>
+
+
+    <main id="main">
+      <section class="hero" id="top">
+        <!-- The logo mark as a 3D object, drawn by gl.js -->
+        <canvas class="hero__gl" aria-hidden="true" data-reveal="7"></canvas>
+        <div class="wrap hero__inner">
+          <h1 class="hero__title" data-reveal="3">We build software and make people want it.</h1>
+          <p class="hero__lede" data-reveal="4">
+            Pixels&amp;Co is a product and creative marketing studio for SaaS. We design and build the app, then the
+            brand, site and campaigns that sell it, all with one senior team.
+          </p>
+          <div class="hero__actions" data-reveal="5">
+            <a class="btn" href="#contact" data-magnetic>Start a project</a>
+            <a class="link" href="#work">See our work</a>
+          </div>
+        </div>
+        <p class="hero__scroll" aria-hidden="true" data-reveal="6"><span>Scroll</span><i></i></p>
+      </section>
+
+      <section class="band" aria-label="What we do">
+        <div class="band__track" aria-hidden="true">
+          <span>Product design</span><i></i><span>SaaS development</span><i></i><span>Brand identity</span><i></i>
+          <span>Marketing websites</span><i></i><span>Launch and growth</span><i></i>
+          <span>Product design</span><i></i><span>SaaS development</span><i></i><span>Brand identity</span><i></i>
+          <span>Marketing websites</span><i></i><span>Launch and growth</span><i></i>
+        </div>
+        <p class="sr-only">Product design, SaaS development, brand identity, marketing websites, launch and growth.</p>
+      </section>
+
+      <section class="services on-dark" id="services">
+        <!-- A wall of glass tiles, lit by the cursor, drawn by gl.js -->
+        <canvas class="services__gl" aria-hidden="true"></canvas>
+        <div class="wrap services__inner">
+          <header class="section-head">
+            <h2 class="rise">What we make</h2>
+            <p>
+              Product and marketing under one roof, run by the same people from kickoff to launch day. Start with one
+              service or hand us the whole thing.
+            </p>
+          </header>
+          <ul class="offer">
+            <li class="offer__item">
+              <h3 class="offer__name">Product design</h3>
+              <div class="offer__detail">
+                <p>Research, UX and interface design for SaaS apps, from the first flows to a full design system.</p>
+                <ul class="offer__list"><li>User research</li><li>Flows and prototypes</li><li>Interface design</li><li>Design systems</li></ul>
+                <p class="offer__time">4–8 weeks</p>
+              </div>
+            </li>
+            <li class="offer__item">
+              <h3 class="offer__name">SaaS development</h3>
+              <div class="offer__detail">
+                <p>Production web apps on a stack your future engineering team will be glad to inherit.</p>
+                <ul class="offer__list"><li>MVP builds</li><li>Next.js and Node</li><li>Auth, billing and roles</li><li>Dashboards and integrations</li></ul>
+                <p class="offer__time">8–16 weeks</p>
+              </div>
+            </li>
+            <li class="offer__item">
+              <h3 class="offer__name">Brand identity</h3>
+              <div class="offer__detail">
+                <p>Positioning, naming and a visual identity that holds up from the favicon to the billboard.</p>
+                <ul class="offer__list"><li>Positioning</li><li>Naming</li><li>Logo and type</li><li>Brand guidelines</li></ul>
+                <p class="offer__time">6–8 weeks</p>
+              </div>
+            </li>
+            <li class="offer__item">
+              <h3 class="offer__name">Marketing websites</h3>
+              <div class="offer__detail">
+                <p>Fast sites that explain the product in the first scroll, and that your team can edit without us.</p>
+                <ul class="offer__list"><li>Messaging and structure</li><li>Design and build</li><li>CMS setup</li><li>Analytics</li></ul>
+                <p class="offer__time">6–10 weeks</p>
+              </div>
+            </li>
+            <li class="offer__item">
+              <h3 class="offer__name">Launch and growth</h3>
+              <div class="offer__detail">
+                <p>Launch campaigns, then paid and organic programs that keep working long after launch day.</p>
+                <ul class="offer__list"><li>Launch campaigns</li><li>Paid social and search</li><li>Content and SEO</li><li>Lifecycle email</li></ul>
+                <p class="offer__time">Monthly</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="work on-dark" id="work">
+        <div class="wrap">
+          <header class="section-head">
+            <h2 class="rise">Selected work</h2>
+            <p>A few launches we’re proud of, each shipped by the same team that designed it.</p>
+          </header>
+        </div>
+
+        <!-- Placeholder projects and results: replace with real case studies before launch. -->
+        <div class="stack">
+          <article class="case" style="--tint-a: rgba(10, 77, 255, 0.55); --tint-b: #0a1636; --tint-c: rgba(44, 185, 255, 0.18)">
+            <div class="case__card">
+              <div class="case__info">
+                <p class="case__meta"><span>Fintech</span><span>2026</span></p>
+                <h3 class="case__name">Ledgerline</h3>
+                <p class="case__what">Finance operations for multi-entity companies.</p>
+                <ul class="case__tags"><li>Product redesign</li><li>Rebrand</li><li>Series B launch</li></ul>
+                <p class="case__stat"><b>2.4×</b><span>demo requests in the first quarter after launch</span></p>
+              </div>
+              <div class="case__shot">
+                <div class="ui ui--light">
+                  <div class="ui__bar"><i></i><i></i><i></i><span>app.ledgerline.com/cash</span></div>
+                  <div class="ledger">
+                    <aside class="ledger__side">
+                      <b class="ledger__logo"></b>
+                      <span class="is-on">Cash</span><span>Entities</span><span>Payables</span><span>Close</span><span>Reports</span>
+                    </aside>
+                    <div class="ledger__main">
+                      <div class="ledger__head"><h4>Consolidated cash</h4><span class="pill">Last 90 days</span></div>
+                      <div class="ledger__kpis">
+                        <div><small>Cash on hand</small><b>$48.2M</b><em class="up">+4.1% this month</em></div>
+                        <div><small>Net burn</small><b>$1.3M</b><em class="down">−8.6% vs plan</em></div>
+                        <div><small>Entities</small><b>14</b><em>across 3 regions</em></div>
+                      </div>
+                      <svg class="ledger__chart" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="ledger-fill" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#2c8bff" stop-opacity=".28" />
+                            <stop offset="1" stop-color="#2c8bff" stop-opacity="0" />
+                          </linearGradient>
+                        </defs>
+                        <path d="M0 27.5H400M0 55H400M0 82.5H400" stroke="#eef0f4" />
+                        <path d="M0 88C30 82 50 86 80 76S130 72 160 64 210 68 240 54 300 42 330 36 380 22 400 16V110H0Z" fill="url(#ledger-fill)" />
+                        <path d="M0 88C30 82 50 86 80 76S130 72 160 64 210 68 240 54 300 42 330 36 380 22 400 16" fill="none" stroke="#0a4dff" stroke-width="2" vector-effect="non-scaling-stroke" />
+                        <circle cx="330" cy="36" r="4" fill="#fff" stroke="#0a4dff" stroke-width="2" vector-effect="non-scaling-stroke" />
+                      </svg>
+                      <div class="ledger__table">
+                        <div class="row"><span>Entity</span><span>Region</span><span>Balance</span><span>Status</span></div>
+                        <div class="row"><span>Ledgerline Inc.</span><span>US</span><span>$21.4M</span><span class="status status--ok">Reconciled</span></div>
+                        <div class="row"><span>Ledgerline GmbH</span><span>DE</span><span>€9.8M</span><span class="status status--ok">Reconciled</span></div>
+                        <div class="row"><span>Ledgerline Ltd</span><span>UK</span><span>£6.1M</span><span class="status status--wait">In review</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <i class="ui__glare"></i>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case" style="--tint-a: rgba(143, 123, 255, 0.45); --tint-b: #140f2e; --tint-c: rgba(44, 185, 255, 0.14); --glow: rgba(143, 123, 255, 0.55)">
+            <div class="case__card">
+              <div class="case__info">
+                <p class="case__meta"><span>AI, customer support</span><span>2025</span></p>
+                <h3 class="case__name">Quillon</h3>
+                <p class="case__what">AI drafting for support teams.</p>
+                <ul class="case__tags"><li>MVP build</li><li>Naming</li><li>Product Hunt launch</li></ul>
+                <p class="case__stat"><b>4,100</b><span>sign-ups in launch week</span></p>
+              </div>
+              <div class="case__shot">
+                <div class="ui ui--dark" style="--glow: rgba(143, 123, 255, 0.55)">
+                  <div class="ui__bar"><i></i><i></i><i></i><span>app.quillon.ai/inbox</span></div>
+                  <div class="quill">
+                    <aside class="quill__list">
+                      <div class="quill__item is-on"><b class="avatar">MK</b><span><strong>Maria K.</strong><small>CSV export keeps spinning</small></span><time>2m</time></div>
+                      <div class="quill__item"><b class="avatar">TO</b><span><strong>Tom O.</strong><small>Add a seat to our plan</small></span><time>9m</time></div>
+                      <div class="quill__item"><b class="avatar">AS</b><span><strong>Aiko S.</strong><small>SSO with Okta</small></span><time>21m</time></div>
+                      <div class="quill__item"><b class="avatar">RB</b><span><strong>Rui B.</strong><small>Refund for March</small></span><time>1h</time></div>
+                      <div class="quill__item"><b class="avatar">LD</b><span><strong>Lena D.</strong><small>Webhook retries</small></span><time>2h</time></div>
+                    </aside>
+                    <div class="quill__thread">
+                      <div class="quill__msg">
+                        <b class="avatar">MK</b>
+                        <p>Hi! Since this morning the CSV export on the invoices page just spins. We need it for month-end today.</p>
+                      </div>
+                      <div class="quill__draft">
+                        <p class="quill__label"><i></i>Draft by Quillon <span>Matches your team’s tone</span></p>
+                        <p>Hi Maria, thanks for flagging it. We shipped a fix for the export queue at 10:14, so a refresh should do it. If it still spins, reply here and I’ll send the file over myself<span class="caret"></span></p>
+                        <div class="quill__actions"><span class="send">Send</span><span>Edit</span><span>Shorter</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <i class="ui__glare"></i>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case" style="--tint-a: rgba(18, 181, 173, 0.4); --tint-b: #06232a; --tint-c: rgba(10, 77, 255, 0.16); --glow: rgba(18, 181, 173, 0.5)">
+            <div class="case__card">
+              <div class="case__info">
+                <p class="case__meta"><span>Logistics</span><span>2025</span></p>
+                <h3 class="case__name">Dockyard</h3>
+                <p class="case__what">Shipping software for independent shops.</p>
+                <ul class="case__tags"><li>Marketing site</li><li>Lifecycle email</li></ul>
+                <p class="case__stat"><b>9→15%</b><span>trial-to-paid conversion</span></p>
+              </div>
+              <div class="case__shot">
+                <div class="ui ui--light" style="--glow: rgba(18, 181, 173, 0.5)">
+                  <div class="ui__bar"><i></i><i></i><i></i><span>dockyard.app/shipments</span></div>
+                  <div class="dock">
+                    <div class="dock__map">
+                      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <defs>
+                          <pattern id="dock-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#d6dee8" /></pattern>
+                          <linearGradient id="dock-route" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12b5ad" /><stop offset="1" stop-color="#0a4dff" /></linearGradient>
+                        </defs>
+                        <rect width="400" height="300" fill="url(#dock-dots)" />
+                        <path d="M40 40C120 20 170 70 220 60S330 30 380 70 360 170 300 190 180 250 120 230 20 160 40 40Z" fill="#e9eff5" />
+                        <path d="M70 80C140 70 190 150 240 160S300 210 330 230" fill="none" stroke="#c9d3df" stroke-width="2" stroke-dasharray="4 6" />
+                        <path d="M70 80C140 70 190 150 240 160" fill="none" stroke="url(#dock-route)" stroke-width="3" stroke-linecap="round" />
+                        <circle cx="70" cy="80" r="5" fill="#fff" stroke="#12b5ad" stroke-width="2.5" />
+                        <circle cx="330" cy="230" r="5" fill="#fff" stroke="#9aa6b5" stroke-width="2.5" />
+                        <circle cx="240" cy="160" r="14" fill="#12b5ad" opacity=".16" />
+                        <circle cx="240" cy="160" r="6" fill="#12b5ad" stroke="#fff" stroke-width="2" />
+                      </svg>
+                      <div class="dock__eta"><small>DY-20418</small><b>Arrives Thursday</b><span>On time, 62% of the way</span></div>
+                    </div>
+                    <div class="dock__list">
+                      <h4>Shipments</h4>
+                      <div class="dock__row"><i class="dot dot--go"></i><b>DY-20418</b><em>In transit</em><span>Rotterdam to Lyon</span><s style="--p: 0.62"></s></div>
+                      <div class="dock__row"><i class="dot dot--done"></i><b>DY-20391</b><em>Delivered</em><span>Leeds to Dublin</span><s style="--p: 1"></s></div>
+                      <div class="dock__row"><i class="dot dot--wait"></i><b>DY-20433</b><em>Label created</em><span>Porto to Madrid</span><s style="--p: 0.06"></s></div>
+                      <div class="dock__row"><i class="dot dot--go"></i><b>DY-20429</b><em>In transit</em><span>Ghent to Basel</span><s style="--p: 0.34"></s></div>
+                    </div>
+                  </div>
+                  <i class="ui__glare"></i>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case" style="--tint-a: rgba(116, 104, 255, 0.45); --tint-b: #0e0c26; --tint-c: rgba(44, 185, 255, 0.12)">
+            <div class="case__card">
+              <div class="case__info">
+                <p class="case__meta"><span>Health, employee benefits</span><span>2024</span></p>
+                <h3 class="case__name">Orra</h3>
+                <p class="case__what">Sleep coaching for employee benefits teams.</p>
+                <ul class="case__tags"><li>Web app</li><li>Brand system</li><li>Sales deck</li></ul>
+                <p class="case__stat"><b>−3 wks</b><span>off the average sales cycle</span></p>
+              </div>
+              <div class="case__shot">
+                <div class="phone">
+                  <div class="phone__screen">
+                    <p class="orra__date">Tuesday night</p>
+                    <div class="orra__ring">
+                      <svg viewBox="0 0 120 120" aria-hidden="true">
+                        <defs><linearGradient id="orra-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2cb9ff" /><stop offset="1" stop-color="#9f94ff" /></linearGradient></defs>
+                        <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9" />
+                        <circle cx="60" cy="60" r="50" fill="none" stroke="url(#orra-ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="44" />
+                      </svg>
+                      <div><b>86</b><small>Sleep score</small></div>
+                    </div>
+                    <div class="orra__stats">
+                      <div><b>7h 42m</b><small>Asleep</small></div>
+                      <div><b>23:10</b><small>Bedtime</small></div>
+                      <div><b>94%</b><small>Efficiency</small></div>
+                    </div>
+                    <div class="orra__week">
+                      <i style="--h: 0.62"></i><i style="--h: 0.74"></i><i style="--h: 0.58"></i><i style="--h: 0.81"></i><i style="--h: 0.69"></i><i style="--h: 0.77"></i><i style="--h: 0.86"></i>
+                    </div>
+                    <div class="orra__card"><b>Wind down at 22:30</b><small>Your team’s sleep challenge starts Monday</small></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="process" id="process">
+        <div class="wrap">
+          <header class="section-head process__head">
+            <h2 class="rise">How a project runs</h2>
+            <p>
+              Eleven weeks from the first call to launch day, with the same team throughout. Growth work carries on
+              monthly after that.
+            </p>
+          </header>
+
+          <!-- As the steps go by, the stage builds the logo mark tile by tile (gl.js) and counts the weeks (site.js). -->
+          <div class="build">
+            <div class="build__stage">
+              <canvas class="build__gl" aria-hidden="true"></canvas>
+              <p class="build__week" aria-hidden="true"><span>Week</span><b data-week>01</b></p>
+            </div>
+
+            <ol class="build__steps">
+              <li class="step is-active">
+                <p class="step__num">01</p>
+                <div class="step__body">
+                  <h3 class="step__name">Diagnose</h3>
+                  <p class="step__when">Weeks 1–2</p>
+                  <p class="step__text">We talk to your customers, read your funnel data and take apart the competitors your buyers compare you with.</p>
+                  <ul class="step__list"><li>Customer interviews</li><li>Funnel audit</li><li>Competitor teardown</li></ul>
+                </div>
+              </li>
+              <li class="step">
+                <p class="step__num">02</p>
+                <div class="step__body">
+                  <h3 class="step__name">Position</h3>
+                  <p class="step__when">Weeks 2–3</p>
+                  <p class="step__text">One sentence that says who it’s for and why it wins, tested with real prospects before anything is designed.</p>
+                  <ul class="step__list"><li>Positioning statement</li><li>Messaging</li><li>Prospect tests</li></ul>
+                </div>
+              </li>
+              <li class="step">
+                <p class="step__num">03</p>
+                <div class="step__body">
+                  <h3 class="step__name">Design and build</h3>
+                  <p class="step__when">Weeks 4–10</p>
+                  <p class="step__text">Product, identity, site and campaign assets, reviewed with you every Thursday. No big reveal, no surprises.</p>
+                  <ul class="step__list"><li>Weekly reviews</li><li>Design system</li><li>Production build</li></ul>
+                </div>
+              </li>
+              <li class="step">
+                <p class="step__num">04</p>
+                <div class="step__body">
+                  <h3 class="step__name">Launch</h3>
+                  <p class="step__when">Week 11</p>
+                  <p class="step__text">We run launch day alongside your team: assets, schedule, monitoring and fixes as they come up.</p>
+                  <ul class="step__list"><li>Launch plan</li><li>Live monitoring</li><li>Same-day fixes</li></ul>
+                </div>
+              </li>
+              <li class="step">
+                <p class="step__num">05</p>
+                <div class="step__body">
+                  <h3 class="step__name">Grow</h3>
+                  <p class="step__when">Week 12 onward</p>
+                  <p class="step__text">Monthly experiments on ads, pages and email, reported against pipeline rather than impressions.</p>
+                  <ul class="step__list"><li>Monthly experiments</li><li>Pipeline reporting</li></ul>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="voice">
+        <div class="wrap">
+          <figure>
+            <blockquote>
+              <p class="rise">
+                “They built the product, named it and launched it. Same team the whole way, which is why it all feels
+                like one thing.”
+              </p>
+            </blockquote>
+            <figcaption><i></i><b>Maya Okafor</b>co-founder of Quillon</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="cta on-dark" id="contact">
+        <div class="wrap">
+          <h2 class="cta__title rise">Have something to build or launch?</h2>
+          <div class="cta__body">
+            <p>
+              Tell us what you’re making and when it needs to ship. We reply within one working day with a rough plan and
+              a timeline.
+            </p>
+            <div class="cta__actions">
+              <a class="btn" href="mailto:hello@pixelsandco.com?subject=New%20project" data-magnetic>Start a project</a>
+              <a class="link" href="mailto:hello@pixelsandco.com">hello@pixelsandco.com</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <!-- The wordmark as blocks, traced from the logo's pixel font, drawn by gl.js -->
+      <canvas class="footer__gl" role="img" aria-label="Pixels&amp;Co"></canvas>
+      <div class="wrap">
+        <div class="footer__row">
+          <p class="footer__about">Product and creative marketing studio for SaaS.</p>
+          <nav class="footer__col" aria-label="Footer">
+            <p class="footer__label">Studio</p>
+            <a href="#work">Work</a>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <nav class="footer__col" aria-label="Social">
+            <p class="footer__label">Elsewhere</p>
+            <a href="#">LinkedIn</a>
+            <a href="#">Instagram</a>
+            <a href="#">Dribbble</a>
+          </nav>
+          <div class="footer__col">
+            <p class="footer__label">Say hello</p>
+            <a href="mailto:hello@pixelsandco.com">hello@pixelsandco.com</a>
+            <p class="footer__copy">© <span data-year>2026</span> Pixels&amp;Co</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Intro. Tiles are listed deepest first so every parent sits on top of the tiles hidden under it. -->
+    <div class="intro">
+      <div class="intro__stage" aria-hidden="true">
+        <div class="intro__fly">
+          <!-- Laid out to match assets/img/pixelsco-logo.png exactly, so it can land on the nav logo. -->
+          <div class="intro__lockup">
+            <img class="intro__word" src="assets/img/pixelsco-wordmark.png" width="581" height="192" alt="" />
+            <div class="intro__mark">
+              <div class="tile" data-tile="B" style="--c: 2; --r: 0">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none"><rect x="-.01" y="-.01" width="1.02" height="1.02" fill="#05050d" /></svg>
+              </div>
+              <div class="tile" data-tile="E" style="--c: 3; --r: 1">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none"><rect x="-.01" y="-.01" width="1.02" height="1.02" fill="#05050d" /></svg>
+              </div>
+              <div class="tile" data-tile="I" style="--c: 0; --r: 3">
+                <svg class="tile__round" viewBox="0 0 1 1" preserveAspectRatio="none"><rect x="-.01" y="-.01" width="1.02" height="1.02" fill="url(#pc-i)" /></svg>
+              </div>
+              <div class="tile" data-tile="A" style="--c: 1; --r: 0">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none"><rect width="1" height="1" fill="url(#pc-a)" /></svg>
+                <i class="tile__solid" style="--fill: #1747ff"></i>
+              </div>
+              <div class="tile" data-tile="D" style="--c: 2; --r: 1">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none"><rect x="-.01" y="-.01" width="1.02" height="1.02" fill="#ffffff" /></svg>
+              </div>
+              <div class="tile" data-tile="F" style="--c: 0; --r: 2">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none"><rect x="-.01" y="-.01" width="1.02" height="1.02" fill="url(#pc-f)" /></svg>
+              </div>
+              <div class="tile" data-tile="J" style="--c: 1; --r: 3">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none"><rect width="1" height="1" fill="url(#pc-j)" /></svg>
+                <i class="tile__solid" style="--fill: #2c6bff"></i>
+              </div>
+              <div class="tile" data-tile="C" style="--c: 1; --r: 1">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none"><rect x="-.01" y="-.01" width="1.02" height="1.02" fill="url(#pc-c)" /></svg>
+              </div>
+              <div class="tile" data-tile="H" style="--c: 2; --r: 2">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none"><rect x="-.01" y="-.01" width="1.02" height="1.02" fill="url(#pc-h)" /></svg>
+              </div>
+              <div class="tile" data-tile="G" style="--c: 1; --r: 2">
+                <svg viewBox="0 0 1 1" preserveAspectRatio="none"><rect x="-.01" y="-.01" width="1.02" height="1.02" fill="url(#pc-g)" /></svg>
+                <i class="tile__ink"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <canvas class="wall" aria-hidden="true" hidden></canvas>
+      <div class="gate">
+        <button type="button" class="gate__start" aria-describedby="gate-sound"><span>Click to start</span></button>
+        <p class="gate__sound" id="gate-sound">
+          <svg class="gate__icon" viewBox="0 0 10 9" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+            <rect x="0" y="3" width="2" height="3" />
+            <rect x="2" y="2" width="1" height="5" />
+            <rect x="3" y="1" width="1" height="7" />
+            <rect x="4" y="0" width="1" height="9" />
+            <rect class="gate__wave" x="6" y="3" width="1" height="3" />
+            <rect class="gate__wave gate__wave--far" x="8" y="1" width="1" height="2" />
+            <rect class="gate__wave gate__wave--far" x="9" y="3" width="1" height="3" />
+            <rect class="gate__wave gate__wave--far" x="8" y="6" width="1" height="2" />
+          </svg>
+          Sound on
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
