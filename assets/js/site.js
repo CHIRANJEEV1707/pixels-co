@@ -1,7 +1,8 @@
 /*
  * Page behaviour outside the intro: smooth scrolling, headings that rise into
  * view, the marquee band, the stacking case studies with their tilting product
- * screens, the process steps, magnetic buttons and the pixel cursor.
+ * screens and their live demos, the process steps, the video testimonials,
+ * magnetic buttons and the pixel cursor.
  * Everything waits for the intro to hand the page over.
  */
 (function () {
@@ -137,7 +138,7 @@
 
     // Screens lean toward the cursor and catch the light.
     document.querySelectorAll('.case__shot').forEach((shot) => {
-      const screen = shot.firstElementChild;
+      const screen = shot.querySelector('.ui, .phone');
       const glare = screen.querySelector('.ui__glare');
       shot.addEventListener('pointermove', (e) => {
         const r = shot.getBoundingClientRect();
@@ -217,6 +218,166 @@
     if (document.fonts) document.fonts.ready.then(measure);
   }
 
+  /*
+   * Live demos. Each case study opens its product (demos/*.html) in a window
+   * that grows out of the card's screen. Larger screens get the desktop app
+   * with a switch to a phone; phones get the demo full screen, so it shows
+   * its phone layout. The demo reports its address and asks to close on Escape.
+   */
+  const DEMOS = {
+    ledgerline: { name: 'Ledgerline', host: 'app.ledgerline.com', bg: '#ffffff', chrome: '#f6f7f9', status: '#ffffff', ink: '#14141c', accent: '#0a4dff', glow: 'rgba(10, 77, 255, 0.55)' },
+    quillon: { name: 'Quillon', host: 'app.quillon.ai', bg: '#0f1016', chrome: '#16171f', status: '#13141c', ink: '#e9e9f0', accent: '#8f7bff', glow: 'rgba(143, 123, 255, 0.55)' },
+    dockyard: { name: 'Dockyard', host: 'dockyard.app', bg: '#ffffff', chrome: '#f6f7f9', status: '#ffffff', ink: '#14141c', accent: '#12b5ad', glow: 'rgba(18, 181, 173, 0.5)' },
+    orra: { name: 'Orra', host: 'app.orra.health', bg: '#0d0c1d', chrome: '#151330', status: '#1b1840', ink: '#ecebff', accent: '#9f94ff', glow: 'rgba(116, 104, 255, 0.6)' },
+  };
+  const PHONE = { w: 414, h: 868 };
+
+  function initDemos() {
+    const dialog = document.querySelector('.demo');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    const win = dialog.querySelector('.demo__window');
+    const frame = dialog.querySelector('.demo__frame');
+    const stage = dialog.querySelector('.demo__stage');
+    const top = dialog.querySelector('.demo__top');
+    const url = dialog.querySelector('[data-demo-url]');
+    const full = window.matchMedia('(max-width: 760px)');
+    let current = null;
+    let source = null;
+    let trigger = null;
+    let closing = false;
+
+    // The phone view keeps its true size and scales down to fit the stage.
+    const fitPhone = () => {
+      const r = stage.getBoundingClientRect();
+      const cs = getComputedStyle(stage);
+      const w = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const h = r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      dialog.style.setProperty('--k', String(clamp(Math.min(h / PHONE.h, w / PHONE.w), 0.3, 1)));
+    };
+
+    const setView = (view) => {
+      dialog.dataset.view = view;
+      dialog.querySelectorAll('[data-demo-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.demoView === view)));
+      fitPhone();
+    };
+
+    const flipFrom = (el) => {
+      const from = el && el.getBoundingClientRect();
+      const to = win.getBoundingClientRect();
+      if (!from || !from.width || !to.width) return null;
+      return `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`;
+    };
+
+    function open(key, shotEl, button) {
+      const d = DEMOS[key];
+      if (!d || dialog.open) return;
+      current = key;
+      source = shotEl;
+      trigger = button;
+      closing = false;
+      const vars = { '--demo-bg': d.bg, '--demo-chrome': d.chrome, '--demo-status': d.status, '--demo-status-ink': d.ink, '--demo-accent': d.accent, '--demo-glow': d.glow };
+      Object.entries(vars).forEach(([k, v]) => dialog.style.setProperty(k, v));
+      dialog.querySelector('#demo-name').textContent = d.name;
+      url.textContent = d.host;
+      frame.title = `${d.name} demo`;
+      dialog.classList.remove('is-ready', 'is-closing');
+
+      let loaded = false;
+      let opened = false;
+      const reveal = () => loaded && opened && dialog.classList.add('is-ready');
+      frame.onload = () => {
+        if (frame.getAttribute('src') === 'about:blank') return;
+        loaded = true;
+        reveal();
+      };
+      frame.src = `demos/${key}.html`;
+
+      setView(full.matches ? 'phone' : 'desktop');
+      dialog.showModal();
+      root.classList.add('demo-open');
+      if (lenis) lenis.stop();
+      fitPhone();
+
+      const start = !reduced && flipFrom(source);
+      if (start) {
+        const grow = win.animate([{ transform: start, opacity: 0.35 }, { transform: 'none', opacity: 1 }], { duration: 760, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+        top.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 220, easing: 'ease-out', fill: 'backwards' });
+        grow.finished.then(() => ((opened = true), reveal()));
+      } else {
+        opened = true;
+        reveal();
+      }
+    }
+
+    function close() {
+      if (!dialog.open || closing) return;
+      closing = true;
+      dialog.classList.add('is-closing');
+      // Shrink back into the card's screen if it is still in view, otherwise fade.
+      const r = source && source.getBoundingClientRect();
+      const visible = r && r.bottom > 0 && r.top < window.innerHeight;
+      const end = !reduced && visible && flipFrom(source);
+      const anim = end
+        ? win.animate([{ transform: 'none', opacity: 1 }, { transform: end, opacity: 0 }], { duration: 460, easing: 'cubic-bezier(0.7, 0, 0.84, 0)', fill: 'forwards' })
+        : win.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(0.98)' }], { duration: reduced ? 1 : 260, fill: 'forwards' });
+      top.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
+      anim.finished.then(() => dialog.close());
+    }
+
+    // Runs however the dialog closes, including a second Escape that skips the animation.
+    dialog.addEventListener('close', () => {
+      win.getAnimations().forEach((a) => a.cancel());
+      top.getAnimations().forEach((a) => a.cancel());
+      dialog.classList.remove('is-ready', 'is-closing');
+      frame.onload = null;
+      frame.src = 'about:blank';
+      root.classList.remove('demo-open');
+      if (lenis) lenis.start();
+      if (trigger) trigger.focus({ preventScroll: true });
+      current = null;
+      closing = false;
+    });
+
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      close();
+    });
+    dialog.querySelector('[data-demo-close]').addEventListener('click', close);
+    // A click on the dark backdrop around the window closes it.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog || e.target === stage) close();
+    });
+
+    dialog.querySelectorAll('[data-demo-view]').forEach((b) =>
+      b.addEventListener('click', () => {
+        if (dialog.dataset.view === b.dataset.demoView) return;
+        setView(b.dataset.demoView);
+        if (!reduced) win.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+      })
+    );
+
+    window.addEventListener('resize', () => {
+      if (!dialog.open) return;
+      if (full.matches && dialog.dataset.view !== 'phone') setView('phone');
+      fitPhone();
+    });
+
+    window.addEventListener('message', (e) => {
+      if (e.source !== frame.contentWindow || !e.data || e.data.source !== 'pixels-demo' || !current) return;
+      if (e.data.action === 'close') close();
+      if (e.data.action === 'route' && typeof e.data.path === 'string') url.textContent = DEMOS[current].host + e.data.path;
+    });
+
+    document.querySelectorAll('[data-demo]').forEach((el) => {
+      if (el.closest('.demo')) return;
+      el.addEventListener('click', () => {
+        const card = el.closest('.case');
+        const shot = card && card.querySelector('[data-demo-shot]');
+        open(el.dataset.demo, (shot && shot.querySelector('.ui, .phone')) || el, el.matches('button') ? el : card.querySelector('.case__try'));
+      });
+    });
+  }
+
   /* Buttons that lean toward the cursor */
 
   function initMagnets() {
@@ -256,7 +417,7 @@
       { passive: true }
     );
     document.addEventListener('pointerover', (e) => {
-      el.classList.toggle('is-link', !!e.target.closest('a, button, [data-magnetic]'));
+      el.classList.toggle('is-link', !!e.target.closest('a, button, [data-magnetic], [data-demo]'));
     });
     const tick = () => {
       rx = ease(rx, x, 0.2);
@@ -307,6 +468,156 @@
     });
   }
 
+  /* Video testimonials: a muted preview on hover, the full video in a player on click */
+
+  // "16/9" or "0.8" as a width-over-height number.
+  const ratioOf = (value, fallback) => {
+    const [a, b] = String(value || '').split('/').map(Number);
+    return a > 0 && b > 0 ? a / b : a > 0 ? a : fallback;
+  };
+
+  function initReels() {
+    const cards = document.querySelectorAll('[data-reel]');
+    if (!cards.length) return;
+
+    // Previews only where there is a mouse to hover with.
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    cards.forEach((card) => {
+      const video = card.querySelector('.reel-card__preview');
+      if (!video) return;
+      let raf = 0;
+      let rewind = 0;
+      const track = () => {
+        if (video.duration) card.style.setProperty('--p', String(video.currentTime / video.duration));
+        raf = requestAnimationFrame(track);
+      };
+      video.addEventListener('playing', () => card.classList.add('is-previewing'));
+      card.addEventListener('pointerenter', () => {
+        if (!canHover.matches || reduced) return;
+        clearTimeout(rewind);
+        cancelAnimationFrame(raf);
+        video.play().then(track, () => {});
+      });
+      card.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(raf);
+        card.classList.remove('is-previewing');
+        video.pause();
+        // Back to the start once the poster has faded in over it.
+        rewind = setTimeout(() => {
+          video.currentTime = 0;
+          card.style.setProperty('--p', '0');
+        }, 400);
+      });
+    });
+
+    const dialog = document.querySelector('.reel');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    const media = dialog.querySelector('[data-reel-media]');
+    const bar = dialog.querySelector('.reel__bar');
+    let trigger = null;
+    let closing = false;
+
+    // The player for a card: a video file, or a YouTube or Vimeo embed.
+    const build = (card) => {
+      const d = card.dataset;
+      const title = `${d.name || 'Client'} video testimonial`;
+      if (d.youtube || d.vimeo) {
+        const frame = document.createElement('iframe');
+        frame.src = d.youtube
+          ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(d.youtube)}?autoplay=1&rel=0&playsinline=1`
+          : `https://player.vimeo.com/video/${encodeURIComponent(d.vimeo)}?autoplay=1&dnt=1`;
+        frame.title = title;
+        frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        return { el: frame, ratio: ratioOf(d.ratio, 16 / 9) };
+      }
+      const video = document.createElement('video');
+      const poster = card.querySelector('.reel-card__poster');
+      video.src = d.src;
+      if (poster) video.poster = poster.currentSrc || poster.src;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.setAttribute('aria-label', title);
+      // Fit the player to the file's own shape once it is known.
+      video.addEventListener('loadedmetadata', () => {
+        if (!d.ratio && video.videoWidth) dialog.style.setProperty('--r', String(video.videoWidth / video.videoHeight));
+      });
+      return { el: video, ratio: ratioOf(d.ratio, 4 / 5) };
+    };
+
+    const flipTo = (el) => {
+      const from = el && el.getBoundingClientRect();
+      const to = media.getBoundingClientRect();
+      if (!from || !from.width || !to.width) return null;
+      return `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`;
+    };
+
+    function open(card) {
+      if (dialog.open) return;
+      trigger = card;
+      closing = false;
+      const preview = card.querySelector('.reel-card__preview');
+      if (preview) preview.pause();
+      const { el, ratio } = build(card);
+      dialog.style.setProperty('--r', String(ratio));
+      dialog.querySelector('#reel-name').textContent = card.dataset.name || '';
+      dialog.querySelector('[data-reel-role]').textContent = card.dataset.role || '';
+      media.replaceChildren(el);
+      dialog.classList.remove('is-closing');
+      dialog.showModal();
+      root.classList.add('reel-open');
+      if (lenis) lenis.stop();
+
+      // Grow out of the card that was clicked.
+      const start = !reduced && flipTo(card);
+      if (start) {
+        media.animate([{ transform: start }, { transform: 'none' }], { duration: 680, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+        bar.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 280, easing: 'ease-out', fill: 'backwards' });
+      }
+    }
+
+    function close() {
+      if (!dialog.open || closing) return;
+      closing = true;
+      dialog.classList.add('is-closing');
+      const playing = media.querySelector('video');
+      if (playing) playing.pause();
+      // Shrink back into the card if it is still on screen, otherwise fade.
+      const r = trigger && trigger.getBoundingClientRect();
+      const visible = r && r.bottom > 0 && r.top < window.innerHeight;
+      const end = !reduced && visible && flipTo(trigger);
+      const anim = end
+        ? media.animate([{ transform: 'none', opacity: 1 }, { transform: end, opacity: 1, offset: 0.8 }, { transform: end, opacity: 0 }], { duration: 480, easing: 'cubic-bezier(0.7, 0, 0.84, 0)', fill: 'forwards' })
+        : media.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(0.98)' }], { duration: reduced ? 1 : 260, fill: 'forwards' });
+      bar.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
+      anim.finished.then(() => dialog.close());
+    }
+
+    // Runs however the dialog closes. Removing the player stops the sound.
+    dialog.addEventListener('close', () => {
+      media.getAnimations().forEach((a) => a.cancel());
+      bar.getAnimations().forEach((a) => a.cancel());
+      media.replaceChildren();
+      dialog.classList.remove('is-closing');
+      root.classList.remove('reel-open');
+      if (lenis) lenis.start();
+      if (trigger) trigger.focus({ preventScroll: true });
+      closing = false;
+    });
+
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      close();
+    });
+    dialog.querySelector('[data-reel-close]').addEventListener('click', close);
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) close();
+    });
+    cards.forEach((card) => card.addEventListener('click', () => open(card)));
+  }
+
   /* Wiring */
 
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -315,6 +626,8 @@
   initBand();
   initWork();
   initBuild();
+  initDemos();
+  initReels();
   initMagnets();
   afterIntro(() => {
     initScroll();

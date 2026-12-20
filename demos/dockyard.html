@@ -1,0 +1,1483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Dockyard demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo.css" />
+  <style>
+    :root {
+      --teal: #12b5ad;
+      --teal-deep: #0b8f89;
+      --teal-soft: #e3f7f5;
+      --blue: #0a4dff;
+      --ink: #14141c;
+      --muted: #5f6472;
+      --faint: #8a8f9c;
+      --line: #eceef3;
+      --map: #f2f5f8;
+      --ok: #0f8a57;
+      --ok-bg: #e6f7ef;
+      --focus: #12b5ad;
+    }
+
+    body {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 400px minmax(0, 1fr);
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* Side panel */
+    .panel {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .panel__head {
+      display: grid;
+      gap: 14px;
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brandrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .mark {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #12b5ad, #0a4dff);
+    }
+
+    .mark::after {
+      content: "";
+      position: absolute;
+      inset: 6px 5px 7px;
+      border: 2px solid #ffffff;
+      border-top: 0;
+      border-radius: 0 0 4px 4px;
+    }
+
+    .shop {
+      color: var(--faint);
+      font-size: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #2a2a36;
+    }
+
+    .btn--teal {
+      background: var(--teal);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -8px rgba(18, 181, 173, 0.9);
+    }
+
+    .btn--teal:hover:not(:disabled) {
+      background: var(--teal-deep);
+    }
+
+    .btn--ghost {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px #dfe2e9;
+    }
+
+    .btn--ghost:hover:not(:disabled) {
+      background: #f6f7f9;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+    }
+
+    .btn svg,
+    .ico {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brandrow .btn {
+      margin-left: auto;
+    }
+
+    .search {
+      position: relative;
+    }
+
+    .search svg {
+      position: absolute;
+      top: 50%;
+      left: 11px;
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: var(--faint);
+      stroke-width: 2;
+      stroke-linecap: round;
+      transform: translateY(-50%);
+    }
+
+    .search input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px 0 34px;
+      border: 1px solid #dfe2e9;
+      border-radius: 9px;
+      background: #ffffff;
+    }
+
+    .search input:focus {
+      border-color: var(--teal);
+      outline: 3px solid rgba(18, 181, 173, 0.18);
+      outline-offset: 0;
+    }
+
+    .chips {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .chip {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 9px;
+      border: 1px solid #dfe2e9;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .chip span {
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .chip[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .chip[aria-pressed="true"] span {
+      color: #b9bccb;
+    }
+
+    .list {
+      flex: 1;
+      display: grid;
+      align-content: start;
+      gap: 8px;
+      padding: 12px 12px 20px;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 10px minmax(0, 1fr) auto;
+      gap: 3px 10px;
+      align-items: center;
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-align: left;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .row:hover {
+      border-color: #d6dae3;
+    }
+
+    .row[aria-current="true"] {
+      border-color: var(--teal);
+      background: #f6fcfb;
+      box-shadow: 0 0 0 3px rgba(18, 181, 173, 0.14);
+    }
+
+    .row.is-new {
+      animation: pop 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+      }
+    }
+
+    .row b {
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .row em {
+      color: var(--faint);
+      font-size: 12px;
+      font-style: normal;
+      text-align: right;
+    }
+
+    .row .route {
+      grid-column: 2;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .row .eta {
+      color: var(--muted);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .bar {
+      grid-column: 1 / -1;
+      height: 4px;
+      margin-top: 6px;
+      overflow: hidden;
+      border-radius: 4px;
+      background: var(--line);
+    }
+
+    .bar i {
+      display: block;
+      width: calc(var(--p) * 100%);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #12b5ad, #0a4dff);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .dot--transit,
+    .dot--out {
+      background: var(--teal);
+      box-shadow: 0 0 0 3px rgba(18, 181, 173, 0.2);
+    }
+
+    .dot--done {
+      background: var(--ok);
+    }
+
+    .dot--label {
+      background: #c4c9d4;
+    }
+
+    .empty {
+      padding: 32px 12px;
+      color: var(--faint);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* Map */
+    .map {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      background-color: var(--map);
+      background-image: radial-gradient(#d3dbe5 1.1px, transparent 1.2px);
+      background-size: 14px 14px;
+    }
+
+    .map svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .map text {
+      font-family: inherit;
+    }
+
+    .overview {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 2;
+      box-shadow: 0 6px 18px -8px rgba(10, 30, 60, 0.35);
+    }
+
+    .legend {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      display: flex;
+      gap: 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--muted);
+      font-size: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .legend span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Shipment detail, over the map */
+    .detail {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      z-index: 3;
+      display: grid;
+      gap: 14px;
+      width: 380px;
+      max-height: calc(100% - 32px);
+      padding: 18px;
+      overflow: auto;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 24px 60px -24px rgba(10, 30, 60, 0.45), 0 0 0 1px rgba(10, 30, 60, 0.04);
+      animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+    }
+
+    .detail__top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .detail__top small {
+      display: block;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .detail__top h2 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .x {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 32px;
+      height: 32px;
+      margin: -4px -6px 0 auto;
+      border-radius: 8px;
+      color: var(--muted);
+    }
+
+    .x:hover {
+      background: #f3f4f7;
+    }
+
+    .x svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal-deep);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .status--done {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .status--label {
+      background: #eef0f4;
+      color: var(--muted);
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .facts div {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: #f6f7f9;
+    }
+
+    .facts small {
+      display: block;
+      color: var(--faint);
+      font-size: 11px;
+    }
+
+    .facts b {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .timeline {
+      display: grid;
+    }
+
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr) auto;
+      gap: 10px;
+      padding-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .step:last-child {
+      padding-bottom: 0;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      bottom: -2px;
+      left: 8px;
+      width: 2px;
+      background: var(--line);
+    }
+
+    .step:last-child::before {
+      display: none;
+    }
+
+    .step.is-done::before {
+      background: var(--teal);
+    }
+
+    .step i {
+      position: relative;
+      z-index: 1;
+      width: 10px;
+      height: 10px;
+      margin: 4px;
+      border: 2px solid #c9ceda;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .step.is-done i {
+      border-color: var(--teal);
+      background: var(--teal);
+    }
+
+    .step.is-now i {
+      box-shadow: 0 0 0 4px rgba(18, 181, 173, 0.22);
+    }
+
+    .step span {
+      color: var(--faint);
+    }
+
+    .step.is-done span {
+      color: var(--ink);
+    }
+
+    .step time {
+      color: var(--faint);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .detail__actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .detail__actions .btn {
+      flex: 1;
+    }
+
+    /* Dialogs */
+    .dlg {
+      width: 520px;
+      border-radius: 18px;
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 30px 80px -20px rgba(10, 30, 60, 0.45);
+    }
+
+    .dlg form,
+    .dlg__body {
+      display: grid;
+      gap: 16px;
+      padding: 20px;
+    }
+
+    .dlg__head {
+      display: flex;
+      align-items: center;
+    }
+
+    .dlg__head h2 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .label {
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .orders,
+    .services {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2px 12px;
+      align-items: center;
+      padding: 11px 14px;
+      border: 1px solid #dfe2e9;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .opt input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .opt:has(input:checked) {
+      border-color: var(--teal);
+      background: #f6fcfb;
+      box-shadow: 0 0 0 3px rgba(18, 181, 173, 0.14);
+    }
+
+    .opt:has(input:focus-visible) {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+
+    .opt b {
+      font-weight: 500;
+    }
+
+    .opt small {
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .opt .price {
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      text-align: right;
+    }
+
+    .opt .price b {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .opt .price s {
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .flag {
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--teal-soft);
+      color: var(--teal-deep);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .from {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .from select {
+      height: 40px;
+      padding: 0 10px;
+      border: 1px solid #dfe2e9;
+      border-radius: 9px;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .saving {
+      color: var(--teal-deep);
+      font-size: 13px;
+    }
+
+    .dlg__foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .dlg .empty {
+      padding: 18px;
+      border: 1px dashed #dfe2e9;
+      border-radius: 12px;
+    }
+
+    /* The printable label */
+    .labelcard {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .labelcard__row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed #c9ceda;
+    }
+
+    .labelcard small {
+      display: block;
+      color: var(--faint);
+      font-size: 11px;
+    }
+
+    .labelcard b {
+      font-size: 15px;
+    }
+
+    .barcode {
+      height: 64px;
+    }
+
+    .labelcard__id {
+      font: 600 15px/1 ui-monospace, Menlo, monospace;
+      letter-spacing: 0.2em;
+      text-align: center;
+    }
+
+    @media (max-width: 1000px) {
+      .app {
+        grid-template-columns: 320px minmax(0, 1fr);
+      }
+
+      .detail {
+        width: min(360px, calc(100% - 32px));
+      }
+
+      .legend {
+        display: none;
+      }
+    }
+
+    /* Phones: map on top, list below, details in a sheet */
+    @media (max-width: 720px) {
+      .app {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .panel {
+        order: 2;
+        flex: 1;
+        border-right: 0;
+      }
+
+      .map {
+        order: 1;
+        flex: none;
+        height: 34vh;
+        height: 34dvh;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .panel__head {
+        gap: 12px;
+        padding: 12px 14px 10px;
+      }
+
+      .apptop {
+        order: 0;
+      }
+
+      .brandrow {
+        display: none;
+      }
+
+      .apptop {
+        display: flex !important;
+      }
+
+      .list {
+        padding: 10px 12px calc(20px + env(safe-area-inset-bottom));
+      }
+
+      .legend {
+        display: none;
+      }
+
+      .overview {
+        top: 10px;
+        right: 10px;
+        height: 32px;
+        font-size: 13px;
+      }
+
+      .detail {
+        position: fixed;
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        max-height: 64dvh;
+        padding: 10px 16px calc(16px + env(safe-area-inset-bottom));
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -20px 50px -20px rgba(10, 30, 60, 0.4);
+        animation: sheet 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .detail::before {
+        content: "";
+        justify-self: center;
+        width: 36px;
+        height: 4px;
+        border-radius: 4px;
+        background: #d6dae3;
+      }
+
+      @keyframes sheet {
+        from {
+          transform: translateY(100%);
+        }
+      }
+
+      .dlg form,
+      .dlg__body {
+        padding: 18px 16px 0;
+      }
+
+      .dlg__foot {
+        position: sticky;
+        bottom: 0;
+        margin-inline: -16px;
+        padding: 12px 16px 16px;
+        background: #ffffff;
+        box-shadow: 0 -1px 0 var(--line);
+      }
+
+      .orders .opt {
+        padding: 9px 12px;
+      }
+    }
+
+    .apptop {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      height: 54px;
+      padding: 0 14px;
+      padding-top: env(safe-area-inset-top);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .apptop .btn {
+      margin-left: auto;
+      height: 34px;
+      padding: 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="apptop">
+      <div class="brand"><b class="mark"></b>Dockyard</div>
+      <span class="shop">Kiln &amp; Loom</span>
+      <button class="btn btn--teal" type="button" data-new>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>New
+      </button>
+    </header>
+
+    <section class="panel" aria-label="Shipments">
+      <div class="panel__head">
+        <div class="brandrow">
+          <div class="brand"><b class="mark"></b>Dockyard</div>
+          <span class="shop">Kiln &amp; Loom</span>
+          <button class="btn btn--teal" type="button" data-new>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>New shipment
+          </button>
+        </div>
+        <label class="search">
+          <span class="sr">Search shipments</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+          <input type="search" placeholder="Search by number, city or customer" data-search />
+        </label>
+        <div class="chips" role="group" aria-label="Status">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All<span data-n="all"></span></button>
+          <button class="chip" type="button" data-filter="moving" aria-pressed="false">On the way<span data-n="moving"></span></button>
+          <button class="chip" type="button" data-filter="label" aria-pressed="false">Label created<span data-n="label"></span></button>
+          <button class="chip" type="button" data-filter="done" aria-pressed="false">Delivered<span data-n="done"></span></button>
+        </div>
+      </div>
+      <div class="list" data-list></div>
+    </section>
+
+    <section class="map" aria-label="Map of shipments">
+      <svg data-map role="img" aria-label="Routes of the shipments in the list"></svg>
+      <div class="legend" aria-hidden="true">
+        <span><i class="dot dot--transit"></i>On the way</span>
+        <span><i class="dot dot--done"></i>Delivered</span>
+        <span><i class="dot dot--label"></i>Label created</span>
+      </div>
+      <button class="btn btn--ghost overview" type="button" data-overview hidden>Show all</button>
+      <article class="detail" data-detail hidden aria-live="polite"></article>
+    </section>
+  </div>
+
+  <dialog class="dlg" data-create aria-labelledby="create-title">
+    <form method="dialog" novalidate>
+      <div class="dlg__head">
+        <h2 id="create-title">New shipment</h2>
+        <button class="x" type="button" data-cancel aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+      <fieldset style="border: 0; margin: 0; padding: 0">
+        <legend class="label">Order to ship</legend>
+        <div class="orders" data-orders></div>
+      </fieldset>
+      <label class="from">Ship from<select name="from" data-from></select></label>
+      <fieldset style="border: 0; margin: 0; padding: 0">
+        <legend class="label">Service</legend>
+        <div class="services" data-services></div>
+      </fieldset>
+      <p class="saving" data-saving></p>
+      <div class="dlg__foot">
+        <button class="btn btn--ghost" type="button" data-cancel>Cancel</button>
+        <button class="btn btn--teal" type="submit" data-buy>Buy label</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dlg" data-label aria-labelledby="label-title">
+    <div class="dlg__body">
+      <div class="dlg__head">
+        <h2 id="label-title">Shipping label</h2>
+        <button class="x" type="button" data-cancel aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+      <div class="labelcard" data-labelcard></div>
+      <div class="dlg__foot">
+        <button class="btn btn--ghost" type="button" data-cancel>Close</button>
+        <button class="btn btn--teal" type="button" data-printed>Mark as printed</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="demo.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const { $, $$ } = Demo;
+
+      /* Places, projected onto a flat map */
+      const CITIES = {
+        Dublin: [-6.26, 53.35], Leeds: [-1.55, 53.8], London: [-0.13, 51.5], Rotterdam: [4.48, 51.92], Ghent: [3.72, 51.05],
+        Paris: [2.35, 48.86], Lyon: [4.83, 45.76], Basel: [7.59, 47.56], Hamburg: [9.99, 53.55], Berlin: [13.4, 52.52],
+        Copenhagen: [12.57, 55.68], Milan: [9.19, 45.46], Munich: [11.58, 48.14], Porto: [-8.61, 41.15], Madrid: [-3.7, 40.42],
+        Barcelona: [2.17, 41.39],
+      };
+      const P = (name) => {
+        const [lon, lat] = CITIES[name];
+        return [(lon + 10) * 40, (56.8 - lat) * 60];
+      };
+      const WAREHOUSES = ['Rotterdam', 'Leeds', 'Porto', 'Ghent', 'Hamburg', 'Paris'];
+
+      const km = (a, b) => {
+        const [lo1, la1] = CITIES[a].map((d) => (d * Math.PI) / 180);
+        const [lo2, la2] = CITIES[b].map((d) => (d * Math.PI) / 180);
+        const h = Math.sin((la2 - la1) / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin((lo2 - lo1) / 2) ** 2;
+        return 12742 * Math.asin(Math.sqrt(h));
+      };
+
+      const SERVICES = {
+        economy: { name: 'Economy', days: 4, base: 4.2, perKm: 0.0042, when: '3 to 5 days' },
+        standard: { name: 'Standard', days: 2, base: 6.1, perKm: 0.0056, when: '2 days' },
+        express: { name: 'Express', days: 1, base: 11.8, perKm: 0.009, when: 'Next day' },
+      };
+      const price = (service, a, b, kg) => {
+        const s = SERVICES[service];
+        return (s.base + s.perKm * km(a, b)) * (1 + kg * 0.07);
+      };
+      const euro = (v) => new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' }).format(v);
+
+      const shipments = [
+        { id: 'DY-20425', from: 'Paris', to: 'Milan', p: 0.9, service: 'express', age: 1, customer: 'Giulia Romano', order: '#4466', item: 'Ceramic dinner set', kg: 4.5 },
+        { id: 'DY-20418', from: 'Rotterdam', to: 'Lyon', p: 0.62, service: 'standard', age: 1, customer: 'Margaux Laurent', order: '#4471', item: 'Wool throw', kg: 2.1 },
+        { id: 'DY-20429', from: 'Ghent', to: 'Basel', p: 0.34, service: 'economy', age: 2, customer: 'Jonas Weber', order: '#4474', item: 'A2 print, framed', kg: 0.6 },
+        { id: 'DY-20433', from: 'Porto', to: 'Madrid', p: 0.02, service: 'standard', age: 0, customer: 'Lucía Moreno', order: '#4478', item: 'Espresso cups, set of 6', kg: 1.2 },
+        { id: 'DY-20391', from: 'Leeds', to: 'Dublin', p: 1, service: 'standard', age: 4, customer: 'Aoife Kelly', order: '#4452', item: 'Linen shirt', kg: 0.4 },
+        { id: 'DY-20402', from: 'Hamburg', to: 'Copenhagen', p: 1, service: 'express', age: 3, customer: 'Freja Nielsen', order: '#4459', item: 'Desk lamp', kg: 3.1 },
+      ];
+      const orders = [
+        { order: '#4482', customer: 'Hana Wolf', to: 'Berlin', item: 'Stoneware vase', kg: 2.4 },
+        { order: '#4483', customer: 'Pierre Dubois', to: 'Paris', item: 'Linen napkins, set of 4', kg: 0.8 },
+        { order: '#4485', customer: 'Sofia Ruiz', to: 'Barcelona', item: 'Wool blanket', kg: 3.6 },
+        { order: '#4486', customer: 'Lars Jensen', to: 'Copenhagen', item: 'Oak serving board', kg: 1.9 },
+      ];
+      let nextId = 20441;
+
+      const statusOf = (s) => (s.p >= 1 ? 'done' : s.p >= 0.85 ? 'out' : s.p >= 0.05 ? 'transit' : 'label');
+      const STATUS = { label: 'Label created', transit: 'In transit', out: 'Out for delivery', done: 'Delivered' };
+      const etaDate = (s) => Demo.daysFrom(SERVICES[s.service].days - s.age);
+      const dayName = (d) => {
+        const diff = Math.round((d - Demo.daysFrom(0)) / 864e5);
+        if (diff === 0) return 'today';
+        if (diff === 1) return 'tomorrow';
+        if (diff === -1) return 'yesterday';
+        return d.toLocaleDateString('en-GB', { weekday: 'long' });
+      };
+      const etaText = (s) => {
+        const st = statusOf(s);
+        if (st === 'done') return `Delivered ${dayName(Demo.daysFrom(-Math.max(1, s.age - SERVICES[s.service].days)))}`;
+        return `Arrives ${dayName(etaDate(s))}`;
+      };
+      const short = (s) => {
+        const st = statusOf(s);
+        if (st === 'done') return 'Delivered';
+        const d = etaDate(s);
+        const diff = Math.round((d - Demo.daysFrom(0)) / 864e5);
+        return diff <= 0 ? 'Today' : diff === 1 ? 'Tomorrow' : d.toLocaleDateString('en-GB', { weekday: 'short' });
+      };
+
+      const state = { filter: 'all', query: '', selected: null };
+
+      /* List */
+
+      const matches = (s) => {
+        const st = statusOf(s);
+        if (state.filter === 'moving' && !(st === 'transit' || st === 'out')) return false;
+        if (state.filter === 'label' && st !== 'label') return false;
+        if (state.filter === 'done' && st !== 'done') return false;
+        const q = state.query.trim().toLowerCase();
+        return !q || [s.id, s.from, s.to, s.customer, s.order].some((v) => v.toLowerCase().includes(q));
+      };
+
+      function renderList(fresh) {
+        const counts = { all: shipments.length, moving: 0, label: 0, done: 0 };
+        shipments.forEach((s) => {
+          const st = statusOf(s);
+          if (st === 'transit' || st === 'out') counts.moving++;
+          else counts[st]++;
+        });
+        Object.entries(counts).forEach(([k, v]) => ($(`[data-n="${k}"]`).textContent = v));
+        const list = shipments.filter(matches);
+        $('[data-list]').innerHTML = list.length
+          ? list
+              .map((s) => {
+                const st = statusOf(s);
+                return `<button class="row ${fresh === s.id ? 'is-new' : ''}" type="button" data-ship="${s.id}" aria-current="${state.selected === s.id}">
+                  <i class="dot dot--${st}"></i><b>${s.id}</b><em>${STATUS[st]}</em>
+                  <span class="route">${s.from} to ${s.to}</span><span class="eta">${short(s)}</span>
+                  <span class="bar" aria-hidden="true"><i style="--p:${Math.max(s.p, 0.02)}"></i></span>
+                </button>`;
+              })
+              .join('')
+          : `<p class="empty">No shipments match. Try another search.</p>`;
+        drawMap();
+      }
+
+      $('[data-list]').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-ship]');
+        if (b) select(state.selected === b.dataset.ship ? null : b.dataset.ship);
+      });
+      $('[data-search]').addEventListener('input', (e) => {
+        state.query = e.target.value;
+        renderList();
+        if (!state.selected) moveCamera(fitTo(null));
+      });
+      $$('[data-filter]').forEach((b) =>
+        b.addEventListener('click', () => {
+          state.filter = b.dataset.filter;
+          $$('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+          renderList();
+          if (!state.selected) moveCamera(fitTo(null));
+        })
+      );
+
+      /* Map, with a camera that glides to the chosen route */
+
+      const svg = $('[data-map]');
+      const cam = { x: 0, y: 0, w: 1000, h: 1000 };
+      let camAnim = 0;
+      let markerT = 1;
+
+      function curve(s) {
+        const a = P(s.from);
+        const b = P(s.to);
+        const mx = (a[0] + b[0]) / 2;
+        const my = (a[1] + b[1]) / 2;
+        const dx = b[0] - a[0];
+        const dy = b[1] - a[1];
+        const len = Math.hypot(dx, dy) || 1;
+        const bend = len * 0.2;
+        const c = [mx - (dy / len) * bend * Math.sign(dx || 1), my + (dx / len) * bend * Math.sign(dx || 1) * -1];
+        return { a, b, c };
+      }
+
+      const at = ({ a, b, c }, t) => [
+        (1 - t) ** 2 * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0],
+        (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1],
+      ];
+
+      function fitTo(s) {
+        const box = svg.getBoundingClientRect();
+        const aspect = box.width / Math.max(1, box.height);
+        let x0, y0, x1, y1;
+        if (s) {
+          const k = curve(s);
+          const pts = [k.a, k.b, at(k, 0.5)];
+          x0 = Math.min(...pts.map((p) => p[0]));
+          x1 = Math.max(...pts.map((p) => p[0]));
+          y0 = Math.min(...pts.map((p) => p[1]));
+          y1 = Math.max(...pts.map((p) => p[1]));
+          const padX = Math.max(140, (x1 - x0) * 0.45);
+          const padY = Math.max(140, (y1 - y0) * 0.45);
+          x0 -= padX;
+          x1 += padX;
+          y0 -= padY;
+          y1 += padY;
+          // Leave room for the detail card: below the map on phones, to the left on larger screens.
+          if (Demo.mobile.matches) y1 += (y1 - y0) * 0.1;
+          else if (box.width > 700) x0 -= (x1 - x0) * 0.55;
+          else y1 += (y1 - y0) * 0.9;
+        } else {
+          // The overview frames every city the listed shipments touch.
+          const names = new Set();
+          shipments.filter(matches).forEach((x) => (names.add(x.from), names.add(x.to)));
+          const pts = [...(names.size ? names : Object.keys(CITIES))].map(P);
+          x0 = Math.min(...pts.map((p) => p[0])) - 110;
+          x1 = Math.max(...pts.map((p) => p[0])) + 130;
+          y0 = Math.min(...pts.map((p) => p[1])) - 110;
+          y1 = Math.max(...pts.map((p) => p[1])) + 90;
+        }
+        let w = x1 - x0;
+        let h = y1 - y0;
+        if (w / h < aspect) {
+          const nw = h * aspect;
+          x0 -= (nw - w) / 2;
+          w = nw;
+        } else {
+          const nh = w / aspect;
+          y0 -= (nh - h) / 2;
+          h = nh;
+        }
+        return { x: x0, y: y0, w, h };
+      }
+
+      function moveCamera(target, instant) {
+        cancelAnimationFrame(camAnim);
+        const from = { ...cam };
+        const start = performance.now();
+        const dur = instant || Demo.reduced ? 0 : 750;
+        const ease = (t) => 1 - Math.pow(1 - t, 4);
+        const tick = (now) => {
+          const t = dur ? Math.min(1, (now - start) / dur) : 1;
+          const k = ease(t);
+          ['x', 'y', 'w', 'h'].forEach((key) => (cam[key] = from[key] + (target[key] - from[key]) * k));
+          markerT = k;
+          drawMap();
+          if (t < 1) camAnim = requestAnimationFrame(tick);
+        };
+        camAnim = requestAnimationFrame(tick);
+      }
+
+      function drawMap() {
+        const box = svg.getBoundingClientRect();
+        if (!box.width) return;
+        const u = cam.w / box.width; // map units per screen pixel
+        const visible = shipments.filter(matches);
+        const sel = shipments.find((s) => s.id === state.selected);
+        const used = new Set();
+        visible.forEach((s) => (used.add(s.from), used.add(s.to)));
+        if (sel) (used.add(sel.from), used.add(sel.to));
+
+        let out = `<defs><linearGradient id="dy-route" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#12b5ad"/><stop offset="1" stop-color="#0a4dff"/></linearGradient></defs>`;
+        // Every route, faint
+        visible.forEach((s) => {
+          if (sel && s.id === sel.id) return;
+          const k = curve(s);
+          const st = statusOf(s);
+          out += `<path d="M${k.a}Q${k.c} ${k.b}" fill="none" stroke="${st === 'done' ? '#b9dccb' : st === 'label' ? '#cdd3dd' : '#9fdcd8'}" stroke-width="${2 * u}" ${st === 'label' ? `stroke-dasharray="${4 * u} ${5 * u}"` : ''} opacity="${sel ? 0.45 : 1}"/>`;
+        });
+        // The chosen route: travelled part solid, the rest dashed
+        if (sel) {
+          const k = curve(sel);
+          const d = `M${k.a}Q${k.c} ${k.b}`;
+          const p = Math.max(0.001, sel.p * markerT);
+          out += `<path d="${d}" fill="none" stroke="#c4ccd8" stroke-width="${2.5 * u}" stroke-dasharray="${5 * u} ${6 * u}"/>`;
+          out += `<path d="${d}" fill="none" stroke="url(#dy-route)" stroke-width="${4 * u}" stroke-linecap="round" pathLength="1" stroke-dasharray="${p} 2"/>`;
+        }
+        // Cities
+        Object.keys(CITIES).forEach((name) => {
+          const [x, y] = P(name);
+          const on = used.has(name);
+          const strong = sel && (name === sel.from || name === sel.to);
+          out += `<circle cx="${x}" cy="${y}" r="${(strong ? 6 : on ? 4 : 2.5) * u}" fill="${strong ? '#fff' : on ? '#7d8698' : '#bcc4d0'}" ${strong ? `stroke="#14141c" stroke-width="${2.5 * u}"` : ''}/>`;
+          out += `<text x="${x + 9 * u}" y="${y + 4 * u}" font-size="${(strong ? 13 : on ? 11.5 : 10.5) * u}" font-weight="${strong ? 600 : on ? 500 : 400}" fill="${strong ? '#14141c' : on ? '#5f6472' : '#a3abb8'}" paint-order="stroke" stroke="#f2f5f8" stroke-width="${4 * u}">${name}</text>`;
+        });
+        // Parcels on the move
+        visible.forEach((s) => {
+          const st = statusOf(s);
+          if (st !== 'transit' && st !== 'out') return;
+          const isSel = sel && s.id === sel.id;
+          const [x, y] = at(curve(s), isSel ? s.p * markerT : s.p);
+          if (isSel) {
+            out += `<circle cx="${x}" cy="${y}" r="${16 * u}" fill="#12b5ad" opacity=".18"><animate attributeName="r" values="${12 * u};${22 * u};${12 * u}" dur="2s" repeatCount="indefinite"/></circle>`;
+            out += `<circle cx="${x}" cy="${y}" r="${8 * u}" fill="#12b5ad" stroke="#fff" stroke-width="${3 * u}"/>`;
+          } else if (!sel) {
+            out += `<circle cx="${x}" cy="${y}" r="${5.5 * u}" fill="#12b5ad" stroke="#fff" stroke-width="${2 * u}"/>`;
+          }
+        });
+        svg.setAttribute('viewBox', `${cam.x} ${cam.y} ${cam.w} ${cam.h}`);
+        svg.innerHTML = out;
+      }
+
+      new ResizeObserver(() => {
+        const s = shipments.find((x) => x.id === state.selected);
+        Object.assign(cam, fitTo(s));
+        drawMap();
+      }).observe(svg);
+
+      /* Detail */
+
+      const ICON_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+      function timeline(s) {
+        const st = statusOf(s);
+        const mid = Object.keys(CITIES)
+          .filter((c) => c !== s.from && c !== s.to)
+          .sort((a, b) => {
+            const m = at(curve(s), 0.5);
+            const da = Math.hypot(P(a)[0] - m[0], P(a)[1] - m[1]);
+            const db = Math.hypot(P(b)[0] - m[0], P(b)[1] - m[1]);
+            return da - db;
+          })[0];
+        const made = Demo.daysFrom(-s.age);
+        const fmt = (d, hh) => `${d.toLocaleDateString('en-GB', { weekday: 'short' })} ${hh}`;
+        const steps = [
+          ['Label created', 0, fmt(made, '09:12')],
+          [`Picked up in ${s.from}`, 0.08, fmt(made, '16:40')],
+          [`Sorted at the ${mid} hub`, 0.5, ''],
+          [`Out for delivery in ${s.to}`, 0.85, ''],
+          ['Delivered', 1, ''],
+        ];
+        const nowIndex = steps.reduce((k, step, i) => (s.p >= step[1] ? i : k), 0);
+        return steps
+          .map(([text, need, time], i) => {
+            const done = s.p >= need;
+            let when = time;
+            if (done && !when) when = i === 4 ? fmt(Demo.daysFrom(-Math.max(1, s.age - SERVICES[s.service].days)), '11:42') : fmt(Demo.daysFrom(0), i === 2 ? '06:05' : '08:30');
+            if (!done) when = i === 4 ? `Expected ${dayName(etaDate(s))}` : '';
+            return `<li class="step ${done ? 'is-done' : ''} ${i === nowIndex && st !== 'done' ? 'is-now' : ''}"><i></i><span>${text}</span><time>${when}</time></li>`;
+          })
+          .join('');
+      }
+
+      function renderDetail() {
+        const el = $('[data-detail]');
+        const s = shipments.find((x) => x.id === state.selected);
+        $('[data-overview]').hidden = !s;
+        if (!s) {
+          el.hidden = true;
+          return;
+        }
+        const st = statusOf(s);
+        const pct = Math.round(s.p * 100);
+        const sub = st === 'done' ? `Signed for by ${s.customer.split(' ')[0]}` : st === 'label' ? 'Waiting for pickup' : `On time, ${pct}% of the way`;
+        let actions = '';
+        if (st === 'label') actions = `<button class="btn btn--teal" type="button" data-act="print">Print label</button><button class="btn btn--ghost" type="button" data-act="cancel">Cancel shipment</button>`;
+        else if (st === 'done') actions = `<button class="btn btn--ghost" type="button" data-act="review">Ask for a review</button>`;
+        else actions = `<button class="btn btn--teal" type="button" data-act="notify">Update ${s.customer.split(' ')[0]}</button><button class="btn btn--ghost" type="button" data-act="copy">Copy tracking link</button>`;
+        el.innerHTML = `<div class="detail__top">
+            <div><small>${s.id}, order ${s.order}</small><h2>${etaText(s)}</h2></div>
+            <button class="x" type="button" data-act="close" aria-label="Close details">${ICON_X}</button>
+          </div>
+          <span class="status status--${st === 'out' ? 'transit' : st}">${STATUS[st]}</span>
+          <p style="margin-top:-6px;color:var(--muted);font-size:13px">${s.from} to ${s.to}. ${sub}.</p>
+          <div class="facts">
+            <div><small>Customer</small><b>${s.customer}</b></div>
+            <div><small>Parcel</small><b>${s.kg} kg</b></div>
+            <div><small>Service</small><b>${SERVICES[s.service].name}</b></div>
+          </div>
+          <ol class="timeline">${timeline(s)}</ol>
+          <div class="detail__actions">${actions}</div>`;
+        el.hidden = false;
+      }
+
+      function select(id) {
+        state.selected = id;
+        const s = shipments.find((x) => x.id === id);
+        renderList();
+        renderDetail();
+        markerT = 0;
+        moveCamera(fitTo(s));
+        Demo.route(id ? `/shipments/${id}` : '/shipments');
+      }
+
+      $('[data-overview]').addEventListener('click', () => select(null));
+      $('[data-detail]').addEventListener('click', async (e) => {
+        const b = e.target.closest('[data-act]');
+        if (!b) return;
+        const s = shipments.find((x) => x.id === state.selected);
+        const first = s.customer.split(' ')[0];
+        switch (b.dataset.act) {
+          case 'close':
+            select(null);
+            break;
+          case 'notify':
+            Demo.toast(`${first} got a delivery update by email`);
+            break;
+          case 'copy':
+            try {
+              await navigator.clipboard.writeText(`https://track.dockyard.app/${s.id}`);
+            } catch (err) {
+              /* The copy can be blocked inside a frame; the link is shown in the toast either way. */
+            }
+            Demo.toast(`Copied track.dockyard.app/${s.id}`);
+            break;
+          case 'review':
+            Demo.toast(`Review request sent to ${first}`);
+            break;
+          case 'print':
+            openLabel(s);
+            break;
+          case 'cancel': {
+            shipments.splice(shipments.indexOf(s), 1);
+            orders.unshift({ order: s.order, customer: s.customer, to: s.to, item: s.item, kg: s.kg });
+            Demo.toast(`${s.id} cancelled. Order ${s.order} is back in your queue.`);
+            select(null);
+            break;
+          }
+        }
+      });
+
+      /* New shipment */
+
+      const create = $('[data-create]');
+      const form = $('form', create);
+
+      function renderCreate() {
+        const pick = form.order?.value || (orders[0] && orders[0].order);
+        $('[data-orders]').innerHTML = orders.length
+          ? orders
+              .map(
+                (o) => `<label class="opt"><input type="radio" name="order" value="${o.order}" ${o.order === pick ? 'checked' : ''}/>
+                  <b>${o.customer}<span class="flag">${o.to}</span></b><small class="price" style="grid-row:auto">${o.order}</small>
+                  <small>${o.item}, ${o.kg} kg</small></label>`
+              )
+              .join('')
+          : `<p class="empty">Every order has shipped. New ones will appear here.</p>`;
+        renderServices();
+      }
+
+      function renderServices() {
+        const o = orders.find((x) => x.order === (form.order && form.order.value)) || orders[0];
+        const from = $('[data-from]').value;
+        if (!o) {
+          $('[data-services]').innerHTML = '';
+          $('[data-saving]').textContent = '';
+          $('[data-buy]').disabled = true;
+          return;
+        }
+        const chosen = form.service?.value || 'standard';
+        const quotes = Object.keys(SERVICES).map((k) => [k, price(k, from, o.to, o.kg)]);
+        const cheapest = quotes.reduce((a, b) => (b[1] < a[1] ? b : a))[0];
+        $('[data-services]').innerHTML = quotes
+          .map(([k, v]) => {
+            const s = SERVICES[k];
+            const arrive = Demo.daysFrom(s.days).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+            return `<label class="opt"><input type="radio" name="service" value="${k}" ${k === chosen ? 'checked' : ''}/>
+              <b>${s.name}${k === cheapest ? '<span class="flag">Cheapest</span>' : k === 'express' ? '<span class="flag">Fastest</span>' : ''}</b>
+              <span class="price"><b class="num">${euro(v)}</b><s class="num">${euro(v * 1.42)}</s></span>
+              <small>${s.when}, arrives ${arrive}</small></label>`;
+          })
+          .join('');
+        const v = price(chosen, from, o.to, o.kg);
+        $('[data-saving]').textContent = `${Math.round(km(from, o.to))} km. Dockyard’s rate saves you ${euro(v * 0.42)} on this parcel.`;
+        $('[data-buy]').disabled = false;
+        $('[data-buy]').textContent = `Buy label for ${euro(v)}`;
+      }
+
+      $$('[data-new]').forEach((b) =>
+        b.addEventListener('click', () => {
+          $('[data-from]').innerHTML = WAREHOUSES.map((w) => `<option>${w}</option>`).join('');
+          $('[data-from]').value = 'Rotterdam';
+          form.reset();
+          $('[data-from]').value = 'Rotterdam';
+          renderCreate();
+          create.showModal();
+        })
+      );
+      form.addEventListener('change', (e) => {
+        if (e.target.name === 'order' || e.target.name === 'from') renderServices();
+        if (e.target.name === 'service') renderServices();
+      });
+      $$('[data-cancel]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
+      $$('dialog').forEach((d) =>
+        d.addEventListener('click', (e) => {
+          if (e.target === d) d.close();
+        })
+      );
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const o = orders.find((x) => x.order === form.order.value);
+        if (!o) return;
+        const from = $('[data-from]').value;
+        if (from === o.to) {
+          $('[data-saving]').textContent = `${o.customer} is in ${o.to} too. Pick another warehouse or hand-deliver it.`;
+          return;
+        }
+        const s = { id: `DY-${nextId++}`, from, to: o.to, p: 0.02, service: form.service.value, age: 0, customer: o.customer, order: o.order, item: o.item, kg: o.kg };
+        shipments.unshift(s);
+        orders.splice(orders.indexOf(o), 1);
+        create.close();
+        state.filter = 'all';
+        state.query = '';
+        $('[data-search]').value = '';
+        $$('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === 'all')));
+        state.selected = s.id;
+        renderList(s.id);
+        renderDetail();
+        markerT = 0;
+        moveCamera(fitTo(s));
+        Demo.route(`/shipments/${s.id}`);
+        Demo.toast(`Label ${s.id} bought. ${o.customer.split(' ')[0]} will get tracking by email.`);
+      });
+
+      /* Label preview */
+
+      const labelDlg = $('[data-label]');
+      function openLabel(s) {
+        const rand = Demo.seeded(Number(s.id.slice(3)));
+        let bars = '';
+        for (let x = 0; x < 300; ) {
+          const w = 1 + Math.floor(rand() * 4);
+          if (rand() > 0.42) bars += `<rect x="${x}" y="0" width="${w}" height="64" fill="#14141c"/>`;
+          x += w + 1;
+        }
+        $('[data-labelcard]').innerHTML = `<div class="labelcard__row">
+            <div><small>From</small><b>Kiln &amp; Loom</b><br>${s.from} studio</div>
+            <div><small>To</small><b>${s.customer}</b><br>${s.to}</div>
+          </div>
+          <div class="labelcard__row" style="grid-template-columns:repeat(3,1fr)">
+            <div><small>Service</small><b>${SERVICES[s.service].name}</b></div>
+            <div><small>Weight</small><b>${s.kg} kg</b></div>
+            <div><small>Order</small><b>${s.order}</b></div>
+          </div>
+          <svg class="barcode" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true">${bars}</svg>
+          <p class="labelcard__id">${s.id}</p>`;
+        labelDlg.dataset.id = s.id;
+        labelDlg.showModal();
+      }
+      $('[data-printed]').addEventListener('click', () => {
+        const s = shipments.find((x) => x.id === labelDlg.dataset.id);
+        labelDlg.close();
+        Demo.toast(`${s.id} is ready for pickup. The courier comes at 15:00.`);
+      });
+
+      renderList();
+      Object.assign(cam, fitTo(null));
+      drawMap();
+      Demo.route('/shipments');
+      if (!Demo.mobile.matches) setTimeout(() => select('DY-20418'), 350);
+    })();
+  </script>
+</body>
+</html>

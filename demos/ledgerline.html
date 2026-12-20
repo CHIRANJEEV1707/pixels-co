@@ -1,0 +1,1924 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ledgerline demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo.css" />
+  <style>
+    :root {
+      --blue: #0a4dff;
+      --blue-soft: #eaf2ff;
+      --ink: #14141c;
+      --muted: #5f6472;
+      --faint: #8a8f9c;
+      --line: #eceef3;
+      --soft: #f8f9fb;
+      --ok: #0f8a57;
+      --ok-bg: #e6f7ef;
+      --wait: #9a5c00;
+      --wait-bg: #fff3dc;
+      --bad: #c2341b;
+      --bad-bg: #fdece8;
+      --focus: #0a4dff;
+    }
+
+    body {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 216px minmax(0, 1fr);
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* Sidebar; on phones it becomes the tab bar */
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding: 18px 12px;
+      border-right: 1px solid var(--line);
+      background: var(--soft);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 8px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #2cb9ff, #0032ff);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .nav {
+      display: grid;
+      gap: 2px;
+    }
+
+    .nav button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-weight: 500;
+      text-align: left;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav button:hover {
+      background: #eef0f4;
+      color: var(--ink);
+    }
+
+    .nav button[aria-current="page"] {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .nav svg {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .badge {
+      min-width: 22px;
+      margin-left: auto;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #e6e9ef;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .nav [aria-current="page"] .badge {
+      background: #d3e3ff;
+      color: var(--blue);
+    }
+
+    .badge:empty {
+      display: none;
+    }
+
+    .org {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: auto;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .org b {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #14141c;
+      color: #ffffff;
+      font-size: 13px;
+    }
+
+    .org strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .org small {
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .top {
+      display: none;
+    }
+
+    .main {
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    .view {
+      display: none;
+      max-width: 1200px;
+      padding: 26px 30px 48px;
+    }
+
+    .view.is-on {
+      display: grid;
+      align-content: start;
+      gap: 18px;
+    }
+
+    .head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 16px;
+    }
+
+    .head h1 {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+
+    .head p {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 9px;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 16px -8px rgba(10, 77, 255, 0.7);
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #0841d9;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      box-shadow: none;
+    }
+
+    .btn--ghost {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px #dfe2e9;
+    }
+
+    .btn--ghost:hover:not(:disabled) {
+      background: var(--soft);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .chip {
+      flex: none;
+      height: 32px;
+      padding: 0 13px;
+      border: 1px solid #dfe2e9;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: #c5cad5;
+      color: var(--ink);
+    }
+
+    .chip[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: #f0f2f6;
+    }
+
+    .seg button {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 7px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .seg button[aria-pressed="true"] {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(20, 20, 40, 0.14);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpis--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .kpi {
+      display: grid;
+      gap: 3px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .kpi small {
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .kpi b {
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+    }
+
+    .kpi em {
+      color: var(--faint);
+      font-size: 12px;
+      font-style: normal;
+    }
+
+    .up {
+      color: var(--ok) !important;
+    }
+
+    .down {
+      color: var(--bad) !important;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .card__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      padding: 14px 16px 10px;
+    }
+
+    .card__head h2 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .card__head p {
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    /* Chart */
+    .plot {
+      position: relative;
+      height: 250px;
+      margin: 0 4px 4px;
+      touch-action: pan-y;
+      border-radius: 8px;
+    }
+
+    .plot svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .plot text {
+      fill: var(--faint);
+      font-size: 11px;
+      font-family: inherit;
+    }
+
+    .tip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      gap: 1px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #ffffff;
+      pointer-events: none;
+      white-space: nowrap;
+      transform: translate(-50%, -100%);
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+    }
+
+    .tip small {
+      color: #a9adbb;
+      font-size: 11px;
+    }
+
+    .tip b {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .table th {
+      padding: 9px 16px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--soft);
+      color: var(--faint);
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .table td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    .table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .table .r {
+      text-align: right;
+    }
+
+    .ent {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cc {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 28px;
+      height: 20px;
+      border-radius: 5px;
+      background: #eef0f4;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .ent strong {
+      font-weight: 500;
+    }
+
+    .ent small,
+    .vendor small {
+      display: none;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .status--ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .status--review {
+      background: var(--wait-bg);
+      color: var(--wait);
+    }
+
+    .status--attention {
+      background: var(--bad-bg);
+      color: var(--bad);
+    }
+
+    .status--approved {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .linkish {
+      color: var(--blue);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .linkish:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .muted {
+      color: var(--faint);
+    }
+
+    tr.is-new {
+      animation: flash 1.6s ease;
+    }
+
+    @keyframes flash {
+      0% {
+        background: #e7f8ef;
+      }
+    }
+
+    /* Payables */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      padding: 10px 12px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs button {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 10px;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .tabs button[aria-selected="true"] {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .tabs .badge {
+      margin: 0;
+    }
+
+    .ck {
+      width: 44px;
+    }
+
+    input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .bills tr.is-sel {
+      background: #f5f9ff;
+    }
+
+    .due-soon {
+      color: var(--bad);
+      font-weight: 500;
+    }
+
+    .empty {
+      padding: 40px 16px;
+      color: var(--faint);
+      text-align: center;
+    }
+
+    .bar {
+      position: sticky;
+      bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 10px 10px 18px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: 0 18px 40px -16px rgba(10, 14, 40, 0.6);
+      animation: rise 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .bar > span {
+      margin-right: auto;
+    }
+
+    .bar small {
+      color: #a9adbb;
+    }
+
+    .bar .btn--ghost {
+      background: transparent;
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    }
+
+    .bar .btn--ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+    }
+
+    /* Close */
+    .progress {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .progress__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .progress__top b {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .progress__top span {
+      color: var(--faint);
+      font-size: 13px;
+    }
+
+    .meter {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #eef0f4;
+    }
+
+    .meter i {
+      display: block;
+      height: 100%;
+      width: calc(var(--p, 0) * 100%);
+      border-radius: inherit;
+      background: linear-gradient(90deg, #2cb9ff, #0a4dff);
+      transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .locked {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--ok-bg);
+      color: #0b5f3d;
+      animation: rise 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .locked svg {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .locked b {
+      display: block;
+      font-size: 15px;
+    }
+
+    .task {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .task:last-child {
+      border-bottom: 0;
+    }
+
+    .tick {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid #c9ceda;
+      border-radius: 50%;
+      color: #ffffff;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .tick svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+    }
+
+    .tick:hover:not(:disabled) {
+      border-color: var(--blue);
+    }
+
+    .task.is-done .tick {
+      border-color: var(--ok);
+      background: var(--ok);
+    }
+
+    .task.is-done .tick svg {
+      opacity: 1;
+    }
+
+    .task.is-done .task__title {
+      color: var(--faint);
+      text-decoration: line-through;
+      text-decoration-color: #c9ceda;
+    }
+
+    .task.is-auto .tick {
+      border-style: dashed;
+    }
+
+    .task__title {
+      font-weight: 500;
+    }
+
+    .task__detail {
+      color: var(--faint);
+      font-size: 13px;
+    }
+
+    .task__side {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .who {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e7ebf3;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    /* Move money dialog */
+    .dlg {
+      width: 440px;
+      border-radius: 16px;
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 30px 80px -20px rgba(10, 14, 40, 0.45);
+    }
+
+    .dlg form {
+      display: grid;
+      gap: 14px;
+      padding: 20px;
+    }
+
+    .dlg__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dlg h2 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .x {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      color: var(--muted);
+    }
+
+    .x:hover {
+      background: var(--soft);
+    }
+
+    .x svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid #dfe2e9;
+      border-radius: 9px;
+      background: #ffffff;
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--blue);
+      outline: 3px solid rgba(10, 77, 255, 0.15);
+      outline-offset: 0;
+    }
+
+    .amount {
+      position: relative;
+    }
+
+    .amount span {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      color: var(--faint);
+      transform: translateY(-50%);
+    }
+
+    .amount input {
+      padding-left: 24px;
+    }
+
+    .quick {
+      display: flex;
+      gap: 6px;
+    }
+
+    .quick button {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 7px;
+      background: #f0f2f6;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .quick button:hover {
+      color: var(--ink);
+    }
+
+    .note {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .error {
+      color: var(--bad);
+      font-size: 13px;
+    }
+
+    .error:empty {
+      display: none;
+    }
+
+    .dlg__foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* Mid-size screens */
+    @media (max-width: 1040px) {
+      .app {
+        grid-template-columns: 188px minmax(0, 1fr);
+      }
+
+      .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .col-region {
+        display: none;
+      }
+    }
+
+    /* Phones: a top bar, a tab bar, and cards in place of table rows */
+    @media (max-width: 720px) {
+      .app {
+        display: block;
+      }
+
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 54px;
+        padding: 0 16px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+      }
+
+      .top .brand {
+        padding: 0;
+      }
+
+      .top .org-chip {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        margin-left: auto;
+        border-radius: 8px;
+        background: var(--ink);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .main {
+        height: 100%;
+        padding-bottom: calc(72px + env(safe-area-inset-bottom));
+      }
+
+      .side {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 6;
+        display: block;
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line);
+        border-right: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+      }
+
+      .side .brand,
+      .org {
+        display: none;
+      }
+
+      .nav {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .nav button {
+        position: relative;
+        flex-direction: column;
+        gap: 3px;
+        padding: 6px 4px;
+        font-size: 11px;
+      }
+
+      .nav button[aria-current="page"] {
+        background: none;
+      }
+
+      .nav svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .nav .badge {
+        position: absolute;
+        top: 2px;
+        left: calc(50% + 6px);
+        min-width: 18px;
+        margin: 0;
+        padding: 0 5px;
+        background: var(--blue);
+        color: #ffffff;
+        font-size: 10px;
+        line-height: 17px;
+      }
+
+      .nav [aria-current="page"] .badge {
+        background: var(--blue);
+        color: #ffffff;
+      }
+
+      .view {
+        padding: 18px 16px 28px;
+        gap: 14px;
+      }
+
+      .head h1 {
+        font-size: 22px;
+      }
+
+      .head .btn {
+        width: 100%;
+      }
+
+      .controls {
+        display: grid;
+        gap: 10px;
+      }
+
+      .chips {
+        margin-inline: -16px;
+        padding-inline: 16px;
+      }
+
+      .seg {
+        width: 100%;
+      }
+
+      .seg button {
+        flex: 1;
+      }
+
+      .kpis,
+      .kpis--3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .kpis--3 .kpi:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .kpi {
+        padding: 12px 14px;
+      }
+
+      .kpi b {
+        font-size: 21px;
+      }
+
+      .plot {
+        height: 200px;
+      }
+
+      .table thead {
+        display: none;
+      }
+
+      .table,
+      .table tbody {
+        display: block;
+      }
+
+      .table tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 12px;
+        align-items: center;
+        padding: 13px 16px;
+        border-top: 1px solid var(--line);
+      }
+
+      .table td {
+        padding: 0;
+        border: 0;
+      }
+
+      .table .col-region,
+      .table .col-native {
+        display: none;
+      }
+
+      .table .col-usd {
+        font-weight: 600;
+      }
+
+      .table .col-status {
+        grid-column: 1;
+      }
+
+      .ent small,
+      .vendor small {
+        display: block;
+      }
+
+      .bills tr {
+        grid-template-columns: 30px minmax(0, 1fr) auto;
+      }
+
+      .bills .col-entity {
+        display: none;
+      }
+
+      .bills .col-due {
+        grid-column: 2;
+        font-size: 12px;
+      }
+
+      .bills .col-amount {
+        grid-row: 1;
+        grid-column: 3;
+        font-weight: 600;
+      }
+
+      .bills .ck {
+        grid-row: 1 / span 2;
+        width: auto;
+      }
+
+      .bar {
+        position: fixed;
+        right: 12px;
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        left: 12px;
+        z-index: 7;
+        padding-left: 14px;
+      }
+
+      .bar .btn {
+        height: 36px;
+        padding: 0 12px;
+      }
+
+      .task {
+        grid-template-columns: 26px minmax(0, 1fr);
+        gap: 6px 12px;
+        padding: 13px 14px;
+      }
+
+      .task__side {
+        grid-column: 2;
+      }
+
+      .dlg {
+        width: 100%;
+      }
+
+      .dlg form {
+        padding: 18px 16px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand"><b class="mark"></b>Ledgerline</div>
+      <b class="org-chip" title="Halden Group">H</b>
+    </header>
+
+    <aside class="side">
+      <div class="brand"><b class="mark"></b>Ledgerline</div>
+      <nav class="nav" aria-label="Sections">
+        <button type="button" data-go="cash" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5.5-5.5 4 3L21 6" /><path d="M15 6h6v6" /></svg>Cash
+        </button>
+        <button type="button" data-go="payables">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6M9 12h6M9 16h3" /></svg>Payables<span class="badge" data-badge="payables"></span>
+        </button>
+        <button type="button" data-go="close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.6 2.6L16 9.5" /></svg>Close<span class="badge" data-badge="close"></span>
+        </button>
+      </nav>
+      <div class="org"><b>H</b><span><strong>Halden Group</strong><small>14 entities, 3 regions</small></span></div>
+    </aside>
+
+    <main class="main">
+      <!-- Cash -->
+      <section class="view is-on" data-view="cash" aria-labelledby="cash-title">
+        <header class="head">
+          <div>
+            <h1 id="cash-title">Consolidated cash</h1>
+            <p>31 bank accounts, synced <span data-synced>2 minutes ago</span></p>
+          </div>
+          <button class="btn" type="button" data-open-move>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4" /></svg>Move money
+          </button>
+        </header>
+
+        <div class="controls">
+          <div class="chips" role="group" aria-label="Region">
+            <button class="chip" type="button" data-region="all" aria-pressed="true">All entities</button>
+            <button class="chip" type="button" data-region="am" aria-pressed="false">Americas</button>
+            <button class="chip" type="button" data-region="eu" aria-pressed="false">Europe</button>
+            <button class="chip" type="button" data-region="uk" aria-pressed="false">UK &amp; Ireland</button>
+          </div>
+          <div class="seg" role="group" aria-label="Date range">
+            <button type="button" data-range="30" aria-pressed="false">30 days</button>
+            <button type="button" data-range="90" aria-pressed="true">90 days</button>
+            <button type="button" data-range="365" aria-pressed="false">12 months</button>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><small>Cash on hand</small><b class="num" data-kpi="cash"></b><em data-kpi="change"></em></div>
+          <div class="kpi"><small>Net burn</small><b class="num" data-kpi="burn"></b><em>a month, 6% under plan</em></div>
+          <div class="kpi"><small>Runway</small><b class="num" data-kpi="runway"></b><em>at the current burn</em></div>
+          <div class="kpi"><small>Entities</small><b class="num" data-kpi="entities"></b><em data-kpi="open"></em></div>
+        </div>
+
+        <div class="card">
+          <div class="card__head"><h2>Cash over time</h2><p>Drag across the chart to read a day</p></div>
+          <div class="plot" tabindex="0" role="img" data-plot>
+            <svg data-chart aria-hidden="true"></svg>
+            <div class="tip" hidden><small data-tip-date></small><b class="num" data-tip-value></b></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head"><h2>Entities</h2><p data-recon-note></p></div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Entity</th>
+                <th class="col-region">Region</th>
+                <th class="r col-native">Balance</th>
+                <th class="r">In USD</th>
+                <th>Status</th>
+                <th><span class="sr">Action</span></th>
+              </tr>
+            </thead>
+            <tbody data-entities></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Payables -->
+      <section class="view" data-view="payables" aria-labelledby="pay-title">
+        <header class="head">
+          <div>
+            <h1 id="pay-title">Payables</h1>
+            <p>Bills from every entity, approved and paid from one place</p>
+          </div>
+        </header>
+
+        <div class="kpis kpis--3">
+          <div class="kpi"><small>To approve</small><b class="num" data-sum="due"></b><em data-sum-n="due"></em></div>
+          <div class="kpi"><small>Ready to pay</small><b class="num" data-sum="approved"></b><em data-sum-n="approved"></em></div>
+          <div class="kpi"><small>Paid this month</small><b class="num" data-sum="paid"></b><em data-sum-n="paid"></em></div>
+        </div>
+
+        <div class="card">
+          <div class="tabs" role="tablist" aria-label="Bill status">
+            <button type="button" role="tab" data-tab="due" aria-selected="true">To approve<span class="badge" data-tab-n="due"></span></button>
+            <button type="button" role="tab" data-tab="approved" aria-selected="false">Ready to pay<span class="badge" data-tab-n="approved"></span></button>
+            <button type="button" role="tab" data-tab="paid" aria-selected="false">Paid<span class="badge" data-tab-n="paid"></span></button>
+          </div>
+          <table class="table bills">
+            <thead>
+              <tr>
+                <th class="ck"><input type="checkbox" data-all aria-label="Select all bills" /></th>
+                <th>Vendor</th>
+                <th class="col-entity">Entity</th>
+                <th>Due</th>
+                <th class="r">Amount</th>
+              </tr>
+            </thead>
+            <tbody data-bills></tbody>
+          </table>
+          <p class="empty" data-bills-empty hidden></p>
+        </div>
+
+        <div class="bar" data-bar hidden>
+          <span><b data-bar-n></b><br /><small class="num" data-bar-total></small></span>
+          <button class="btn btn--ghost" type="button" data-clear>Clear</button>
+          <button class="btn" type="button" data-act></button>
+        </div>
+      </section>
+
+      <!-- Close -->
+      <section class="view" data-view="close" aria-labelledby="close-title">
+        <header class="head">
+          <div>
+            <h1 id="close-title" data-close-title></h1>
+            <p>Day 3 of a five-day close</p>
+          </div>
+          <button class="btn" type="button" data-lock disabled></button>
+        </header>
+
+        <div class="locked" data-locked hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+          <div><b data-locked-title></b><span>Closed in three days, two faster than last month. The consolidated pack is ready for the board.</span></div>
+        </div>
+
+        <div class="card progress">
+          <div class="progress__top"><b data-close-count></b><span data-close-note></span></div>
+          <div class="meter"><i data-meter></i></div>
+        </div>
+
+        <ol class="card" data-tasks></ol>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="dlg" data-move aria-labelledby="move-title">
+    <form method="dialog" novalidate>
+      <div class="dlg__head">
+        <h2 id="move-title">Move money</h2>
+        <button class="x" type="button" data-cancel aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+      <label class="field">From<select name="from"></select></label>
+      <label class="field">To<select name="to"></select></label>
+      <div class="field">
+        <label for="amount">Amount in USD</label>
+        <div class="amount"><span>$</span><input id="amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="250,000" /></div>
+        <div class="quick">
+          <button type="button" data-quick="50000">$50k</button>
+          <button type="button" data-quick="250000">$250k</button>
+          <button type="button" data-quick="1000000">$1M</button>
+        </div>
+      </div>
+      <p class="note" data-fx></p>
+      <p class="error" role="alert" data-error></p>
+      <div class="dlg__foot">
+        <button class="btn btn--ghost" type="button" data-cancel>Cancel</button>
+        <button class="btn" type="submit" value="move">Move money</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="demo.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const { $, $$ } = Demo;
+
+      /* Sample data */
+
+      const RATES = { USD: 1, EUR: 1.08, GBP: 1.27, CAD: 0.73, MXN: 0.055, SEK: 0.098 };
+      const REGIONS = { am: 'Americas', eu: 'Europe', uk: 'UK & Ireland' };
+      const BURN = { am: 640000, eu: 410000, uk: 270000 };
+      const entities = [
+        { id: 'inc', name: 'Halden Inc.', cc: 'US', region: 'am', cur: 'USD', bal: 11024318, status: 'ok' },
+        { id: 'pay', name: 'Halden Payments LLC', cc: 'US', region: 'am', cur: 'USD', bal: 4912077, status: 'ok' },
+        { id: 'labs', name: 'Halden Labs Inc.', cc: 'US', region: 'am', cur: 'USD', bal: 2318940, status: 'review' },
+        { id: 'ca', name: 'Halden Canada Ltd', cc: 'CA', region: 'am', cur: 'CAD', bal: 3104552, status: 'ok' },
+        { id: 'mx', name: 'Halden México S.A.', cc: 'MX', region: 'am', cur: 'MXN', bal: 18420300, status: 'attention' },
+        { id: 'gmbh', name: 'Halden GmbH', cc: 'DE', region: 'eu', cur: 'EUR', bal: 6803115, status: 'ok' },
+        { id: 'sas', name: 'Halden SAS', cc: 'FR', region: 'eu', cur: 'EUR', bal: 3210448, status: 'ok' },
+        { id: 'bv', name: 'Halden B.V.', cc: 'NL', region: 'eu', cur: 'EUR', bal: 2596020, status: 'ok' },
+        { id: 'es', name: 'Halden Iberia S.L.', cc: 'ES', region: 'eu', cur: 'EUR', bal: 1402887, status: 'ok' },
+        { id: 'se', name: 'Halden Nordic AB', cc: 'SE', region: 'eu', cur: 'SEK', bal: 9611230, status: 'ok' },
+        { id: 'ltd', name: 'Halden Ltd', cc: 'UK', region: 'uk', cur: 'GBP', bal: 4118904, status: 'ok' },
+        { id: 'svc', name: 'Halden Services Ltd', cc: 'UK', region: 'uk', cur: 'GBP', bal: 1604310, status: 'review' },
+        { id: 'ie', name: 'Halden Ireland DAC', cc: 'IE', region: 'uk', cur: 'EUR', bal: 2207615, status: 'ok' },
+        { id: 'hold', name: 'Halden Holdings Ltd', cc: 'UK', region: 'uk', cur: 'GBP', bal: 902118, status: 'ok' },
+      ];
+      const byId = Object.fromEntries(entities.map((e) => [e.id, e]));
+      const usd = (e) => e.bal * RATES[e.cur];
+
+      const bills = [
+        { vendor: 'Northbeam Cloud', inv: 'NB-20931', ent: 'inc', amt: 62180, due: 0, status: 'due' },
+        { vendor: 'Kettle Design Tools', inv: 'KD-1182', ent: 'inc', amt: 18400, due: 2, status: 'due' },
+        { vendor: 'Harbor Workspace', inv: 'HW-0318', ent: 'gmbh', amt: 14200, due: 3, status: 'due' },
+        { vendor: 'Quarry Analytics', inv: 'QA-5540', ent: 'labs', amt: 9240, due: 5, status: 'due' },
+        { vendor: 'Pine Recruiting', inv: 'PR-7711', ent: 'ltd', amt: 8900, due: 6, status: 'due' },
+        { vendor: 'Ostro Data', inv: 'OD-0381', ent: 'sas', amt: 2310, due: 4, status: 'approved' },
+        { vendor: 'Atlas Payroll', inv: 'AP-2290', ent: 'inc', amt: 27500, due: 9, status: 'approved' },
+        { vendor: 'Brightdesk CRM', inv: 'BD-44012', ent: 'inc', amt: 44000, due: 12, status: 'approved' },
+        { vendor: 'Linden Legal', inv: 'LL-0937', ent: 'bv', amt: 6750, due: -3, status: 'paid' },
+        { vendor: 'Fernhill Audit', inv: 'FA-1021', ent: 'hold', amt: 31000, due: -6, status: 'paid' },
+      ].map((b, i) => ({ ...b, id: i }));
+
+      const today = new Date();
+      const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1).toLocaleString('en-US', { month: 'long' });
+
+      const tasks = [
+        { id: 'bank', title: 'Reconcile every bank account', auto: 'recon', go: 'cash', owner: 'PS' },
+        { id: 'bills', title: 'Approve outstanding bills', auto: 'bills', go: 'payables', owner: 'DL' },
+        { id: 'payroll', title: 'Post payroll accruals', detail: 'All 14 entities', owner: 'PS', done: true },
+        { id: 'dep', title: 'Book depreciation', detail: 'Fixed asset schedule, version 12', owner: 'DL', done: true },
+        { id: 'prepaid', title: 'Amortise prepaid expenses', detail: '$412k across 9 contracts', owner: 'DL', done: true },
+        { id: 'fx', title: 'Revalue foreign currency balances', detail: 'Month-end rates for EUR, GBP, CAD, MXN and SEK', owner: 'MK', done: false },
+        { id: 'ic', title: 'Eliminate intercompany balances', detail: 'Six open pairs between entities', owner: 'MK', done: false },
+        { id: 'var', title: 'Explain P&L variances over 10%', detail: 'Cloud hosting and paid search', owner: 'PS', done: false },
+        { id: 'cfo', title: 'CFO review', detail: 'Sign off the consolidated pack', owner: 'JT', done: false },
+      ];
+
+      // A year of daily balances per entity, walking back from today. The Series B landed 290 days ago.
+      const DAYS = 365;
+      const RAISE = DAYS - 290;
+      const rand = Demo.seeded(11);
+      entities.forEach((e) => {
+        const s = new Array(DAYS + 1);
+        s[DAYS] = usd(e);
+        for (let t = DAYS; t > 0; t--) {
+          const noise = (rand() - 0.5) * 0.016;
+          let prev = s[t] * (1 + 0.00042 + noise);
+          if (t === RAISE) prev *= 0.62;
+          s[t - 1] = prev;
+        }
+        e.series = s;
+      });
+      const syncToday = (e) => (e.series[DAYS] = usd(e));
+
+      const state = { view: 'cash', region: 'all', range: 90, tab: 'due', selected: new Set(), locked: false };
+
+      /* Formatting */
+
+      const money = (v, cur = 'USD') =>
+        new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(v);
+      const short = (v, cur = 'USD', digits = 1) =>
+        new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, notation: 'compact', maximumFractionDigits: digits }).format(v);
+      const dateAt = (i, opts) => Demo.daysFrom(i - DAYS).toLocaleDateString('en-GB', opts);
+      const dueText = (b) => {
+        if (b.status === 'paid') return `Paid ${Demo.daysFrom(b.due).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`;
+        if (b.due === 0) return 'Today';
+        if (b.due === 1) return 'Tomorrow';
+        return Demo.daysFrom(b.due).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      };
+
+      /* Navigation */
+
+      const TITLES = { cash: 'Cash', payables: 'Payables', close: 'Close' };
+      function go(view) {
+        state.view = view;
+        $$('[data-go]').forEach((b) => (b.dataset.go === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+        $$('.view').forEach((v) => v.classList.toggle('is-on', v.dataset.view === view));
+        $('.main').scrollTop = 0;
+        Demo.route('/' + view);
+        if (view === 'cash') drawChart();
+      }
+      $$('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
+
+      /* Cash */
+
+      const inRegion = (e) => state.region === 'all' || e.region === state.region;
+
+      function renderCash() {
+        const list = entities.filter(inRegion);
+        const cash = list.reduce((s, e) => s + usd(e), 0);
+        const burn = Object.keys(BURN).filter((r) => state.region === 'all' || r === state.region).reduce((s, r) => s + BURN[r], 0);
+        const data = seriesFor();
+        const change = (data[data.length - 1] - data[0]) / data[0];
+        const span = state.range === 365 ? '12 months' : `${state.range} days`;
+        const open = list.filter((e) => e.status !== 'ok').length;
+
+        $('[data-kpi="cash"]').textContent = short(cash, 'USD', 1);
+        const ch = $('[data-kpi="change"]');
+        ch.textContent = `${change >= 0 ? '+' : '−'}${Math.abs(change * 100).toFixed(1)}% over ${span}`;
+        ch.className = change >= 0 ? 'up' : 'down';
+        $('[data-kpi="burn"]').textContent = short(burn, 'USD', 2);
+        $('[data-kpi="runway"]').textContent = `${Math.floor(cash / burn)} months`;
+        $('[data-kpi="entities"]').textContent = list.length;
+        $('[data-kpi="open"]').textContent = open ? `${open} waiting on reconciliation` : 'all reconciled';
+
+        const reconciled = entities.filter((e) => e.status === 'ok').length;
+        $('[data-recon-note]').textContent = `${reconciled} of ${entities.length} reconciled for ${lastMonth}`;
+
+        const STATUS = { ok: 'Reconciled', review: 'In review', attention: '2 unmatched' };
+        $('[data-entities]').innerHTML = list
+          .slice()
+          .sort((a, b) => usd(b) - usd(a))
+          .map(
+            (e) => `<tr data-row="${e.id}">
+              <td><div class="ent"><b class="cc">${e.cc}</b><span><strong>${e.name}</strong><small>${money(e.bal, e.cur)}</small></span></div></td>
+              <td class="col-region muted">${REGIONS[e.region]}</td>
+              <td class="r num col-native">${money(e.bal, e.cur)}</td>
+              <td class="r num col-usd">${money(usd(e))}</td>
+              <td class="col-status"><span class="status status--${e.status}">${STATUS[e.status]}</span></td>
+              <td class="r">${e.status === 'ok' ? '' : `<button class="linkish" type="button" data-recon="${e.id}">${e.status === 'attention' ? 'Match' : 'Reconcile'}</button>`}</td>
+            </tr>`
+          )
+          .join('');
+        drawChart();
+        renderBadges();
+      }
+
+      function seriesFor() {
+        const list = entities.filter(inRegion);
+        const n = state.range + 1;
+        const out = new Array(n).fill(0);
+        list.forEach((e) => {
+          for (let i = 0; i < n; i++) out[i] += e.series[DAYS - state.range + i];
+        });
+        return out;
+      }
+
+      $$('[data-region]').forEach((b) =>
+        b.addEventListener('click', () => {
+          state.region = b.dataset.region;
+          $$('[data-region]').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+          renderCash();
+        })
+      );
+      $$('[data-range]').forEach((b) =>
+        b.addEventListener('click', () => {
+          state.range = Number(b.dataset.range);
+          $$('[data-range]').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+          renderCash();
+        })
+      );
+
+      $('[data-entities]').addEventListener('click', (ev) => {
+        const btn = ev.target.closest('[data-recon]');
+        if (!btn) return;
+        const e = byId[btn.dataset.recon];
+        const was = e.status;
+        e.status = 'ok';
+        renderCash();
+        const row = $(`[data-row="${e.id}"]`);
+        if (row) row.classList.add('is-new');
+        Demo.toast(was === 'attention' ? `Matched 2 transactions. ${e.name} is reconciled.` : `${e.name} is reconciled`);
+        renderClose();
+      });
+
+      /* Chart */
+
+      const plot = $('[data-plot]');
+      const svg = $('[data-chart]');
+      const tip = $('.tip');
+      const chart = { data: [], x: null, y: null, idx: -1, pad: { l: 54, r: 16, t: 18, b: 30 } };
+
+      function niceStep(span) {
+        const raw = span / 4;
+        const mag = 10 ** Math.floor(Math.log10(raw));
+        const f = raw / mag;
+        return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * mag;
+      }
+
+      function drawChart() {
+        if (state.view !== 'cash') return;
+        const w = plot.clientWidth;
+        const h = plot.clientHeight;
+        if (!w) return;
+        const data = seriesFor();
+        const { pad } = chart;
+        let lo = Math.min(...data);
+        let hi = Math.max(...data);
+        const step = niceStep(hi - lo || hi * 0.1);
+        lo = Math.floor(lo / step) * step;
+        hi = Math.ceil(hi / step) * step;
+        if (hi === lo) hi = lo + step;
+        const n = data.length;
+        const x = (i) => pad.l + (i / (n - 1)) * (w - pad.l - pad.r);
+        const y = (v) => pad.t + (1 - (v - lo) / (hi - lo)) * (h - pad.t - pad.b);
+        Object.assign(chart, { data, x, y });
+
+        let grid = '';
+        for (let v = lo; v <= hi + step / 2; v += step) {
+          grid += `<line x1="${pad.l}" x2="${w - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="#eef0f4"/>`;
+          grid += `<text x="${pad.l - 10}" y="${y(v) + 4}" text-anchor="end">${short(v, 'USD', 1)}</text>`;
+        }
+        const ticks = w < 480 ? 3 : 5;
+        for (let k = 0; k < ticks; k++) {
+          const i = Math.round((k / (ticks - 1)) * (n - 1));
+          const anchor = k === 0 ? 'start' : k === ticks - 1 ? 'end' : 'middle';
+          const label = dateAt(DAYS - state.range + i, state.range === 365 ? { month: 'short', year: '2-digit' } : { day: 'numeric', month: 'short' });
+          grid += `<text x="${x(i)}" y="${h - 8}" text-anchor="${anchor}">${label}</text>`;
+        }
+        const line = data.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+        const area = `${line}L${x(n - 1)} ${h - pad.b}L${x(0)} ${h - pad.b}Z`;
+        let raise = '';
+        const ri = RAISE - (DAYS - state.range);
+        if (ri > 0 && ri < n) {
+          raise = `<line x1="${x(ri)}" x2="${x(ri)}" y1="${pad.t}" y2="${h - pad.b}" stroke="#9aa4b8" stroke-dasharray="3 4"/>
+            <text x="${x(ri) + 8}" y="${pad.t + 10}" style="fill:#5f6472;font-weight:500">Series B</text>`;
+        }
+        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        svg.innerHTML = `<defs><linearGradient id="ll-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c8bff" stop-opacity=".22"/><stop offset="1" stop-color="#2c8bff" stop-opacity="0"/></linearGradient></defs>
+          ${grid}${raise}
+          <path d="${area}" fill="url(#ll-fill)"/>
+          <path d="${line}" fill="none" stroke="#0a4dff" stroke-width="2" stroke-linejoin="round"/>
+          <g data-cross style="display:none"><line y1="${pad.t}" y2="${h - pad.b}" stroke="#14141c" stroke-opacity=".25"/><circle r="5" fill="#fff" stroke="#0a4dff" stroke-width="2.5"/></g>`;
+        plot.setAttribute('aria-label', `Cash over ${state.range === 365 ? '12 months' : state.range + ' days'}, from ${short(data[0])} to ${short(data[n - 1])}. Use the arrow keys to read each day.`);
+        if (chart.idx >= n) chart.idx = n - 1;
+        if (chart.idx >= 0) showPoint(chart.idx);
+      }
+
+      function showPoint(i) {
+        const { data, x, y } = chart;
+        chart.idx = i;
+        const cross = $('[data-cross]', svg);
+        cross.style.display = '';
+        const px = x(i);
+        const py = y(data[i]);
+        $('line', cross).setAttribute('x1', px);
+        $('line', cross).setAttribute('x2', px);
+        $('circle', cross).setAttribute('cx', px);
+        $('circle', cross).setAttribute('cy', py);
+        $('[data-tip-date]').textContent = dateAt(DAYS - state.range + i, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+        $('[data-tip-value]').textContent = '$' + (data[i] / 1e6).toFixed(2) + 'M';
+        tip.hidden = false;
+        const half = tip.offsetWidth / 2;
+        tip.style.left = `${Math.min(Math.max(px, half), plot.clientWidth - half)}px`;
+        tip.style.top = `${Math.max(py - 12, tip.offsetHeight)}px`;
+      }
+
+      function hidePoint() {
+        chart.idx = -1;
+        tip.hidden = true;
+        const cross = $('[data-cross]', svg);
+        if (cross) cross.style.display = 'none';
+      }
+
+      plot.addEventListener('pointermove', (e) => {
+        const r = plot.getBoundingClientRect();
+        const { pad, data } = chart;
+        const f = (e.clientX - r.left - pad.l) / (r.width - pad.l - pad.r);
+        showPoint(Math.round(Math.min(1, Math.max(0, f)) * (data.length - 1)));
+      });
+      plot.addEventListener('pointerleave', hidePoint);
+      plot.addEventListener('blur', hidePoint);
+      plot.addEventListener('keydown', (e) => {
+        const n = chart.data.length;
+        const step = e.shiftKey ? 7 : 1;
+        if (e.key === 'ArrowRight') showPoint(Math.min(n - 1, (chart.idx < 0 ? n - 1 : chart.idx) + step));
+        else if (e.key === 'ArrowLeft') showPoint(Math.max(0, (chart.idx < 0 ? n - 1 : chart.idx) - step));
+        else return;
+        e.preventDefault();
+      });
+      new ResizeObserver(drawChart).observe(plot);
+
+      /* Move money */
+
+      const move = $('[data-move]');
+      const form = $('form', move);
+      const parseAmount = (text) => {
+        const m = String(text).trim().toLowerCase().replace(/[$,\s]/g, '').match(/^(\d*\.?\d+)([km]?)$/);
+        if (!m) return NaN;
+        return Number(m[1]) * (m[2] === 'k' ? 1e3 : m[2] === 'm' ? 1e6 : 1);
+      };
+
+      function fillSelect(sel, value) {
+        sel.innerHTML = entities.map((e) => `<option value="${e.id}">${e.name} (${short(e.bal, e.cur, 1)})</option>`).join('');
+        sel.value = value;
+      }
+
+      function updateNote() {
+        const from = byId[form.from.value];
+        const to = byId[form.to.value];
+        const amount = parseAmount(form.amount.value);
+        const note = $('[data-fx]');
+        if (from === to) {
+          note.textContent = 'Pick two different entities.';
+          return;
+        }
+        const value = Number.isFinite(amount) && amount > 0 ? amount : 250000;
+        if (from.cur === to.cur && to.cur === 'USD') {
+          note.textContent = `${to.name} receives ${money(value)}. Arrives in a few minutes.`;
+        } else {
+          note.textContent = `${to.name} receives ${money(value / RATES[to.cur], to.cur)} at 1 ${to.cur} = ${RATES[to.cur]} USD. Arrives tomorrow.`;
+        }
+      }
+
+      $('[data-open-move]').addEventListener('click', () => {
+        fillSelect(form.from, 'inc');
+        fillSelect(form.to, 'gmbh');
+        form.amount.value = '';
+        $('[data-error]').textContent = '';
+        updateNote();
+        move.showModal();
+        if (!Demo.mobile.matches) form.amount.focus();
+      });
+      $$('[data-cancel]', move).forEach((b) => b.addEventListener('click', () => move.close()));
+      move.addEventListener('click', (e) => {
+        if (e.target === move) move.close();
+      });
+      $$('[data-quick]', move).forEach((b) =>
+        b.addEventListener('click', () => {
+          form.amount.value = Number(b.dataset.quick).toLocaleString('en-US');
+          $('[data-error]').textContent = '';
+          updateNote();
+        })
+      );
+      ['input', 'change'].forEach((t) => form.addEventListener(t, updateNote));
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const from = byId[form.from.value];
+        const to = byId[form.to.value];
+        const amount = parseAmount(form.amount.value);
+        const error = $('[data-error]');
+        if (from === to) return (error.textContent = 'Choose a different entity to move money to.');
+        if (!Number.isFinite(amount) || amount <= 0) return (error.textContent = 'Enter an amount, like 250,000 or 250k.');
+        if (amount > usd(from)) return (error.textContent = `${from.name} has ${short(usd(from), 'USD', 2)} available.`);
+        from.bal -= amount / RATES[from.cur];
+        to.bal += amount / RATES[to.cur];
+        syncToday(from);
+        syncToday(to);
+        move.close();
+        $('[data-synced]').textContent = 'just now';
+        renderCash();
+        [from, to].forEach((x) => $(`[data-row="${x.id}"]`)?.classList.add('is-new'));
+        Demo.toast(`Moved ${money(amount)} from ${from.name} to ${to.name}`);
+      });
+
+      /* Payables */
+
+      const usdOf = (b) => b.amt * RATES[byId[b.ent].cur];
+
+      function renderPayables() {
+        ['due', 'approved', 'paid'].forEach((s) => {
+          const list = bills.filter((b) => b.status === s);
+          $(`[data-sum="${s}"]`).textContent = short(list.reduce((t, b) => t + usdOf(b), 0), 'USD', 1);
+          $(`[data-sum-n="${s}"]`).textContent = `${list.length} bill${list.length === 1 ? '' : 's'}`;
+          $(`[data-tab-n="${s}"]`).textContent = list.length || '';
+        });
+        $$('[data-tab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === state.tab)));
+
+        const list = bills.filter((b) => b.status === state.tab).sort((a, b) => a.due - b.due);
+        const selectable = state.tab !== 'paid';
+        $('[data-all]').disabled = !selectable || !list.length;
+        $('[data-all]').checked = selectable && list.length > 0 && list.every((b) => state.selected.has(b.id));
+        $('[data-bills]').innerHTML = list
+          .map((b) => {
+            const e = byId[b.ent];
+            const sel = state.selected.has(b.id);
+            return `<tr class="${sel ? 'is-sel' : ''}" data-bill="${b.id}">
+              <td class="ck">${selectable ? `<input type="checkbox" data-pick="${b.id}" ${sel ? 'checked' : ''} aria-label="Select ${b.vendor}"/>` : ''}</td>
+              <td><div class="vendor"><strong>${b.vendor}</strong><small>${e.name}</small></div><span class="muted" style="font-size:12px">${b.inv}</span></td>
+              <td class="col-entity muted">${e.name}</td>
+              <td class="col-due ${b.status !== 'paid' && b.due <= 1 ? 'due-soon' : ''}">${dueText(b)}</td>
+              <td class="r num col-amount">${money(b.amt, e.cur)}</td>
+            </tr>`;
+          })
+          .join('');
+        const empty = $('[data-bills-empty]');
+        empty.hidden = list.length > 0;
+        empty.textContent = state.tab === 'due' ? 'Every bill is approved. Nothing is waiting on you.' : state.tab === 'approved' ? 'Nothing is waiting to be paid.' : 'No bills paid yet this month.';
+        renderBar();
+        renderBadges();
+      }
+
+      function renderBar() {
+        const bar = $('[data-bar]');
+        const picked = bills.filter((b) => state.selected.has(b.id));
+        bar.hidden = !picked.length;
+        if (!picked.length) return;
+        const total = picked.reduce((t, b) => t + usdOf(b), 0);
+        $('[data-bar-n]').textContent = `${picked.length} bill${picked.length === 1 ? '' : 's'} selected`;
+        $('[data-bar-total]').textContent = `${money(total)} in total`;
+        $('[data-act]').textContent = state.tab === 'due' ? `Approve ${picked.length}` : `Pay ${picked.length} now`;
+      }
+
+      $$('[data-tab]').forEach((t) =>
+        t.addEventListener('click', () => {
+          state.tab = t.dataset.tab;
+          state.selected.clear();
+          renderPayables();
+        })
+      );
+      $('[data-bills]').addEventListener('change', (e) => {
+        const box = e.target.closest('[data-pick]');
+        if (!box) return;
+        const id = Number(box.dataset.pick);
+        box.checked ? state.selected.add(id) : state.selected.delete(id);
+        renderPayables();
+      });
+      $('[data-bills]').addEventListener('click', (e) => {
+        if (e.target.closest('input')) return;
+        const row = e.target.closest('[data-bill]');
+        const box = row && $('input', row);
+        if (box) box.click();
+      });
+      $('[data-all]').addEventListener('change', (e) => {
+        const list = bills.filter((b) => b.status === state.tab);
+        list.forEach((b) => (e.target.checked ? state.selected.add(b.id) : state.selected.delete(b.id)));
+        renderPayables();
+      });
+      $('[data-clear]').addEventListener('click', () => {
+        state.selected.clear();
+        renderPayables();
+      });
+      $('[data-act]').addEventListener('click', () => {
+        const picked = bills.filter((b) => state.selected.has(b.id));
+        if (state.tab === 'due') {
+          picked.forEach((b) => (b.status = 'approved'));
+          Demo.toast(`Approved ${picked.length} bill${picked.length === 1 ? '' : 's'}. They’re ready to pay.`);
+        } else {
+          const total = picked.reduce((t, b) => t + usdOf(b), 0);
+          picked.forEach((b) => {
+            b.status = 'paid';
+            b.due = 0;
+            byId[b.ent].bal -= b.amt;
+            syncToday(byId[b.ent]);
+          });
+          Demo.toast(`Paid ${picked.length} bill${picked.length === 1 ? '' : 's'}. ${money(total)} leaves today.`);
+          renderCash();
+        }
+        state.selected.clear();
+        renderPayables();
+        renderClose();
+      });
+
+      /* Close */
+
+      function autoDone(t) {
+        if (t.auto === 'recon') return entities.every((e) => e.status === 'ok');
+        if (t.auto === 'bills') return !bills.some((b) => b.status === 'due');
+        return t.done;
+      }
+
+      function autoDetail(t) {
+        if (t.auto === 'recon') {
+          const n = entities.filter((e) => e.status === 'ok').length;
+          return `${n} of ${entities.length} entities reconciled`;
+        }
+        const n = bills.filter((b) => b.status === 'due').length;
+        return n ? `${n} bill${n === 1 ? '' : 's'} waiting for approval` : 'Every bill is approved';
+      }
+
+      const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+      function renderClose() {
+        $('[data-close-title]').textContent = `${lastMonth} close`;
+        $('[data-locked-title]').textContent = `${lastMonth} is locked`;
+        const done = tasks.filter(autoDone).length;
+        $('[data-close-count]').textContent = `${done} of ${tasks.length} tasks done`;
+        const left = tasks.length - done;
+        $('[data-close-note]').textContent = state.locked ? 'Period locked' : left ? `${left} to go before you can lock the period` : 'Everything is done. Lock the period when you’re ready.';
+        $('[data-meter]').style.setProperty('--p', done / tasks.length);
+        const lock = $('[data-lock]');
+        lock.disabled = state.locked || left > 0;
+        lock.textContent = state.locked ? 'Locked' : `Lock ${lastMonth}`;
+        $('[data-locked]').hidden = !state.locked;
+
+        $('[data-tasks]').innerHTML = tasks
+          .map((t) => {
+            const isDone = autoDone(t);
+            const detail = t.auto ? autoDetail(t) : t.detail;
+            const side = t.auto && !isDone ? `<button class="linkish" type="button" data-go-to="${t.go}">Open ${TITLES[t.go]}</button>` : '';
+            return `<li class="task ${isDone ? 'is-done' : ''} ${t.auto ? 'is-auto' : ''}">
+              <button class="tick" type="button" role="checkbox" aria-checked="${isDone}" aria-label="${t.title}" data-task="${t.id}" ${t.auto || state.locked ? 'disabled' : ''} ${t.auto ? 'title="Ticks itself when the work is done"' : ''}>${CHECK}</button>
+              <div><p class="task__title">${t.title}</p><p class="task__detail">${detail}</p></div>
+              <div class="task__side">${side}<span class="who" title="Owner">${t.owner}</span></div>
+            </li>`;
+          })
+          .join('');
+        renderBadges();
+      }
+
+      $('[data-tasks]').addEventListener('click', (e) => {
+        const tick = e.target.closest('[data-task]');
+        if (tick) {
+          const t = tasks.find((x) => x.id === tick.dataset.task);
+          t.done = !t.done;
+          renderClose();
+          $(`[data-task="${t.id}"]`).focus();
+          return;
+        }
+        const link = e.target.closest('[data-go-to]');
+        if (link) go(link.dataset.goTo);
+      });
+      $('[data-lock]').addEventListener('click', () => {
+        state.locked = true;
+        renderClose();
+        Demo.toast(`${lastMonth} is locked`);
+      });
+
+      function renderBadges() {
+        const due = bills.filter((b) => b.status === 'due').length;
+        $('[data-badge="payables"]').textContent = due || '';
+        const left = tasks.filter((t) => !autoDone(t)).length;
+        $('[data-badge="close"]').textContent = state.locked ? '' : left || '';
+      }
+
+      renderCash();
+      renderPayables();
+      renderClose();
+      Demo.route('/cash');
+    })();
+  </script>
+</body>
+</html>

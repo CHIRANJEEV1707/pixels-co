@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Quillon demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo.css" />
+  <style>
+    :root {
+      --bg: #0f1016;
+      --panel: #13141c;
+      --raise: #1a1b27;
+      --line: rgba(255, 255, 255, 0.07);
+      --text: #e9e9f0;
+      --muted: #a2a4b8;
+      --faint: #6f7288;
+      --violet: #8f7bff;
+      --cyan: #2cb9ff;
+      --grad: linear-gradient(135deg, #8f7bff, #2cb9ff);
+      --focus: #8f7bff;
+      --toast-bg: #f1efff;
+      --toast-fg: #14131f;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr) 290px;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* Ticket list */
+    .list {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border-right: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .list__head {
+      display: grid;
+      gap: 14px;
+      padding: 16px 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .mark {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background: var(--grad);
+      box-shadow: 0 0 18px -2px rgba(143, 123, 255, 0.7);
+    }
+
+    .brand small {
+      margin-left: auto;
+      color: var(--faint);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .stat {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(143, 123, 255, 0.08);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat b {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 18px;
+    }
+
+    .tabs button {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      border-bottom: 2px solid transparent;
+      color: var(--faint);
+      font-weight: 500;
+    }
+
+    .tabs button[aria-selected="true"] {
+      border-color: var(--violet);
+      color: var(--text);
+    }
+
+    .count {
+      min-width: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      font-size: 11px;
+      line-height: 18px;
+      text-align: center;
+    }
+
+    .tickets {
+      flex: 1;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    .ticket {
+      position: relative;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      gap: 3px 10px;
+      width: 100%;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+      color: var(--muted);
+      text-align: left;
+      transition: background-color 0.15s ease;
+    }
+
+    .ticket:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .ticket[aria-current="true"] {
+      background: rgba(124, 92, 255, 0.13);
+      box-shadow: inset 2px 0 0 var(--violet);
+    }
+
+    .ticket .avatar {
+      grid-row: 1 / span 2;
+    }
+
+    .ticket strong {
+      overflow: hidden;
+      color: var(--text);
+      font-weight: 500;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ticket time {
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .ticket span {
+      grid-column: 2 / -1;
+      overflow: hidden;
+      font-size: 13px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ticket.is-unread strong::after {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-left: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      vertical-align: 1px;
+    }
+
+    .ticket.is-leaving {
+      animation: leave 0.45s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+    }
+
+    @keyframes leave {
+      to {
+        opacity: 0;
+        transform: translateX(-24px);
+      }
+    }
+
+    .tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 0 6px;
+      border-radius: 4px;
+      background: rgba(44, 185, 255, 0.14);
+      color: #8fd8ff;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 17px;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #262742;
+      color: #d4d1ff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .list__empty {
+      padding: 40px 20px;
+      color: var(--faint);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* Thread */
+    .thread {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .thread__head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 64px;
+      padding: 12px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .thread__head h1 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .thread__head p {
+      color: var(--faint);
+      font-size: 13px;
+    }
+
+    .back {
+      display: none;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      margin-left: -8px;
+      border-radius: 10px;
+      color: var(--muted);
+    }
+
+    .back svg,
+    .ico {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .state {
+      margin-left: auto;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .state--sent {
+      background: rgba(52, 211, 153, 0.12);
+      color: #6ee7b7;
+    }
+
+    .thread__body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+      padding: 22px;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    .msg {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 12px;
+      max-width: 640px;
+      animation: in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .msg__meta {
+      margin-bottom: 4px;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .msg__meta b {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .bubble {
+      padding: 12px 14px;
+      border-radius: 4px 14px 14px 14px;
+      background: var(--raise);
+      color: #d9dae6;
+      white-space: pre-line;
+    }
+
+    .msg--agent {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: end;
+      margin-left: auto;
+    }
+
+    .msg--agent .msg__meta {
+      text-align: right;
+    }
+
+    .msg--agent .bubble {
+      border-radius: 14px 4px 14px 14px;
+      background: linear-gradient(160deg, rgba(143, 123, 255, 0.26), rgba(44, 185, 255, 0.14));
+      color: #f1efff;
+    }
+
+    .sys {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      align-self: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.1);
+      color: #6ee7b7;
+      font-size: 12px;
+      animation: in 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sys svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @keyframes in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+
+    /* Account details inside the thread, for screens without the side panel */
+    .acct {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+
+    .acct summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .acct summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .acct summary::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-left: auto;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 0.2s ease;
+    }
+
+    .acct[open] summary::after {
+      transform: rotate(225deg) translateY(-2px);
+    }
+
+    .acct .facts,
+    .acct .sources {
+      padding: 0 14px 12px;
+    }
+
+    /* The draft */
+    .composer {
+      padding: 0 22px 22px;
+    }
+
+    .draft {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      background: linear-gradient(#15161f, #15161f) padding-box, var(--grad) border-box;
+      box-shadow: 0 0 60px -20px rgba(143, 123, 255, 0.55);
+    }
+
+    .draft__label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #cfc7ff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .draft__label i {
+      width: 8px;
+      height: 8px;
+      background: var(--grad);
+    }
+
+    .draft__label em {
+      margin-left: auto;
+      color: var(--faint);
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    .draft__text,
+    .draft__edit {
+      min-height: 72px;
+      max-height: 34vh;
+      overflow: auto;
+      color: #f1f1f7;
+      font-size: 14.5px;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .draft__edit {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(143, 123, 255, 0.45);
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.25);
+      resize: none;
+      white-space: pre-wrap;
+    }
+
+    .draft__edit:focus {
+      outline: 3px solid rgba(143, 123, 255, 0.25);
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      margin-left: 2px;
+      background: var(--cyan);
+      vertical-align: -0.15em;
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .thinking {
+      background: linear-gradient(90deg, #6f7288 0%, #e1dcff 50%, #6f7288 100%) 0 0 / 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 1.4s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: -200% 0;
+      }
+    }
+
+    .draft__action {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(44, 185, 255, 0.08);
+      color: #a8e2ff;
+      font-size: 13px;
+    }
+
+    .draft__action svg {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .draft__row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .send {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      background: var(--violet);
+      color: #0f1016;
+      font-weight: 600;
+      transition: filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .send:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+
+    .send:disabled,
+    .pill:disabled {
+      opacity: 0.4;
+    }
+
+    .send kbd {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(15, 16, 22, 0.16);
+      font: 500 11px/1.4 inherit;
+    }
+
+    .pill {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      background: #1f2030;
+      color: #c4c5d6;
+      font-weight: 500;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .pill:hover:not(:disabled) {
+      background: #282a3d;
+      color: var(--text);
+    }
+
+    .pill[aria-pressed="true"] {
+      background: rgba(143, 123, 255, 0.2);
+      color: #e1dcff;
+      box-shadow: inset 0 0 0 1px rgba(143, 123, 255, 0.5);
+    }
+
+    .tones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .sent-note {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Inbox zero */
+    .zero {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 14px;
+      padding: 32px;
+      background: var(--bg);
+      text-align: center;
+      animation: in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .zero__mark {
+      display: grid;
+      grid-template-columns: repeat(3, 16px);
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .zero__mark i {
+      height: 16px;
+      border-radius: 3px;
+      background: var(--grad);
+      box-shadow: 0 0 24px -4px rgba(143, 123, 255, 0.8);
+    }
+
+    .zero__mark i:nth-child(2),
+    .zero__mark i:nth-child(4),
+    .zero__mark i:nth-child(9) {
+      opacity: 0.15;
+    }
+
+    .zero h2 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .zero p {
+      max-width: 340px;
+      color: var(--muted);
+    }
+
+    .app.is-zero .ctx > * {
+      visibility: hidden;
+    }
+
+    /* Context */
+    .ctx {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 0;
+      padding: 22px 18px;
+      overflow: auto;
+      border-left: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .who {
+      display: grid;
+      justify-items: start;
+      gap: 10px;
+    }
+
+    .who .avatar {
+      width: 44px;
+      height: 44px;
+      font-size: 14px;
+    }
+
+    .who h2 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .who p {
+      color: var(--faint);
+      font-size: 13px;
+    }
+
+    .facts {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .facts div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .facts dt {
+      color: var(--faint);
+    }
+
+    .facts dd {
+      margin: 0;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .ctx h3 {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .sources {
+      display: grid;
+      gap: 8px;
+    }
+
+    .source {
+      display: grid;
+      gap: 2px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .source small {
+      color: #b4a9ff;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .source span {
+      color: var(--muted);
+    }
+
+    /* Mid-size: the side panel folds into the thread */
+    @media (max-width: 1080px) {
+      .app {
+        grid-template-columns: 290px minmax(0, 1fr);
+      }
+
+      .ctx {
+        display: none;
+      }
+
+      .acct {
+        display: block;
+      }
+
+      .tones {
+        margin-left: 0;
+      }
+    }
+
+    /* Phones: the list, then the thread slides over it */
+    @media (max-width: 720px) {
+      .app {
+        position: relative;
+        display: block;
+        overflow: hidden;
+      }
+
+      .list,
+      .thread {
+        position: absolute;
+        inset: 0;
+      }
+
+      .list {
+        border-right: 0;
+      }
+
+      .list__head {
+        padding-top: calc(14px + env(safe-area-inset-top));
+      }
+
+      .thread {
+        z-index: 2;
+        background: var(--bg);
+        transform: translateX(100%);
+        transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+        visibility: hidden;
+      }
+
+      .app.is-reading .thread {
+        transform: none;
+        visibility: visible;
+      }
+
+      .app:not(.is-reading) .thread {
+        transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.42s;
+      }
+
+      .back {
+        display: grid;
+      }
+
+      .thread__head {
+        min-height: 58px;
+        padding: 8px 14px;
+        padding-top: calc(8px + env(safe-area-inset-top));
+      }
+
+      .thread__head h1 {
+        font-size: 15px;
+      }
+
+      .thread__head p {
+        font-size: 12px;
+      }
+
+      .thread__body {
+        padding: 16px 14px;
+      }
+
+      .msg--agent {
+        max-width: 92%;
+      }
+
+      .composer {
+        padding: 0 10px calc(10px + env(safe-area-inset-bottom));
+      }
+
+      .draft {
+        gap: 10px;
+        padding: 14px;
+      }
+
+      .draft__text,
+      .draft__edit {
+        max-height: 38vh;
+        font-size: 14px;
+      }
+
+      .send kbd {
+        display: none;
+      }
+
+      .draft__row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+      }
+
+      .send {
+        justify-content: center;
+      }
+
+      .tones {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .tones .pill {
+        padding: 0 6px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" data-app>
+    <section class="list" aria-label="Tickets">
+      <header class="list__head">
+        <div class="brand"><b class="mark"></b>Quillon<small>Paywise support</small></div>
+        <p class="stat" data-stat></p>
+        <div class="tabs" role="tablist" aria-label="Ticket status">
+          <button type="button" role="tab" data-tab="open" aria-selected="true">Open<span class="count" data-count="open"></span></button>
+          <button type="button" role="tab" data-tab="sent" aria-selected="false">Sent<span class="count" data-count="sent"></span></button>
+        </div>
+      </header>
+      <div class="tickets" data-tickets></div>
+    </section>
+
+    <section class="thread" aria-label="Conversation">
+      <header class="thread__head">
+        <button class="back" type="button" data-back aria-label="Back to tickets">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <div><h1 data-subject></h1><p data-from></p></div>
+        <span class="state" data-state></span>
+      </header>
+      <div class="thread__body" data-body>
+        <details class="acct" data-acct>
+          <summary data-acct-summary></summary>
+          <dl class="facts" data-acct-facts></dl>
+        </details>
+        <div data-messages style="display: contents"></div>
+      </div>
+      <div class="composer" data-composer></div>
+      <div class="zero" data-zero hidden>
+        <div class="zero__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h2>Inbox zero</h2>
+        <p data-zero-text></p>
+        <button class="pill" type="button" data-reset>Start over</button>
+      </div>
+    </section>
+
+    <aside class="ctx" aria-label="Customer">
+      <div class="who"><b class="avatar" data-ctx-avatar></b><div><h2 data-ctx-name></h2><p data-ctx-email></p></div></div>
+      <dl class="facts" data-ctx-facts></dl>
+      <h3>Sources Quillon used</h3>
+      <ul class="sources" data-ctx-sources></ul>
+    </aside>
+  </div>
+
+  <script src="demo.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const { $, $$, escape } = Demo;
+
+      /* Sample tickets. Each has the reply Quillon drafts and three rewrites. */
+      const tickets = [
+        {
+          id: 'maria', name: 'Maria Keller', initials: 'MK', email: 'maria@brightpay.io', company: 'Brightpay', plan: 'Scale', mrr: '$1,240', since: '2022', ago: 2,
+          subject: 'CSV export keeps spinning',
+          ask: 'Hi! Since this morning the CSV export on the invoices page just spins. We need it for month-end today.',
+          thanks: 'That worked, thank you so much!',
+          sources: [['Status note', 'Export queue fix deployed at 10:14'], ['Help article', 'Exporting invoices to CSV']],
+          drafts: {
+            usual: 'Hi Maria, thanks for flagging this. We shipped a fix for the export queue at 10:14 this morning, so a refresh should get your CSV moving. If it still spins, reply here and I’ll send the file over myself so month-end isn’t held up.\n\nJamie',
+            shorter: 'Hi Maria, we fixed the export queue at 10:14. Refresh and your CSV should download. Still stuck? Reply and I’ll send the file myself.\n\nJamie',
+            friendlier: 'Hi Maria! So sorry for the spinning wheel on a month-end day, of all days. Good news: we shipped a fix for the export queue at 10:14, so a quick refresh should do it. If it doesn’t, just reply and I’ll send the CSV over myself.\n\nJamie',
+            formal: 'Hello Maria,\n\nThank you for reporting this. A fix for the export queue was deployed at 10:14 today, and refreshing the invoices page should allow the export to complete. Should the issue persist, please reply and I will provide the file directly.\n\nKind regards,\nJamie',
+          },
+        },
+        {
+          id: 'tom', name: 'Tom Okafor', initials: 'TO', email: 'tom@harborcoffee.co', company: 'Harbor Coffee', plan: 'Team', mrr: '$144', since: '2024', ago: 9,
+          subject: 'Add a seat to our plan',
+          ask: 'Hey, can we add one more seat for our new hire Jess? She starts Monday.',
+          thanks: 'Perfect, invite sent. Cheers!',
+          action: ['Add 1 seat to Harbor Coffee, prorated $11.20', 'Added 1 seat to Harbor Coffee'],
+          sources: [['Billing', 'Team plan, 6 seats at $24, renews on the 3rd'], ['Help article', 'Adding and removing seats']],
+          drafts: {
+            usual: 'Hi Tom, done. I’ve added a seat to your Team plan, so you can invite Jess from Settings, then Team, whenever you’re ready. You’ll see a prorated $11.20 on your next invoice, then $24 a month after that.\n\nJamie',
+            shorter: 'Hi Tom, seat added. Invite Jess from Settings, then Team. It’s $11.20 prorated this month, then $24 a month.\n\nJamie',
+            friendlier: 'Hi Tom! Welcome aboard, Jess. I’ve added the seat, so you can send her an invite from Settings, then Team, before Monday. It’s a prorated $11.20 on the next invoice and $24 a month from then on.\n\nJamie',
+            formal: 'Hello Tom,\n\nI have added one seat to your Team plan. You may now invite Jess from Settings, under Team. A prorated charge of $11.20 will appear on your next invoice, followed by $24 per month.\n\nKind regards,\nJamie',
+          },
+        },
+        {
+          id: 'aiko', name: 'Aiko Sato', initials: 'AS', email: 'aiko@kumolabs.jp', company: 'Kumo Labs', plan: 'Enterprise', mrr: '$5,600', since: '2021', ago: 21,
+          subject: 'SSO with Okta',
+          ask: 'We’re rolling out Okta next week. Do you support SAML SSO and SCIM provisioning? We have about 140 users.',
+          thanks: 'Great, let’s do a call on Tuesday.',
+          sources: [['Docs', 'SAML SSO and SCIM with Okta'], ['Account', 'Enterprise plan, 140 seats']],
+          drafts: {
+            usual: 'Hi Aiko, yes to both. Your Enterprise plan includes SAML SSO and SCIM, and Okta is one of our tested providers. Setup takes about 20 minutes: add Paywise from the Okta app catalogue, paste two URLs into Settings, then Security, and turn on provisioning. Happy to join a call while you do it.\n\nJamie',
+            shorter: 'Hi Aiko, yes, SAML SSO and SCIM are both on your Enterprise plan, and Okta is supported. Setup takes about 20 minutes from Settings, then Security. Want me on a call for it?\n\nJamie',
+            friendlier: 'Hi Aiko! Great timing. You get both SAML SSO and SCIM on Enterprise, and Okta works really well with us. Setup is about 20 minutes: add Paywise from the Okta catalogue, paste two URLs into Settings, then Security, and switch on provisioning. I’m glad to hop on a call while you set it up.\n\nJamie',
+            formal: 'Hello Aiko,\n\nYes, your Enterprise plan includes both SAML single sign-on and SCIM provisioning, and Okta is a supported identity provider. Configuration typically takes 20 minutes and begins under Settings, Security. I would be glad to arrange a call to assist.\n\nKind regards,\nJamie',
+          },
+        },
+        {
+          id: 'rui', name: 'Rui Barros', initials: 'RB', email: 'rui@lisboabikes.pt', company: 'Lisboa Bikes', plan: 'Starter', mrr: '$49', since: '2025', ago: 58,
+          subject: 'Charged twice in March',
+          ask: 'Hi, we were charged twice for March. Can you refund one of them please?',
+          thanks: 'Thanks Jamie, I can see it pending already.',
+          action: ['Refund $49 to the Visa ending 4242', 'Refunded $49 to the Visa ending 4242'],
+          sources: [['Billing', 'Two $49 charges on 3 March'], ['Policy', 'Duplicate charges are refunded in full']],
+          drafts: {
+            usual: 'Hi Rui, sorry about that. You’re right, the March renewal went through twice on the 3rd. I’ve refunded the duplicate $49 to your Visa ending 4242, and it should show within five business days. Thanks for catching it.\n\nJamie',
+            shorter: 'Hi Rui, you were charged twice on 3 March. I’ve refunded the extra $49 to your Visa ending 4242. Allow up to five business days.\n\nJamie',
+            friendlier: 'Hi Rui, sorry for the double charge, that’s on us! I’ve refunded the extra $49 to your Visa ending 4242, so you should see it within five business days. Thanks for letting us know.\n\nJamie',
+            formal: 'Hello Rui,\n\nPlease accept our apologies. Our records confirm that your March renewal was charged twice on the 3rd. The duplicate payment of $49 has been refunded to your Visa ending 4242 and should appear within five business days.\n\nKind regards,\nJamie',
+          },
+        },
+        {
+          id: 'lena', name: 'Lena Dahl', initials: 'LD', email: 'lena@fernway.com', company: 'Fernway', plan: 'Scale', mrr: '$980', since: '2023', ago: 112,
+          subject: 'Webhook retries',
+          ask: 'Quick one: how many times do you retry a failed webhook, and over what window?',
+          thanks: 'Exactly what I needed, thanks.',
+          sources: [['Docs', 'Webhook delivery and retries']],
+          drafts: {
+            usual: 'Hi Lena, we retry a failed webhook up to 8 times over 24 hours, waiting longer between each attempt. After the last one, the event shows as failed in Settings, then Webhooks, where you can resend it by hand. Every attempt carries the same event ID, so duplicates are easy to skip.\n\nJamie',
+            shorter: 'Hi Lena, 8 retries over 24 hours with backoff. After that you can resend failed events from Settings, then Webhooks. Event IDs stay the same, so dedupe on those.\n\nJamie',
+            friendlier: 'Hi Lena! We retry up to 8 times over 24 hours, waiting a little longer each time. If all 8 fail, you’ll find the event in Settings, then Webhooks, with a resend button. Each retry keeps the same event ID, which makes duplicates easy to skip.\n\nJamie',
+            formal: 'Hello Lena,\n\nFailed webhooks are retried up to eight times over a 24-hour period with exponential backoff. Events that exhaust all attempts are marked as failed under Settings, Webhooks, and may be resent manually. Each attempt retains the original event ID.\n\nKind regards,\nJamie',
+          },
+        },
+        {
+          id: 'sam', name: 'Sam Patel', initials: 'SP', email: 'sam@oakline.studio', company: 'Oakline Studio', plan: 'Team', mrr: '$96', since: '2024', ago: 175,
+          subject: 'Dark mode?',
+          ask: 'Love the product! Any plans for dark mode? My eyes would thank you.',
+          thanks: 'Oh this is beautiful. Thank you!',
+          action: ['Turn on the dark mode beta for Sam', 'Turned on the dark mode beta for Sam'],
+          sources: [['Roadmap', 'Dark mode, in beta since November']],
+          drafts: {
+            usual: 'Hi Sam, thanks, that’s lovely to hear. Dark mode is in beta right now, and I’ve switched it on for your account. You’ll find it under Settings, then Appearance. If anything looks off, reply here and I’ll pass it straight to the team building it.\n\nJamie',
+            shorter: 'Hi Sam, dark mode is in beta and now on for your account. Find it under Settings, then Appearance.\n\nJamie',
+            friendlier: 'Hi Sam, your eyes are in luck! Dark mode is in beta and I’ve turned it on for you, so head to Settings, then Appearance. Tell me what you think, the team would love to hear.\n\nJamie',
+            formal: 'Hello Sam,\n\nThank you for the kind words. Dark mode is currently in beta, and I have enabled it for your account under Settings, Appearance. Any feedback you share will be passed to the product team.\n\nKind regards,\nJamie',
+          },
+        },
+      ].map((t) => ({ ...t, status: 'open', unread: true, tone: 'usual', text: null, edited: false, messages: [{ from: 'customer', text: t.ask }] }));
+
+      const TONES = { usual: 'In your team’s usual tone', shorter: 'Rewritten shorter', friendlier: 'Rewritten friendlier', formal: 'Rewritten more formal', edited: 'Edited by you' };
+      const state = { tab: 'open', current: null, typing: 0, editing: false, readyAt: 0, times: [] };
+      const app = $('[data-app]');
+      const byId = (id) => tickets.find((t) => t.id === id);
+      const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
+
+      const ago = (m) => (m < 60 ? `${m}m` : `${Math.round(m / 60)}h`);
+      const ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      const ICON_BOLT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>';
+
+      /* List */
+
+      function renderList() {
+        const open = tickets.filter((t) => t.status === 'open');
+        const sent = tickets.filter((t) => t.status !== 'open');
+        $('[data-count="open"]').textContent = open.length;
+        $('[data-count="sent"]').textContent = sent.length;
+        $$('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
+        const list = state.tab === 'open' ? open : sent;
+        $('[data-tickets]').innerHTML = list.length
+          ? list
+              .map(
+                (t) => `<button class="ticket ${t.unread && t.status === 'open' ? 'is-unread' : ''}" type="button" data-ticket="${t.id}" aria-current="${state.current === t.id}">
+                  <b class="avatar" aria-hidden="true">${t.initials}</b>
+                  <strong>${t.name}${t.status === 'replied' ? '<em class="tag">Replied</em>' : ''}</strong>
+                  <time>${t.status === 'open' ? ago(t.ago) : 'Sent'}</time>
+                  <span>${t.subject}</span>
+                </button>`
+              )
+              .join('')
+          : `<p class="list__empty">${state.tab === 'open' ? 'No open tickets.' : 'Replies you send show up here.'}</p>`;
+        renderStat();
+      }
+
+      function renderStat() {
+        const n = state.times.length;
+        if (!n) {
+          $('[data-stat]').innerHTML = `Quillon has drafted a reply to all <b>${tickets.length}</b> open tickets. Check one and send it.`;
+          return;
+        }
+        const sorted = state.times.slice().sort((a, b) => a - b);
+        const median = sorted[Math.floor((n - 1) / 2)];
+        $('[data-stat]').innerHTML = `<b>${n}</b> sent. Your median time from draft to send is <b>${median}s</b>.`;
+      }
+
+      $('[data-tickets]').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-ticket]');
+        if (b) open(b.dataset.ticket);
+      });
+      $$('[data-tab]').forEach((b) =>
+        b.addEventListener('click', () => {
+          state.tab = b.dataset.tab;
+          renderList();
+        })
+      );
+
+      /* Thread */
+
+      function open(id, { reading = true } = {}) {
+        const t = byId(id);
+        cancelTyping();
+        state.current = id;
+        state.editing = false;
+        t.unread = false;
+        $('[data-zero]').hidden = true;
+        $('[data-subject]').textContent = t.subject;
+        $('[data-from]').textContent = `${t.name}, ${t.company}`;
+        const st = $('[data-state]');
+        st.textContent = t.status === 'open' ? `${t.plan} plan` : 'Sent';
+        st.className = `state ${t.status === 'open' ? '' : 'state--sent'}`;
+        renderContext(t);
+        renderMessages(t);
+        renderComposer(t);
+        renderList();
+        if (reading) app.classList.add('is-reading');
+        Demo.route(`/inbox/${t.id}`);
+        if (t.status === 'open' && t.text === null) draft(t, 'usual');
+      }
+
+      function renderContext(t) {
+        const facts = [['Company', t.company], ['Plan', t.plan], ['Monthly revenue', t.mrr], ['Customer since', t.since]]
+          .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
+          .join('');
+        $('[data-ctx-avatar]').textContent = t.initials;
+        $('[data-ctx-name]').textContent = t.name;
+        $('[data-ctx-email]').textContent = t.email;
+        $('[data-ctx-facts]').innerHTML = facts;
+        const sources = t.sources.map(([k, v]) => `<li class="source"><small>${k}</small><span>${v}</span></li>`).join('');
+        $('[data-ctx-sources]').innerHTML = sources;
+        $('[data-acct-summary]').textContent = `${t.company}, ${t.plan} plan, ${t.mrr} a month`;
+        $('[data-acct-facts]').innerHTML = `${facts}<div><dt>Sources used</dt><dd>${t.sources.map(([k]) => k).join(', ')}</dd></div>`;
+      }
+
+      function renderMessages(t) {
+        $('[data-messages]').innerHTML = t.messages.map((m) => messageHtml(t, m)).join('');
+        scrollDown();
+      }
+
+      function messageHtml(t, m) {
+        if (m.from === 'system') return `<p class="sys">${ICON_CHECK}${escape(m.text)}</p>`;
+        if (m.from === 'agent')
+          return `<div class="msg msg--agent"><div><p class="msg__meta"><b>Jamie</b>, sent with Quillon</p><p class="bubble">${escape(m.text)}</p></div></div>`;
+        return `<div class="msg"><b class="avatar" aria-hidden="true">${t.initials}</b><div><p class="msg__meta"><b>${t.name}</b> ${m.late ? 'just now' : ago(t.ago) + ' ago'}</p><p class="bubble">${escape(m.text)}</p></div></div>`;
+      }
+
+      function scrollDown() {
+        const body = $('[data-body]');
+        body.scrollTop = body.scrollHeight;
+      }
+
+      $('[data-back]').addEventListener('click', () => {
+        cancelTyping();
+        app.classList.remove('is-reading');
+        Demo.route('/inbox');
+      });
+
+      /* Composer */
+
+      function renderComposer(t) {
+        const box = $('[data-composer]');
+        if (t.status !== 'open') {
+          box.innerHTML = `<p class="sent-note">${t.status === 'replied' ? `${t.name.split(' ')[0]} replied after your answer. This conversation is solved.` : 'Sent. Quillon will flag it if the customer writes back.'}</p>`;
+          return;
+        }
+        const tone = (k, label) => `<button class="pill" type="button" data-tone="${k}" aria-pressed="${t.tone === k}">${label}</button>`;
+        box.innerHTML = `<div class="draft">
+          <p class="draft__label"><i></i>Draft by Quillon<em data-tone-note>${TONES[t.edited ? 'edited' : t.tone]}</em></p>
+          <div class="draft__text" data-text aria-live="polite"></div>
+          <textarea class="draft__edit" data-edit hidden aria-label="Edit the reply"></textarea>
+          ${t.action ? `<p class="draft__action">${ICON_BOLT}<span>Quillon will also: ${t.action[0]}</span></p>` : ''}
+          <div class="draft__row">
+            <button class="send" type="button" data-send>Send<kbd>${isMac ? '⌘' : 'Ctrl'} ↵</kbd></button>
+            <button class="pill" type="button" data-edit-toggle>Edit</button>
+            <div class="tones" role="group" aria-label="Rewrite the draft">${tone('shorter', 'Shorter')}${tone('friendlier', 'Friendlier')}${tone('formal', 'More formal')}</div>
+          </div>
+        </div>`;
+        if (t.text !== null) $('[data-text]').textContent = t.text;
+        setBusy(false);
+      }
+
+      function setBusy(busy) {
+        $$('[data-send], [data-edit-toggle], [data-tone]', $('[data-composer]')).forEach((b) => (b.disabled = busy));
+      }
+
+      function cancelTyping() {
+        clearTimeout(state.typing);
+        cancelAnimationFrame(state.typing);
+        state.typing = 0;
+      }
+
+      // Quillon reads the ticket, then writes the reply out.
+      function draft(t, tone) {
+        cancelTyping();
+        t.tone = tone;
+        t.edited = false;
+        const full = t.drafts[tone];
+        const box = $('[data-text]');
+        $('[data-tone-note]').textContent = TONES[tone];
+        $$('[data-tone]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tone === tone)));
+        setBusy(true);
+        const reading = tone === 'usual' ? `Reading the ticket and ${t.sources.length} source${t.sources.length > 1 ? 's' : ''}` : 'Rewriting';
+        box.innerHTML = `<span class="thinking">${reading}</span>`;
+        const finish = () => {
+          t.text = full;
+          box.textContent = full;
+          state.typing = 0;
+          state.readyAt = state.readyAt || performance.now();
+          setBusy(false);
+        };
+        if (Demo.reduced) {
+          state.typing = setTimeout(finish, 300);
+          return;
+        }
+        state.typing = setTimeout(() => {
+          let i = 0;
+          const step = () => {
+            i = Math.min(full.length, i + 4);
+            box.innerHTML = `${escape(full.slice(0, i))}<span class="caret"></span>`;
+            box.scrollTop = box.scrollHeight;
+            if (i < full.length) state.typing = requestAnimationFrame(step);
+            else finish();
+          };
+          step();
+        }, tone === 'usual' ? 750 : 380);
+      }
+
+      $('[data-composer]').addEventListener('click', (e) => {
+        const t = byId(state.current);
+        if (!t) return;
+        const toneBtn = e.target.closest('[data-tone]');
+        if (toneBtn) {
+          if (state.editing) toggleEdit(t);
+          draft(t, t.tone === toneBtn.dataset.tone ? 'usual' : toneBtn.dataset.tone);
+          return;
+        }
+        if (e.target.closest('[data-edit-toggle]')) toggleEdit(t);
+        if (e.target.closest('[data-send]')) send(t);
+      });
+
+      function toggleEdit(t) {
+        const text = $('[data-text]');
+        const edit = $('[data-edit]');
+        const btn = $('[data-edit-toggle]');
+        state.editing = !state.editing;
+        if (state.editing) {
+          edit.value = t.text;
+          text.hidden = true;
+          edit.hidden = false;
+          edit.style.height = Math.max(text.offsetHeight, 120) + 'px';
+          btn.textContent = 'Done';
+          edit.focus();
+          edit.setSelectionRange(edit.value.length, edit.value.length);
+        } else {
+          if (edit.value.trim() !== t.text) {
+            t.text = edit.value.trim();
+            t.edited = true;
+            $('[data-tone-note]').textContent = TONES.edited;
+            $$('[data-tone]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          }
+          text.textContent = t.text;
+          text.hidden = false;
+          edit.hidden = true;
+          btn.textContent = 'Edit';
+        }
+      }
+
+      function send(t) {
+        if (state.typing || t.status !== 'open') return;
+        if (state.editing) toggleEdit(t);
+        if (!t.text) return;
+        state.times.push(Math.max(1, Math.round((performance.now() - state.readyAt) / 1000)));
+        state.readyAt = 0;
+        t.messages.push({ from: 'agent', text: t.text });
+        if (t.action) t.messages.push({ from: 'system', text: t.action[1] });
+        t.status = 'sent';
+        renderMessages(t);
+        renderComposer(t);
+        const st = $('[data-state]');
+        st.textContent = 'Sent';
+        st.className = 'state state--sent';
+        Demo.toast(t.action ? `Sent to ${t.name.split(' ')[0]}. ${t.action[1]}.` : `Sent to ${t.name.split(' ')[0]}`);
+
+        const item = $(`[data-ticket="${t.id}"]`);
+        if (item && state.tab === 'open') item.classList.add('is-leaving');
+
+        // The customer writes back a little later.
+        setTimeout(() => {
+          t.messages.push({ from: 'customer', text: t.thanks, late: true });
+          t.status = 'replied';
+          if (state.current === t.id) {
+            renderMessages(t);
+            renderComposer(t);
+          }
+          renderList();
+          Demo.toast(`${t.name.split(' ')[0]} replied: “${t.thanks}”`);
+        }, 6500);
+
+        setTimeout(() => {
+          renderList();
+          const next = tickets.find((x) => x.status === 'open');
+          if (Demo.mobile.matches) {
+            app.classList.remove('is-reading');
+            if (!next) showZero();
+            return;
+          }
+          if (next) open(next.id, { reading: false });
+          else showZero();
+        }, Demo.mobile.matches ? 1100 : 800);
+      }
+
+      function showZero() {
+        const n = state.times.length;
+        const median = state.times.slice().sort((a, b) => a - b)[Math.floor((n - 1) / 2)];
+        $('[data-zero-text]').textContent = `Quillon drafted all ${tickets.length} replies and you sent every one. Your median time from draft to send was ${median} second${median === 1 ? '' : 's'}.`;
+        $('[data-zero]').hidden = false;
+        app.classList.add('is-reading', 'is-zero');
+        state.current = null;
+        renderList();
+      }
+
+      $('[data-reset]').addEventListener('click', () => location.reload());
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+          const t = byId(state.current);
+          if (t) {
+            e.preventDefault();
+            send(t);
+          }
+        }
+        if (e.key === 'Escape' && state.editing) {
+          e.preventDefault();
+          toggleEdit(byId(state.current));
+        }
+      });
+
+      renderList();
+      if (Demo.mobile.matches) Demo.route('/inbox');
+      else open(tickets[0].id, { reading: false });
+    })();
+  </script>
+</body>
+</html>
