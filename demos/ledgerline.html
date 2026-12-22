@@ -175,6 +175,7 @@
 
     .view.is-on {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       align-content: start;
       gap: 18px;
     }
@@ -933,6 +934,708 @@
       margin-top: 4px;
     }
 
+    /* Billing and inventory */
+    .head__btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .doc {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .doc > span {
+      min-width: 0;
+    }
+
+    .doc strong {
+      display: block;
+      overflow: hidden;
+      font-weight: 500;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .doc small,
+    .cell-sub {
+      display: block;
+      color: var(--faint);
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .on-phone,
+    .on-phone-i {
+      display: none;
+    }
+
+    .table tr[data-open] {
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .table tr[data-open]:hover {
+      background: #fafbfd;
+    }
+
+    .table tr[data-open]:focus-visible {
+      outline-offset: -2px;
+    }
+
+    .c-avail b {
+      font-weight: 600;
+    }
+
+    .status--draft {
+      background: #f0f2f6;
+      color: var(--muted);
+    }
+
+    .late {
+      color: var(--bad);
+      font-weight: 500;
+    }
+
+    .plus {
+      color: var(--ok);
+    }
+
+    .aging {
+      display: grid;
+      gap: 16px;
+      padding: 4px 16px 16px;
+    }
+
+    .aging__bar {
+      display: flex;
+      gap: 3px;
+      height: 10px;
+    }
+
+    .aging__bar i {
+      flex: var(--v) 0 0;
+      min-width: 6px;
+      border-radius: 99px;
+      background: var(--c);
+    }
+
+    .aging__keys {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .aging__keys small {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .aging__keys small::before {
+      content: "";
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--c);
+    }
+
+    .aging__keys b {
+      display: block;
+      margin-top: 2px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .aging__keys em {
+      color: var(--faint);
+      font-size: 12px;
+      font-style: normal;
+    }
+
+    /* Larger dialogs: invoices, purchase orders and items */
+    .dlg--m {
+      width: 520px;
+    }
+
+    .dlg--l {
+      width: 640px;
+    }
+
+    .dlg--xl {
+      width: 780px;
+    }
+
+    .dlg__inner {
+      display: grid;
+      gap: 16px;
+      padding: 20px;
+    }
+
+    .dlg__head {
+      gap: 12px;
+    }
+
+    .dlg__head > div {
+      min-width: 0;
+    }
+
+    .dlg__sub {
+      margin-top: 2px;
+      color: var(--faint);
+      font-size: 13px;
+    }
+
+    .dlg__head .status {
+      margin-left: 8px;
+      vertical-align: 3px;
+    }
+
+    .dlg__foot--bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      margin: 4px -20px -20px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .sect {
+      display: grid;
+      gap: 4px;
+    }
+
+    .sect h3 {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+
+    .in {
+      width: 100%;
+      height: 40px;
+      padding: 0 10px;
+      border: 1px solid #dfe2e9;
+      border-radius: 9px;
+      background: #ffffff;
+      font-size: 14px;
+    }
+
+    .in:focus {
+      border-color: var(--blue);
+      outline: 3px solid rgba(10, 77, 255, 0.15);
+      outline-offset: 0;
+    }
+
+    input.in.num {
+      text-align: right;
+    }
+
+    .in.is-bad {
+      border-color: var(--bad);
+    }
+
+    .note--warn {
+      background: var(--wait-bg);
+      color: var(--wait);
+    }
+
+    .lines {
+      display: grid;
+      gap: 10px;
+    }
+
+    .lines__head,
+    .line {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 84px 112px 116px 32px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lines__head {
+      color: var(--faint);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .lines__head span:nth-child(n + 2) {
+      text-align: right;
+    }
+
+    .line__f {
+      display: block;
+      min-width: 0;
+    }
+
+    .line__f > span {
+      display: none;
+    }
+
+    .line__amt {
+      font-size: 13px;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .line__x {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      color: var(--faint);
+    }
+
+    .line__x:hover:not(:disabled) {
+      background: var(--soft);
+      color: var(--ink);
+    }
+
+    .line__x:disabled {
+      opacity: 0.3;
+    }
+
+    .line__x svg,
+    .add svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .line__hint {
+      grid-column: 1 / -1;
+      margin-top: -4px;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .line__hint.is-warn {
+      color: var(--bad);
+    }
+
+    .add {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      color: var(--blue);
+      font-weight: 500;
+    }
+
+    .sum {
+      display: grid;
+      gap: 6px;
+      justify-self: end;
+      width: min(100%, 300px);
+      font-size: 13px;
+    }
+
+    .sum > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+    }
+
+    .sum > div b {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .sum .is-total {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .sum .is-total b {
+      font-weight: 600;
+    }
+
+    .sum .is-due {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .sum small {
+      color: var(--faint);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    /* The invoice itself */
+    .paper {
+      display: grid;
+      gap: 18px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .paper__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+
+    .paper__from {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .paper__from b,
+    .paper__no b {
+      display: block;
+      font-weight: 600;
+    }
+
+    .paper__from small,
+    .paper__no small {
+      display: block;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .paper__no {
+      text-align: right;
+    }
+
+    .paper__no b {
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .paper__meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 12px 0;
+      border-block: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .paper__meta dt {
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .paper__meta dd {
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .paper__meta dd small {
+      display: block;
+      color: var(--faint);
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .paper__lines {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .paper__lines th {
+      padding: 0 0 8px 12px;
+      color: var(--faint);
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .paper__lines td {
+      padding: 9px 0 9px 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .paper__lines th:first-child,
+    .paper__lines td:first-child {
+      padding-left: 0;
+    }
+
+    .paper__lines .r {
+      text-align: right;
+    }
+
+    .paper__lines td small {
+      display: block;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .paper__foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .paper__note {
+      max-width: 300px;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .paper .sum {
+      width: min(100%, 280px);
+    }
+
+    .log {
+      display: grid;
+      gap: 9px;
+      padding-top: 4px;
+    }
+
+    .log li {
+      display: grid;
+      grid-template-columns: 8px minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .log li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c9ceda;
+    }
+
+    .log li.is-ok::before {
+      background: var(--ok);
+    }
+
+    .log li.is-bad::before {
+      background: var(--bad);
+    }
+
+    .log time {
+      color: var(--faint);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* Item detail */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .facts div {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--soft);
+    }
+
+    .facts small {
+      display: block;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .facts b {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .whs,
+    .moves,
+    .recv {
+      display: grid;
+    }
+
+    .wh {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) 156px 112px;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 0;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .wh:first-child,
+    .moves li:first-child,
+    .recv__row:first-child {
+      border-top: 0;
+    }
+
+    .wh__name b {
+      display: block;
+      font-weight: 500;
+    }
+
+    .wh__n {
+      color: var(--muted);
+    }
+
+    .wh__n b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .wh__name small,
+    .wh__n small,
+    .moves small,
+    .recv__row small {
+      display: block;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    .wh .status {
+      justify-self: end;
+    }
+
+    .lvl {
+      position: relative;
+      height: 6px;
+      border-radius: 99px;
+      background: #eef0f4;
+    }
+
+    .lvl i {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: calc(var(--p, 0) * 100%);
+      border-radius: inherit;
+      background: var(--blue);
+      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lvl.is-low i {
+      background: #f0a03c;
+    }
+
+    .lvl.is-out i {
+      background: var(--bad);
+    }
+
+    .lvl b {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      left: 25%;
+      width: 2px;
+      border-radius: 1px;
+      background: var(--ink);
+      opacity: 0.3;
+    }
+
+    .moves li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .moves li b {
+      font-weight: 500;
+    }
+
+    .moves li > .num {
+      font-weight: 600;
+    }
+
+    .pick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pick label {
+      position: relative;
+    }
+
+    .pick input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pick span {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 12px;
+      border: 1px solid #dfe2e9;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .pick input:checked + span {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .pick input:focus-visible + span {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .recv__row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 112px;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .recv__row b {
+      display: block;
+      font-weight: 500;
+    }
+
+    .recv__in span {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--faint);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
     /* Mid-size screens */
     @media (max-width: 1040px) {
       .app {
@@ -943,7 +1646,8 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .col-region {
+      .col-region,
+      .col-wide {
         display: none;
       }
     }
@@ -1010,7 +1714,7 @@
       }
 
       .nav {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(5, 1fr);
       }
 
       .nav button {
@@ -1197,6 +1901,272 @@
       .dlg form {
         padding: 18px 16px 20px;
       }
+
+      /* Billing and inventory on phones */
+      .on-phone {
+        display: block;
+      }
+
+      .on-phone-i {
+        display: inline;
+      }
+
+      .off-phone {
+        display: none;
+      }
+
+      .head__btns {
+        width: 100%;
+      }
+
+      .head__btns .btn {
+        flex: 1 1 auto;
+        width: auto;
+      }
+
+      .head__btns .btn svg {
+        display: none;
+      }
+
+      .aging__keys {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 12px;
+      }
+
+      .inv-t .c-cust {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .inv-t .c-issued {
+        display: none;
+      }
+
+      .inv-t .c-amt {
+        grid-column: 2;
+        grid-row: 1;
+        font-weight: 600;
+      }
+
+      .inv-t .c-amt .cell-sub {
+        display: none;
+      }
+
+      .inv-t .c-due {
+        grid-column: 1;
+        grid-row: 2;
+        font-size: 12px;
+      }
+
+      .inv-t .c-status {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+      }
+
+      .stock-t .c-onhand {
+        display: none;
+      }
+
+      .stock-t .c-item {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .stock-t .c-avail {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .stock-t .c-status {
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      .stock-t .c-status .cell-sub {
+        display: inline;
+        margin-left: 6px;
+      }
+
+      .stock-t .c-act {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+      }
+
+      .po-t .c-wh {
+        display: none;
+      }
+
+      .po-t .c-po {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .po-t .c-total {
+        grid-column: 2;
+        grid-row: 1;
+        font-weight: 600;
+      }
+
+      .po-t .c-exp {
+        grid-column: 1;
+        grid-row: 2;
+        font-size: 12px;
+      }
+
+      .po-t .c-status {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+      }
+
+      .po-t .c-act {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        justify-self: start;
+      }
+
+      .po-t .c-act:empty {
+        display: none;
+      }
+
+      .moves-t .c-when,
+      .moves-t .c-type,
+      .moves-t .c-wh {
+        display: none;
+      }
+
+      .moves-t .c-item {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+      }
+
+      .moves-t .c-qty {
+        grid-column: 2;
+        grid-row: 1;
+        font-weight: 600;
+      }
+
+      .moves-t .c-ref {
+        grid-column: 2;
+        grid-row: 2;
+        font-size: 12px;
+        text-align: right;
+      }
+
+      .dlg--m,
+      .dlg--l,
+      .dlg--xl {
+        width: 100%;
+      }
+
+      .dlg__inner {
+        padding: 18px 16px 20px;
+      }
+
+      .dlg__foot--bar {
+        margin: 4px -16px -20px;
+        padding: 12px 16px;
+      }
+
+      .grid2:not(.grid2--keep) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .in {
+        font-size: 16px;
+      }
+
+      .lines__head {
+        display: none;
+      }
+
+      .line {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) 32px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .line [data-k="sku"] {
+        grid-column: 1 / 4;
+        grid-row: 1;
+      }
+
+      .line__x {
+        grid-column: 4;
+        grid-row: 1;
+      }
+
+      .line__f > span {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--faint);
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .line__amt {
+        grid-column: 3 / 5;
+        align-self: end;
+        line-height: 40px;
+      }
+
+      .line__hint {
+        margin-top: 0;
+      }
+
+      .sum,
+      .paper .sum {
+        width: 100%;
+      }
+
+      .paper {
+        gap: 14px;
+        padding: 16px;
+      }
+
+      .paper__no {
+        text-align: left;
+      }
+
+      .paper__meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .paper__lines .c-q,
+      .paper__lines .c-p {
+        display: none;
+      }
+
+      .facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .wh {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 12px;
+      }
+
+      .wh__name {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .wh .status {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .wh .lvl {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+
+      .wh__n {
+        grid-column: 1 / -1;
+        grid-row: 3;
+      }
     }
   </style>
 </head>
@@ -1212,6 +2182,12 @@
       <nav class="nav" aria-label="Sections">
         <button type="button" data-go="cash" aria-current="page">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5.5-5.5 4 3L21 6" /><path d="M15 6h6v6" /></svg>Cash
+        </button>
+        <button type="button" data-go="billing">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5" /><path d="M10 13h6M10 17h4" /></svg>Billing<span class="badge" data-badge="billing"></span>
+        </button>
+        <button type="button" data-go="inventory">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" /><path d="M4 7.5l8 4.5 8-4.5M12 12v9" /></svg>Inventory<span class="badge" data-badge="inventory"></span>
         </button>
         <button type="button" data-go="payables">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6M9 12h6M9 16h3" /></svg>Payables<span class="badge" data-badge="payables"></span>
@@ -1280,6 +2256,101 @@
             </thead>
             <tbody data-entities></tbody>
           </table>
+        </div>
+      </section>
+
+      <!-- Billing -->
+      <section class="view" data-view="billing" aria-labelledby="billing-title">
+        <header class="head">
+          <div>
+            <h1 id="billing-title">Billing</h1>
+            <p>Invoices from every entity, each in its own currency and tax</p>
+          </div>
+          <button class="btn" type="button" data-new-invoice>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>New invoice
+          </button>
+        </header>
+
+        <div class="kpis">
+          <div class="kpi"><small>Owed to you</small><b class="num" data-bk="owed"></b><em data-bk="owed-n"></em></div>
+          <div class="kpi"><small>Overdue</small><b class="num" data-bk="late"></b><em data-bk="late-n"></em></div>
+          <div class="kpi"><small>Collected, last 30 days</small><b class="num" data-bk="in"></b><em data-bk="in-n"></em></div>
+          <div class="kpi"><small>Time to get paid</small><b class="num" data-bk="days"></b><em>on average, from invoice to cash</em></div>
+        </div>
+
+        <div class="card">
+          <div class="card__head"><h2>What you’re owed, by age</h2><p data-aging-note></p></div>
+          <div class="aging">
+            <div class="aging__bar" data-aging-bar></div>
+            <div class="aging__keys" data-aging-keys></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="tabs" role="tablist" aria-label="Invoice status">
+            <button type="button" role="tab" data-btab="all" aria-selected="true">All</button>
+            <button type="button" role="tab" data-btab="draft" aria-selected="false">Drafts<span class="badge" data-btab-n="draft"></span></button>
+            <button type="button" role="tab" data-btab="open" aria-selected="false">Awaiting payment<span class="badge" data-btab-n="open"></span></button>
+            <button type="button" role="tab" data-btab="overdue" aria-selected="false">Overdue<span class="badge" data-btab-n="overdue"></span></button>
+            <button type="button" role="tab" data-btab="paid" aria-selected="false">Paid<span class="badge" data-btab-n="paid"></span></button>
+          </div>
+          <table class="table inv-t">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Issued</th>
+                <th>Due</th>
+                <th>Status</th>
+                <th class="r">Amount</th>
+              </tr>
+            </thead>
+            <tbody data-invoices></tbody>
+          </table>
+          <p class="empty" data-invoices-empty hidden></p>
+        </div>
+      </section>
+
+      <!-- Inventory -->
+      <section class="view" data-view="inventory" aria-labelledby="inventory-title">
+        <header class="head">
+          <div>
+            <h1 id="inventory-title">Inventory</h1>
+            <p>10 products in 4 warehouses, updated by every invoice and delivery</p>
+          </div>
+          <div class="head__btns">
+            <button class="btn btn--ghost" type="button" data-new-transfer>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4" /></svg>Transfer stock
+            </button>
+            <button class="btn" type="button" data-new-po>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>New purchase order
+            </button>
+          </div>
+        </header>
+
+        <div class="controls">
+          <div class="chips" role="group" aria-label="Warehouse">
+            <button class="chip" type="button" data-wh="all" aria-pressed="true">All warehouses</button>
+            <button class="chip" type="button" data-wh="reno" aria-pressed="false">Reno</button>
+            <button class="chip" type="button" data-wh="mty" aria-pressed="false">Monterrey</button>
+            <button class="chip" type="button" data-wh="rtm" aria-pressed="false">Rotterdam</button>
+            <button class="chip" type="button" data-wh="lds" aria-pressed="false">Leeds</button>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><small>Stock value</small><b class="num" data-ik="value"></b><em data-ik="value-n"></em></div>
+          <div class="kpi"><small>Running low</small><b class="num" data-ik="low"></b><em data-ik="low-n"></em></div>
+          <div class="kpi"><small>On order</small><b class="num" data-ik="order"></b><em data-ik="order-n"></em></div>
+          <div class="kpi"><small>Stock lasts</small><b class="num" data-ik="cover"></b><em>at the last 30 days of sales</em></div>
+        </div>
+
+        <div class="card">
+          <div class="tabs" role="tablist" aria-label="Inventory">
+            <button type="button" role="tab" data-itab="stock" aria-selected="true">Stock<span class="badge" data-itab-n="stock"></span></button>
+            <button type="button" role="tab" data-itab="po" aria-selected="false">Purchase orders<span class="badge" data-itab-n="po"></span></button>
+            <button type="button" role="tab" data-itab="moves" aria-selected="false">Movements</button>
+          </div>
+          <div data-ipanel></div>
         </div>
       </section>
 
@@ -1377,6 +2448,162 @@
     </form>
   </dialog>
 
+  <!-- New invoice -->
+  <dialog class="dlg dlg--xl" data-dlg="builder" aria-labelledby="builder-title">
+    <form method="dialog" novalidate>
+      <div class="dlg__head">
+        <h2 id="builder-title">New invoice</h2>
+        <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+      <div class="grid2">
+        <label class="field">Customer<select name="cust"></select></label>
+        <label class="field">Bill from<select name="ent"></select></label>
+        <label class="field">Ship from<select name="wh"></select></label>
+        <label class="field">Payment terms
+          <select name="terms">
+            <option value="15">15 days</option>
+            <option value="30">30 days</option>
+            <option value="45">45 days</option>
+            <option value="60">60 days</option>
+          </select>
+        </label>
+      </div>
+      <p class="note" data-b-note></p>
+      <div class="lines" data-lines="sale"></div>
+      <button class="add" type="button" data-add-line><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Add an item</button>
+      <div class="sum" data-b-sum></div>
+      <p class="note note--warn" data-b-warn hidden></p>
+      <p class="error" role="alert" data-b-error></p>
+      <div class="dlg__foot dlg__foot--bar">
+        <button class="btn btn--ghost" type="submit" value="draft">Save as draft</button>
+        <button class="btn" type="submit" value="send">Send invoice</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- One invoice -->
+  <dialog class="dlg dlg--xl" data-dlg="invoice" aria-labelledby="invoice-title">
+    <div class="dlg__inner" data-inv-body></div>
+  </dialog>
+
+  <!-- Record a payment -->
+  <dialog class="dlg" data-dlg="payment" aria-labelledby="payment-title">
+    <form method="dialog" novalidate>
+      <div class="dlg__head">
+        <div><h2 id="payment-title">Record a payment</h2><p class="dlg__sub" data-p-sub></p></div>
+        <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+      <div class="field">
+        <label for="pay-amt" data-p-label>Amount received</label>
+        <input id="pay-amt" name="amt" inputmode="decimal" autocomplete="off" />
+        <div class="quick">
+          <button type="button" data-p-quick="1">Full balance</button>
+          <button type="button" data-p-quick="0.5">Half</button>
+        </div>
+      </div>
+      <p class="note" data-p-note></p>
+      <p class="error" role="alert" data-p-error></p>
+      <div class="dlg__foot">
+        <button class="btn btn--ghost" type="button" data-close>Cancel</button>
+        <button class="btn" type="submit">Record payment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- One item -->
+  <dialog class="dlg dlg--l" data-dlg="item" aria-labelledby="item-title">
+    <div class="dlg__inner" data-item-body></div>
+  </dialog>
+
+  <!-- Count stock -->
+  <dialog class="dlg" data-dlg="count" aria-labelledby="count-title">
+    <form method="dialog" novalidate>
+      <div class="dlg__head">
+        <div><h2 id="count-title">Count stock</h2><p class="dlg__sub" data-c-sub></p></div>
+        <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+      <label class="field">Warehouse<select name="wh"></select></label>
+      <label class="field">Counted on the shelf<input name="counted" inputmode="numeric" autocomplete="off" /></label>
+      <div class="field">
+        <span>Reason</span>
+        <div class="pick" role="radiogroup" aria-label="Reason">
+          <label><input type="radio" name="reason" value="Cycle count" checked /><span>Cycle count</span></label>
+          <label><input type="radio" name="reason" value="Damaged" /><span>Damaged</span></label>
+          <label><input type="radio" name="reason" value="Customer return" /><span>Customer return</span></label>
+          <label><input type="radio" name="reason" value="Found stock" /><span>Found stock</span></label>
+        </div>
+      </div>
+      <p class="note" data-c-note></p>
+      <p class="error" role="alert" data-c-error></p>
+      <div class="dlg__foot">
+        <button class="btn btn--ghost" type="button" data-close>Cancel</button>
+        <button class="btn" type="submit">Save count</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Transfer stock -->
+  <dialog class="dlg" data-dlg="transfer" aria-labelledby="transfer-title">
+    <form method="dialog" novalidate>
+      <div class="dlg__head">
+        <h2 id="transfer-title">Transfer stock</h2>
+        <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+      <label class="field">Item<select name="sku"></select></label>
+      <div class="grid2 grid2--keep">
+        <label class="field">From<select name="from"></select></label>
+        <label class="field">To<select name="to"></select></label>
+      </div>
+      <label class="field">Quantity<input name="qty" inputmode="numeric" autocomplete="off" placeholder="100" /></label>
+      <p class="note" data-t-note></p>
+      <p class="error" role="alert" data-t-error></p>
+      <div class="dlg__foot">
+        <button class="btn btn--ghost" type="button" data-close>Cancel</button>
+        <button class="btn" type="submit">Transfer stock</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- New purchase order -->
+  <dialog class="dlg dlg--xl" data-dlg="po" aria-labelledby="po-title">
+    <form method="dialog" novalidate>
+      <div class="dlg__head">
+        <h2 id="po-title">New purchase order</h2>
+        <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+      <div class="grid2">
+        <label class="field">Supplier<select name="sup"></select></label>
+        <label class="field">Deliver to<select name="wh"></select></label>
+      </div>
+      <p class="note" data-po-note></p>
+      <div class="lines" data-lines="buy"></div>
+      <button class="add" type="button" data-add-po-line><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Add an item</button>
+      <div class="sum" data-po-sum></div>
+      <p class="error" role="alert" data-po-error></p>
+      <div class="dlg__foot dlg__foot--bar">
+        <button class="btn btn--ghost" type="button" data-close>Cancel</button>
+        <button class="btn" type="submit">Send purchase order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Receive a purchase order -->
+  <dialog class="dlg dlg--m" data-dlg="receive" aria-labelledby="receive-title">
+    <form method="dialog" novalidate>
+      <div class="dlg__head">
+        <div><h2 id="receive-title" data-r-title>Receive stock</h2><p class="dlg__sub" data-r-sub></p></div>
+        <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+      <div class="recv" data-r-lines></div>
+      <p class="note" data-r-note></p>
+      <p class="error" role="alert" data-r-error></p>
+      <div class="dlg__foot">
+        <button class="btn btn--ghost" type="button" data-close>Cancel</button>
+        <button class="btn" type="submit">Receive stock</button>
+      </div>
+    </form>
+  </dialog>
+
   <script src="demo.js"></script>
   <script>
     (function () {
@@ -1426,6 +2653,8 @@
       const tasks = [
         { id: 'bank', title: 'Reconcile every bank account', auto: 'recon', go: 'cash', owner: 'PS' },
         { id: 'bills', title: 'Approve outstanding bills', auto: 'bills', go: 'payables', owner: 'DL' },
+        { id: 'drafts', title: 'Send every draft invoice', auto: 'drafts', go: 'billing', owner: 'MK' },
+        { id: 'stock', title: 'Count stock in every warehouse', detail: 'Reno and Monterrey are counted. Rotterdam and Leeds are booked for Thursday.', owner: 'DL', done: false },
         { id: 'payroll', title: 'Post payroll accruals', detail: 'All 14 entities', owner: 'PS', done: true },
         { id: 'dep', title: 'Book depreciation', detail: 'Fixed asset schedule, version 12', owner: 'DL', done: true },
         { id: 'prepaid', title: 'Amortise prepaid expenses', detail: '$412k across 9 contracts', owner: 'DL', done: true },
@@ -1452,7 +2681,19 @@
       });
       const syncToday = (e) => (e.series[DAYS] = usd(e));
 
-      const state = { view: 'cash', region: 'all', range: 90, tab: 'due', selected: new Set(), locked: false };
+      const state = {
+        view: 'cash',
+        region: 'all',
+        range: 90,
+        tab: 'due',
+        selected: new Set(),
+        locked: false,
+        btab: 'all',
+        wh: 'all',
+        itab: 'stock',
+        openInv: null,
+        openItem: null,
+      };
 
       /* Formatting */
 
@@ -1470,7 +2711,7 @@
 
       /* Navigation */
 
-      const TITLES = { cash: 'Cash', payables: 'Payables', close: 'Close' };
+      const TITLES = { cash: 'Cash', billing: 'Billing', inventory: 'Inventory', payables: 'Payables', close: 'Close' };
       function go(view) {
         state.view = view;
         $$('[data-go]').forEach((b) => (b.dataset.go === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
@@ -1767,7 +3008,7 @@
             const sel = state.selected.has(b.id);
             return `<tr class="${sel ? 'is-sel' : ''}" data-bill="${b.id}">
               <td class="ck">${selectable ? `<input type="checkbox" data-pick="${b.id}" ${sel ? 'checked' : ''} aria-label="Select ${b.vendor}"/>` : ''}</td>
-              <td><div class="vendor"><strong>${b.vendor}</strong><small>${e.name}</small></div><span class="muted" style="font-size:12px">${b.inv}</span></td>
+              <td><div class="vendor"><strong>${b.vendor}</strong><small>${e.name}</small></div><span class="muted" style="font-size:12px">${b.inv}${b.po ? `, for ${b.po}` : ''}</span></td>
               <td class="col-entity muted">${e.name}</td>
               <td class="col-due ${b.status !== 'paid' && b.due <= 1 ? 'due-soon' : ''}">${dueText(b)}</td>
               <td class="r num col-amount">${money(b.amt, e.cur)}</td>
@@ -1842,11 +3083,1265 @@
         renderClose();
       });
 
+      /* Billing and inventory: helpers */
+
+      const esc = Demo.escape;
+      const fld = (f, n) => f.elements.namedItem(n);
+      const round2 = (v) => Math.round(v * 100) / 100;
+      const count = (n) => Math.round(n).toLocaleString('en-US');
+      const plural = (n, one, many = one + 's') => `${count(n)} ${n === 1 ? one : many}`;
+      const parseNum = (s) => {
+        const t = String(s).replace(/[,\s]/g, '');
+        return t === '' ? NaN : Number(t);
+      };
+      const money2 = (v, cur = 'USD') =>
+        new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v);
+      const toUsd = (v, cur) => v * RATES[cur];
+      const fixed2 = (v) => round2(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const dayText = (d, opts = { day: 'numeric', month: 'short' }) => Demo.daysFrom(d).toLocaleDateString('en-GB', opts);
+      const WEEKDAY = { weekday: 'short', day: 'numeric', month: 'short' };
+      const LONG = { day: 'numeric', month: 'short', year: 'numeric' };
+      const X_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>';
+      const CLOSE_BTN = `<button class="x" type="button" data-close aria-label="Close">${X_ICON}</button>`;
+      const flashRow = (sel) => $(sel)?.classList.add('is-new');
+
+      const CUR_NAME = { USD: 'US dollars', EUR: 'euros', GBP: 'pounds', CAD: 'Canadian dollars', MXN: 'pesos', SEK: 'kronor' };
+      const COUNTRY = { US: 'United States', CA: 'Canada', MX: 'Mexico', DE: 'Germany', FR: 'France', NL: 'Netherlands', ES: 'Spain', SE: 'Sweden', UK: 'United Kingdom', IE: 'Ireland' };
+      const CITY = { inc: 'San Francisco', ca: 'Toronto', mx: 'Monterrey', gmbh: 'Berlin', sas: 'Paris', bv: 'Rotterdam', es: 'Barcelona', se: 'Stockholm', ltd: 'Leeds', ie: 'Dublin' };
+
+      // Tax: the domestic rate, the EU reverse charge between member states, or a zero-rated export.
+      const EU = new Set(['DE', 'FR', 'NL', 'ES', 'SE', 'IE']);
+      const VAT = { CA: 0.05, MX: 0.16, DE: 0.19, FR: 0.2, NL: 0.21, ES: 0.21, SE: 0.25, UK: 0.2, IE: 0.23 };
+      function taxFor(ent, cust) {
+        if (cust.cc === ent.cc) {
+          if (ent.cc === 'US') return { rate: 0, label: 'Sales tax', note: 'No sales tax: the customer’s resale certificate is on file.' };
+          const name = ent.cc === 'CA' ? 'GST' : ent.cc === 'MX' ? 'IVA' : 'VAT';
+          const pct = Math.round(VAT[ent.cc] * 100);
+          return { rate: VAT[ent.cc], label: `${name} ${pct}%`, note: `${name} at ${pct}%.` };
+        }
+        if (EU.has(ent.cc) && EU.has(cust.cc)) return { rate: 0, label: 'VAT, reverse charge', note: 'Sold within the EU, so the customer accounts for the VAT.' };
+        return { rate: 0, label: 'Tax, zero-rated', note: 'An export, so no tax is added.' };
+      }
+
+      /* Billing and inventory: sample data */
+
+      const WAREHOUSES = [
+        { id: 'reno', name: 'Reno', country: 'United States', ent: 'inc', share: 0.36 },
+        { id: 'mty', name: 'Monterrey', country: 'Mexico', ent: 'mx', share: 0.12 },
+        { id: 'rtm', name: 'Rotterdam', country: 'Netherlands', ent: 'bv', share: 0.34 },
+        { id: 'lds', name: 'Leeds', country: 'United Kingdom', ent: 'ltd', share: 0.18 },
+      ];
+      const whById = Object.fromEntries(WAREHOUSES.map((w) => [w.id, w]));
+      // Ireland ships from Rotterdam, so its orders stay inside the EU.
+      const SHIPS_FROM = { inc: 'reno', ca: 'reno', mx: 'mty', gmbh: 'rtm', sas: 'rtm', bv: 'rtm', es: 'rtm', se: 'rtm', ie: 'rtm', ltd: 'lds' };
+      const SELLERS = ['inc', 'ca', 'mx', 'gmbh', 'sas', 'bv', 'es', 'se', 'ltd', 'ie'];
+
+      const SUPPLIERS = {
+        tarsis: { name: 'Tarsis Manufacturing', lead: 9, terms: 45, prefix: 'TM' },
+        kestrel: { name: 'Kestrel Filtration', lead: 6, terms: 30, prefix: 'KF' },
+        volta: { name: 'Volta Components', lead: 5, terms: 30, prefix: 'VC' },
+        brightform: { name: 'Brightform Plastics', lead: 7, terms: 30, prefix: 'BP' },
+      };
+
+      // Cost and wholesale price in USD. Reorder points are per warehouse; rate is units sold a day.
+      const KINDS = { Purifier: 'Purifiers', Monitor: 'Air monitors', Filter: 'Filters', Accessory: 'Accessories' };
+      const items = [
+        { sku: 'HA-MINI', name: 'Halden Air Mini', kind: 'Purifier', cost: 58, price: 119, reorder: 120, rate: 34, sup: 'tarsis', stock: { reno: 1240, mty: 610, rtm: 880, lds: 312 } },
+        { sku: 'HA-ONE', name: 'Halden Air One', kind: 'Purifier', cost: 96, price: 189, reorder: 150, rate: 41, sup: 'tarsis', stock: { reno: 980, mty: 420, rtm: 1130, lds: 268 } },
+        { sku: 'HA-PRO', name: 'Halden Air Pro', kind: 'Purifier', cost: 164, price: 329, reorder: 80, rate: 16, sup: 'tarsis', stock: { reno: 412, mty: 0, rtm: 296, lds: 141 } },
+        { sku: 'HS-SENSE', name: 'Halden Sense monitor', kind: 'Monitor', cost: 21, price: 49, reorder: 100, rate: 22, sup: 'volta', stock: { reno: 860, mty: 240, rtm: 74, lds: 190 } },
+        { sku: 'FL-H13-S', name: 'HEPA filter for Mini', kind: 'Filter', cost: 7.4, price: 19, reorder: 600, rate: 160, sup: 'kestrel', stock: { reno: 4100, mty: 1300, rtm: 2900, lds: 1460 } },
+        { sku: 'FL-H13-L', name: 'HEPA filter for One and Pro', kind: 'Filter', cost: 11.2, price: 29, reorder: 800, rate: 210, sup: 'kestrel', stock: { reno: 3800, mty: 1100, rtm: 2400, lds: 540 } },
+        { sku: 'FL-CARB', name: 'Carbon odour filter', kind: 'Filter', cost: 5.1, price: 14, reorder: 500, rate: 95, sup: 'kestrel', stock: { reno: 2600, mty: 700, rtm: 1900, lds: 1020 } },
+        { sku: 'FL-PRE3', name: 'Pre-filters, pack of 3', kind: 'Filter', cost: 2.2, price: 9, reorder: 400, rate: 70, sup: 'kestrel', stock: { reno: 3100, mty: 900, rtm: 2200, lds: 1300 } },
+        { sku: 'AC-STAND', name: 'Floor stand', kind: 'Accessory', cost: 12, price: 35, reorder: 60, rate: 9, sup: 'brightform', stock: { reno: 520, mty: 130, rtm: 410, lds: 160 } },
+        { sku: 'AC-MOUNT', name: 'Wall mount kit', kind: 'Accessory', cost: 4.5, price: 15, reorder: 80, rate: 12, sup: 'brightform', stock: { reno: 640, mty: 210, rtm: 590, lds: 47 } },
+      ];
+      const itemBySku = Object.fromEntries(items.map((it) => [it.sku, it]));
+      const priceIn = (it, cur) => (cur === 'USD' ? it.price : Math.round(it.price / RATES[cur]));
+      const costIn = (it, cur) => round2(it.cost / RATES[cur]);
+
+      // Retailers and distributors. Credit limits are in the currency of the entity that bills them.
+      const customers = [
+        { id: 'brightwell', name: 'Brightwell Home', cc: 'US', ent: 'inc', terms: 30, limit: 400000 },
+        { id: 'canyon', name: 'Canyon Supply Co.', cc: 'US', ent: 'inc', terms: 45, limit: 250000 },
+        { id: 'ridgeline', name: 'Ridgeline Hardware', cc: 'US', ent: 'inc', terms: 30, limit: 150000 },
+        { id: 'northvale', name: 'Northvale Stores', cc: 'CA', ent: 'ca', terms: 30, limit: 200000 },
+        { id: 'casaclara', name: 'Casa Clara', cc: 'MX', ent: 'mx', terms: 30, limit: 3000000 },
+        { id: 'hausmann', name: 'Hausmann Elektro', cc: 'DE', ent: 'gmbh', terms: 30, limit: 180000 },
+        { id: 'lumen', name: 'Maison Lumen', cc: 'FR', ent: 'sas', terms: 45, limit: 150000 },
+        { id: 'kade', name: 'Kade Retail B.V.', cc: 'NL', ent: 'bv', terms: 30, limit: 120000 },
+        { id: 'solera', name: 'Solera Hogar', cc: 'ES', ent: 'es', terms: 60, limit: 90000 },
+        { id: 'fjallhem', name: 'Fjällhem AB', cc: 'SE', ent: 'se', terms: 30, limit: 1500000 },
+        { id: 'penrose', name: 'Penrose & Hart', cc: 'UK', ent: 'ltd', terms: 30, limit: 220000 },
+        { id: 'thistle', name: 'Thistle Home Ltd', cc: 'UK', ent: 'ltd', terms: 30, limit: 80000 },
+        { id: 'liffey', name: 'Liffey Living', cc: 'IE', ent: 'ie', terms: 30, limit: 70000 },
+      ];
+      const custById = Object.fromEntries(customers.map((c) => [c.id, c]));
+
+      const dueDay = (inv) => inv.issued + inv.terms;
+      const curOf = (inv) => byId[inv.ent].cur;
+      function invTotals(inv) {
+        const tax = taxFor(byId[inv.ent], custById[inv.cust]);
+        const sub = round2(inv.lines.reduce((s, l) => s + l.qty * l.price, 0));
+        const taxAmt = round2(sub * tax.rate);
+        const total = round2(sub + taxAmt);
+        const paid = round2(inv.payments.reduce((s, p) => s + p.amt, 0));
+        return { tax, sub, taxAmt, total, paid, balance: round2(total - paid) };
+      }
+      function invState(inv) {
+        if (inv.status === 'draft') return 'draft';
+        const t = invTotals(inv);
+        if (t.balance <= 0) return 'paid';
+        if (dueDay(inv) < 0) return 'overdue';
+        return t.paid > 0 ? 'part' : 'sent';
+      }
+      const isOpen = (inv) => ['sent', 'part', 'overdue'].includes(invState(inv));
+      const INV_STATUS = {
+        draft: ['Draft', 'draft'],
+        sent: ['Awaiting payment', 'approved'],
+        part: ['Part paid', 'approved'],
+        overdue: ['Overdue', 'attention'],
+        paid: ['Paid', 'ok'],
+      };
+
+      function makeInvoice(d) {
+        const cust = custById[d.cust];
+        const inv = {
+          no: d.no,
+          ent: d.ent,
+          cust: d.cust,
+          wh: SHIPS_FROM[d.ent],
+          issued: d.issued,
+          terms: cust.terms,
+          status: d.status || 'sent',
+          lines: d.lines.map(([sku, qty]) => ({ sku, qty, price: priceIn(itemBySku[sku], byId[d.ent].cur) })),
+          payments: [],
+          reminders: d.reminded != null ? [d.reminded] : [],
+          created: d.issued,
+        };
+        const { total } = invTotals(inv);
+        if (d.part) inv.payments.push({ amt: round2(total * d.part), day: d.partOn });
+        if (d.paidOn != null) inv.payments.push({ amt: total, day: d.paidOn });
+        return inv;
+      }
+
+      const invoices = [
+        { no: 'INV-US-1049', ent: 'inc', cust: 'brightwell', issued: 0, status: 'draft', lines: [['HA-PRO', 80], ['HS-SENSE', 200]] },
+        { no: 'INV-US-1048', ent: 'inc', cust: 'brightwell', issued: -3, lines: [['HA-ONE', 240], ['FL-H13-L', 600]] },
+        { no: 'INV-US-1047', ent: 'inc', cust: 'canyon', issued: -12, lines: [['HA-MINI', 300], ['FL-H13-S', 800]], part: 0.5, partOn: -2 },
+        { no: 'INV-US-1044', ent: 'inc', cust: 'brightwell', issued: -33, lines: [['HA-ONE', 160], ['AC-STAND', 80]], paidOn: -2 },
+        { no: 'INV-US-1041', ent: 'inc', cust: 'ridgeline', issued: -95, lines: [['HA-PRO', 60], ['AC-STAND', 60]], reminded: -10 },
+        { no: 'INV-CA-0212', ent: 'ca', cust: 'northvale', issued: -20, lines: [['HA-ONE', 120], ['FL-H13-L', 300]] },
+        { no: 'INV-CA-0209', ent: 'ca', cust: 'northvale', issued: -47, lines: [['HA-MINI', 140]], paidOn: -12 },
+        { no: 'INV-MX-0388', ent: 'mx', cust: 'casaclara', issued: -38, lines: [['HA-MINI', 200], ['FL-PRE3', 400]] },
+        { no: 'INV-DE-0631', ent: 'gmbh', cust: 'hausmann', issued: -9, lines: [['HA-ONE', 180], ['HA-PRO', 40], ['FL-H13-L', 400]] },
+        { no: 'INV-DE-0627', ent: 'gmbh', cust: 'hausmann', issued: -40, lines: [['HA-MINI', 220], ['FL-H13-S', 500]], paidOn: -8 },
+        { no: 'INV-FR-0274', ent: 'sas', cust: 'lumen', issued: -52, lines: [['HA-MINI', 150], ['FL-PRE3', 500]] },
+        { no: 'INV-NL-0420', ent: 'bv', cust: 'kade', issued: 0, status: 'draft', lines: [['FL-H13-L', 500], ['FL-CARB', 400]] },
+        { no: 'INV-NL-0419', ent: 'bv', cust: 'kade', issued: -5, lines: [['HA-ONE', 90], ['AC-MOUNT', 120]] },
+        { no: 'INV-ES-0157', ent: 'es', cust: 'solera', issued: -98, lines: [['HA-ONE', 70], ['FL-H13-L', 200]], part: 0.4, partOn: -30, reminded: -7 },
+        { no: 'INV-SE-0203', ent: 'se', cust: 'fjallhem', issued: -26, lines: [['HA-PRO', 30], ['HS-SENSE', 60]], paidOn: -4 },
+        { no: 'INV-UK-0866', ent: 'ltd', cust: 'penrose', issued: -16, lines: [['HA-ONE', 110], ['HA-PRO', 25], ['FL-H13-L', 260]] },
+        { no: 'INV-UK-0862', ent: 'ltd', cust: 'thistle', issued: -35, lines: [['HA-MINI', 80], ['AC-MOUNT', 60]], paidOn: -6 },
+        { no: 'INV-IE-0094', ent: 'ie', cust: 'liffey', issued: -31, lines: [['HA-MINI', 60], ['FL-H13-S', 200]] },
+      ].map(makeInvoice);
+
+      function nextInvoiceNo(ent) {
+        const prefix = `INV-${ent.cc}-`;
+        const top = invoices.filter((i) => i.no.startsWith(prefix)).reduce((m, i) => Math.max(m, Number(i.no.slice(prefix.length))), 0);
+        return prefix + String(top + 1).padStart(4, '0');
+      }
+
+      // Purchase orders are raised in the currency of the entity that owns the warehouse.
+      const whCur = (whId) => byId[whById[whId].ent].cur;
+      const poCur = (p) => whCur(p.wh);
+      const poTotal = (p) => round2(p.lines.reduce((s, l) => s + l.qty * l.cost, 0));
+      const pos = [
+        { no: 'PO-3318', sup: 'kestrel', wh: 'lds', lines: [['FL-H13-L', 1500]], expected: 4, status: 'open' },
+        { no: 'PO-3317', sup: 'tarsis', wh: 'reno', lines: [['HA-ONE', 600], ['HA-MINI', 400]], expected: 9, status: 'open' },
+        { no: 'PO-3315', sup: 'volta', wh: 'rtm', lines: [['HS-SENSE', 300]], expected: -2, status: 'open' },
+        { no: 'PO-3312', sup: 'kestrel', wh: 'reno', lines: [['FL-H13-S', 1500]], expected: -6, status: 'received', received: -6 },
+        { no: 'PO-3309', sup: 'brightform', wh: 'rtm', lines: [['AC-STAND', 200], ['AC-MOUNT', 300]], expected: -12, status: 'received', received: -12 },
+      ].map((d) => ({ ...d, lines: d.lines.map(([sku, qty]) => ({ sku, qty, cost: costIn(itemBySku[sku], whCur(d.wh)) })) }));
+      const nextPoNo = () => 'PO-' + (pos.reduce((m, p) => Math.max(m, Number(p.no.slice(3))), 0) + 1);
+
+      // Every change to stock, newest last. History only: on-hand figures above are the live numbers.
+      const moves = [];
+      let moveSeq = 0;
+      const logMove = (m) => moves.push({ ...m, seq: moveSeq++ });
+      invoices
+        .filter((i) => i.status !== 'draft')
+        .forEach((inv) => inv.lines.forEach((l) => logMove({ day: inv.issued, sku: l.sku, wh: inv.wh, qty: -l.qty, type: 'Shipped', ref: inv.no })));
+      pos
+        .filter((p) => p.status === 'received')
+        .forEach((p) => p.lines.forEach((l) => logMove({ day: p.received, sku: l.sku, wh: p.wh, qty: l.qty, type: 'Received', ref: p.no })));
+      [
+        { day: -15, sku: 'HA-ONE', wh: 'reno', qty: -200, type: 'Transfer', ref: 'To Rotterdam' },
+        { day: -15, sku: 'HA-ONE', wh: 'rtm', qty: 200, type: 'Transfer', ref: 'From Reno' },
+        { day: -3, sku: 'AC-MOUNT', wh: 'lds', qty: -6, type: 'Count', ref: 'Damaged' },
+        { day: -1, sku: 'FL-PRE3', wh: 'mty', qty: 24, type: 'Count', ref: 'Cycle count' },
+      ].forEach(logMove);
+
+      /* Stock levels */
+
+      const linesQty = (lines, sku) => lines.reduce((s, l) => (l.sku === sku ? s + l.qty : s), 0);
+      // Drafts hold stock until they're sent or deleted.
+      const reservedQty = (sku, wh, except) =>
+        invoices.reduce((s, inv) => (inv.status === 'draft' && inv !== except && (wh === 'all' || inv.wh === wh) ? s + linesQty(inv.lines, sku) : s), 0);
+      const onHand = (it, wh) => (wh === 'all' ? WAREHOUSES.reduce((s, w) => s + it.stock[w.id], 0) : it.stock[wh]);
+      const avail = (it, wh, except) => onHand(it, wh) - reservedQty(it.sku, wh, except);
+      const onOrder = (it, wh) =>
+        pos.reduce((s, p) => (p.status === 'open' && (wh === 'all' || p.wh === wh) ? s + linesQty(p.lines, it.sku) : s), 0);
+      const level = (it, wh) => {
+        const a = avail(it, wh);
+        return a <= 0 ? 'out' : a <= it.reorder ? 'low' : 'ok';
+      };
+      const LEVEL_CLASS = { ok: 'ok', low: 'review', out: 'attention' };
+      const LEVEL_LABEL = { ok: 'In stock', low: 'Running low', out: 'Out of stock' };
+      function stockStatus(it, wh) {
+        if (wh !== 'all') {
+          const l = level(it, wh);
+          return { l, label: LEVEL_LABEL[l], where: l === 'ok' ? [] : [whById[wh]] };
+        }
+        const out = WAREHOUSES.filter((w) => level(it, w.id) === 'out');
+        const low = WAREHOUSES.filter((w) => level(it, w.id) === 'low');
+        if (out.length) return { l: 'out', label: out.length === 1 ? `Out in ${out[0].name}` : `Out in ${out.length} warehouses`, where: out.concat(low) };
+        if (low.length) return { l: 'low', label: low.length === 1 ? `Low in ${low[0].name}` : `Low in ${low.length} warehouses`, where: low };
+        return { l: 'ok', label: 'In stock', where: [] };
+      }
+      // Enough to bring a warehouse back to about three times its reorder point, in fifties.
+      const suggestQty = (it, wh) => Math.max(it.reorder, Math.ceil((it.reorder * 3 - Math.max(0, avail(it, wh)) - onOrder(it, wh)) / 50) * 50);
+      const bestOther = (it, whId) =>
+        WAREHOUSES.filter((w) => w.id !== whId)
+          .map((w) => ({ w, a: avail(it, w.id) }))
+          .sort((x, y) => y.a - x.a)[0];
+
+      function stockProblem(lines, whId, except) {
+        const need = {};
+        lines.forEach((l) => (need[l.sku] = (need[l.sku] || 0) + l.qty));
+        for (const sku of Object.keys(need)) {
+          const it = itemBySku[sku];
+          const a = Math.max(0, avail(it, whId, except));
+          if (need[sku] > a) {
+            const alt = bestOther(it, whId);
+            return `${whById[whId].name} has ${count(a)} ${it.name} available, not ${count(need[sku])}. Lower the quantity${alt.a >= need[sku] ? ` or ship from ${alt.w.name}, which has ${count(alt.a)}` : ''}.`;
+          }
+        }
+        return '';
+      }
+
+      function shipInvoice(inv) {
+        inv.lines.forEach((l) => {
+          itemBySku[l.sku].stock[inv.wh] -= l.qty;
+          logMove({ day: 0, sku: l.sku, wh: inv.wh, qty: -l.qty, type: 'Shipped', ref: inv.no });
+        });
+        inv.status = 'sent';
+        inv.issued = 0;
+      }
+
+      function refreshAfterBilling() {
+        renderBilling();
+        renderInventory();
+        renderClose();
+      }
+
+      /* Billing */
+
+      const AGES = [
+        { label: 'Not due yet', c: '#0a4dff', test: (d) => d <= 0 },
+        { label: '1 to 30 days late', c: '#f0a03c', test: (d) => d >= 1 && d <= 30 },
+        { label: '31 to 60 days late', c: '#e4682c', test: (d) => d >= 31 && d <= 60 },
+        { label: 'Over 60 days late', c: '#c2341b', test: (d) => d > 60 },
+      ];
+      const BTABS = {
+        all: () => true,
+        draft: (s) => s === 'draft',
+        open: (s) => s === 'sent' || s === 'part',
+        overdue: (s) => s === 'overdue',
+        paid: (s) => s === 'paid',
+      };
+      const owedUsd = (list) => list.reduce((s, i) => s + toUsd(invTotals(i).balance, curOf(i)), 0);
+
+      function invDue(inv) {
+        const st = invState(inv);
+        if (st === 'draft') return 'Not sent';
+        if (st === 'paid') return `Paid ${dayText(inv.payments[inv.payments.length - 1].day)}`;
+        const d = dueDay(inv);
+        if (d < 0) return `${plural(-d, 'day')} late`;
+        if (d === 0) return 'Due today';
+        if (d === 1) return 'Due tomorrow';
+        return `Due in ${d} days`;
+      }
+
+      function renderBilling() {
+        const open = invoices.filter(isOpen);
+        const late = open.filter((i) => invState(i) === 'overdue');
+        $('[data-bk="owed"]').textContent = short(owedUsd(open), 'USD', 2);
+        $('[data-bk="owed-n"]').textContent = `across ${plural(open.length, 'invoice')}`;
+        $('[data-bk="late"]').textContent = short(owedUsd(late), 'USD', 2);
+        const oldest = late.reduce((m, i) => Math.max(m, -dueDay(i)), 0);
+        const lateNote = $('[data-bk="late-n"]');
+        lateNote.textContent = late.length ? `${plural(late.length, 'invoice')}, oldest ${oldest} days late` : 'nothing overdue';
+        lateNote.className = late.length ? 'down' : 'up';
+        const recent = invoices.flatMap((i) => i.payments.filter((p) => p.day >= -30).map((p) => toUsd(p.amt, curOf(i))));
+        $('[data-bk="in"]').textContent = short(recent.reduce((s, v) => s + v, 0), 'USD', 2);
+        $('[data-bk="in-n"]').textContent = plural(recent.length, 'payment');
+        const paid = invoices.filter((i) => invState(i) === 'paid');
+        const avg = paid.length ? paid.reduce((s, i) => s + (i.payments[i.payments.length - 1].day - i.issued), 0) / paid.length : 0;
+        $('[data-bk="days"]').textContent = `${Math.round(avg)} days`;
+
+        const total = owedUsd(open);
+        const buckets = AGES.map((a) => {
+          const list = open.filter((i) => a.test(-dueDay(i)));
+          return { ...a, n: list.length, v: owedUsd(list) };
+        });
+        $('[data-aging-note]').textContent = `${short(total, 'USD', 2)} across ${plural(open.length, 'invoice')}`;
+        $('[data-aging-bar]').innerHTML = buckets
+          .map((b) => (b.v > 0 ? `<i style="--v:${(b.v / total).toFixed(4)};--c:${b.c}" title="${b.label}: ${money(b.v)}"></i>` : ''))
+          .join('');
+        $('[data-aging-keys]').innerHTML = buckets
+          .map((b) => `<div style="--c:${b.c}"><small>${b.label}</small><b class="num">${short(b.v, 'USD', 1)}</b><em>${plural(b.n, 'invoice')}</em></div>`)
+          .join('');
+
+        ['draft', 'open', 'overdue', 'paid'].forEach((k) => {
+          $(`[data-btab-n="${k}"]`).textContent = invoices.filter((i) => BTABS[k](invState(i))).length || '';
+        });
+        $$('[data-btab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.btab === state.btab)));
+
+        const list = invoices
+          .filter((i) => BTABS[state.btab](invState(i)))
+          .sort((a, b) =>
+            state.btab === 'overdue'
+              ? dueDay(a) - dueDay(b)
+              : (b.status === 'draft') - (a.status === 'draft') || b.issued - a.issued || b.no.localeCompare(a.no)
+          );
+        $('[data-invoices]').innerHTML = list
+          .map((inv) => {
+            const ent = byId[inv.ent];
+            const t = invTotals(inv);
+            const st = invState(inv);
+            const [label, cls] = INV_STATUS[st];
+            const sub = st === 'part' ? `${money(t.balance, ent.cur)} left` : ent.cur !== 'USD' ? money(toUsd(t.total, ent.cur)) : '';
+            return `<tr data-open="inv" data-no="${inv.no}" tabindex="0">
+              <td class="c-cust"><div class="doc"><b class="cc">${ent.cc}</b><span><strong>${esc(custById[inv.cust].name)}</strong><small>${inv.no}</small></span></div></td>
+              <td class="c-issued muted">${inv.status === 'draft' ? '' : dayText(inv.issued)}</td>
+              <td class="c-due ${st === 'overdue' ? 'late' : ''}">${invDue(inv)}</td>
+              <td class="c-status"><span class="status status--${cls}">${label}</span></td>
+              <td class="r num c-amt">${money(t.total, ent.cur)}${sub ? `<span class="cell-sub">${sub}</span>` : ''}</td>
+            </tr>`;
+          })
+          .join('');
+        const empty = $('[data-invoices-empty]');
+        empty.hidden = list.length > 0;
+        empty.textContent = {
+          all: 'No invoices yet. Create one to bill a customer.',
+          draft: 'No drafts. Every invoice has been sent.',
+          open: 'Nothing is waiting for payment.',
+          overdue: 'Nothing is overdue.',
+          paid: 'No paid invoices yet.',
+        }[state.btab];
+        renderBadges();
+      }
+
+      $$('[data-btab]').forEach((t) =>
+        t.addEventListener('click', () => {
+          state.btab = t.dataset.btab;
+          renderBilling();
+        })
+      );
+      $('[data-invoices]').addEventListener('click', (e) => {
+        const row = e.target.closest('tr[data-no]');
+        if (row) openInvoice(row.dataset.no);
+      });
+      // Clickable rows open with Enter or Space, like a button.
+      document.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target instanceof HTMLTableRowElement && e.target.dataset.open) {
+          e.preventDefault();
+          e.target.click();
+        }
+      });
+
+      /* Line items, shared by invoices and purchase orders */
+
+      function itemOptions(list, selected) {
+        const groups = {};
+        list.forEach((it) => (groups[it.kind] = groups[it.kind] || []).push(it));
+        return Object.entries(groups)
+          .map(([k, its]) => `<optgroup label="${KINDS[k]}">${its.map((it) => `<option value="${it.sku}"${it.sku === selected ? ' selected' : ''}>${esc(it.name)}</option>`).join('')}</optgroup>`)
+          .join('');
+      }
+
+      function sumHtml(rows, total, foot) {
+        return (
+          rows.map(([k, v]) => `<div><span>${k}</span><b class="num">${v}</b></div>`).join('') +
+          `<div class="is-total"><span>${total[0]}</span><b class="num">${total[1]}</b></div>` +
+          (foot ? `<small class="num">${foot}</small>` : '')
+        );
+      }
+
+      function lineEditor(root, o) {
+        const ed = { lines: [] };
+        ed.total = () => round2(ed.lines.reduce((s, l) => s + l.qty * l.price, 0));
+        ed.render = () => {
+          const cur = o.cur();
+          root.innerHTML =
+            `<div class="lines__head" aria-hidden="true"><span>Item</span><span>Qty</span><span>${o.priceLabel}, ${cur}</span><span>Amount</span><span></span></div>` +
+            ed.lines
+              .map(
+                (l, i) => `<div class="line" data-i="${i}">
+                  <select class="in" data-k="sku" aria-label="Item on line ${i + 1}">${itemOptions(o.items(), l.sku)}</select>
+                  <label class="line__f"><span>Qty</span><input class="in num" data-k="qty" inputmode="numeric" autocomplete="off" value="${l.qty || ''}" aria-label="Quantity on line ${i + 1}" /></label>
+                  <label class="line__f"><span>${o.priceLabel}, ${cur}</span><input class="in num" data-k="price" inputmode="decimal" autocomplete="off" value="${l.price}" aria-label="${o.priceLabel} in ${cur} on line ${i + 1}" /></label>
+                  <output class="line__amt num"></output>
+                  <button class="line__x" type="button" data-rm aria-label="Remove line ${i + 1}"${ed.lines.length === 1 ? ' disabled' : ''}>${X_ICON}</button>
+                  <p class="line__hint"></p>
+                </div>`
+              )
+              .join('');
+          ed.lines.forEach((_, i) => paint(i));
+          o.change();
+        };
+        function paint(i) {
+          const row = $(`[data-i="${i}"]`, root);
+          const l = ed.lines[i];
+          $('.line__amt', row).textContent = money2(l.qty * l.price, o.cur());
+          const h = o.hint(l);
+          const hint = $('.line__hint', row);
+          hint.textContent = h.text;
+          hint.classList.toggle('is-warn', Boolean(h.warn));
+          $('[data-k="qty"]', row).classList.toggle('is-bad', Boolean(h.warn));
+        }
+        ed.refresh = () => {
+          ed.lines.forEach((_, i) => paint(i));
+          o.change();
+        };
+        ed.reprice = () => {
+          ed.lines.forEach((l) => (l.price = o.price(itemBySku[l.sku])));
+          ed.render();
+        };
+        ed.add = () => {
+          const list = o.items();
+          const used = new Set(ed.lines.map((l) => l.sku));
+          const it = list.find((x) => !used.has(x.sku)) || list[0];
+          ed.lines.push({ sku: it.sku, qty: o.qty(it), price: o.price(it) });
+          ed.render();
+          $(`[data-i="${ed.lines.length - 1}"] [data-k="sku"]`, root).focus();
+        };
+        root.addEventListener('input', (e) => {
+          const row = e.target.closest('[data-i]');
+          if (!row) return;
+          const i = Number(row.dataset.i);
+          const l = ed.lines[i];
+          const k = e.target.dataset.k;
+          if (k === 'qty') l.qty = Math.max(0, Math.floor(parseNum(e.target.value) || 0));
+          if (k === 'price') l.price = Math.max(0, parseNum(e.target.value) || 0);
+          if (k === 'sku') {
+            l.sku = e.target.value;
+            l.price = o.price(itemBySku[l.sku]);
+            $('[data-k="price"]', row).value = l.price;
+          }
+          paint(i);
+          o.change();
+        });
+        root.addEventListener('click', (e) => {
+          const rm = e.target.closest('[data-rm]');
+          if (!rm || ed.lines.length < 2) return;
+          ed.lines.splice(Number(rm.closest('[data-i]').dataset.i), 1);
+          ed.render();
+        });
+        return ed;
+      }
+
+      /* New invoice */
+
+      const builder = $('[data-dlg="builder"]');
+      const bForm = $('form', builder);
+      const bf = (n) => fld(bForm, n);
+      const bCur = () => byId[bf('ent').value].cur;
+
+      const bLines = lineEditor($('[data-lines="sale"]', builder), {
+        priceLabel: 'Price',
+        items: () => items,
+        cur: bCur,
+        price: (it) => priceIn(it, bCur()),
+        qty: () => 50,
+        hint: (l) => {
+          const it = itemBySku[l.sku];
+          const wh = whById[bf('wh').value];
+          const a = Math.max(0, avail(it, wh.id));
+          if (l.qty > a) {
+            const alt = bestOther(it, wh.id);
+            return { warn: true, text: `Only ${count(a)} available in ${wh.name}.${alt.a >= l.qty ? ` ${alt.w.name} has ${count(alt.a)}.` : ''}` };
+          }
+          return { text: `${count(a)} available in ${wh.name}` };
+        },
+        change: updateBuilder,
+      });
+
+      function updateBuilder() {
+        const ent = byId[bf('ent').value];
+        const cust = custById[bf('cust').value];
+        if (!ent || !cust) return;
+        const tax = taxFor(ent, cust);
+        const sub = bLines.total();
+        const taxAmt = round2(sub * tax.rate);
+        const total = round2(sub + taxAmt);
+        $('[data-b-sum]').innerHTML = sumHtml(
+          [
+            ['Subtotal', money2(sub, ent.cur)],
+            [tax.label, money2(taxAmt, ent.cur)],
+          ],
+          ['Total', money2(total, ent.cur)],
+          ent.cur !== 'USD' ? `About ${money(toUsd(total, ent.cur))}` : ''
+        );
+        const terms = Number(bf('terms').value);
+        $('[data-b-note]').textContent = `${nextInvoiceNo(ent)}, billed in ${CUR_NAME[ent.cur]}. ${tax.note} Due ${dayText(terms, WEEKDAY)} if you send it today.`;
+
+        const mine = invoices.filter((i) => i.cust === cust.id && isOpen(i));
+        const late = mine.filter((i) => invState(i) === 'overdue');
+        const owed = owedUsd(mine);
+        const limit = toUsd(cust.limit, byId[cust.ent].cur);
+        const warn = [];
+        if (late.length) warn.push(`${cust.name} has ${plural(late.length, 'overdue invoice')} worth ${short(owedUsd(late), 'USD', 1)}.`);
+        if (owed + toUsd(total, ent.cur) > limit) warn.push(`This takes ${cust.name} to ${short(owed + toUsd(total, ent.cur), 'USD', 1)} owed, over a ${short(limit, 'USD', 0)} credit limit.`);
+        const w = $('[data-b-warn]');
+        w.hidden = !warn.length;
+        w.textContent = warn.join(' ');
+      }
+
+      function setCustomer(id) {
+        const c = custById[id];
+        bf('cust').value = id;
+        bf('ent').value = c.ent;
+        bf('terms').value = String(c.terms);
+        bf('wh').value = SHIPS_FROM[c.ent];
+      }
+
+      function openBuilder() {
+        bf('cust').innerHTML = customers
+          .slice()
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .map((c) => `<option value="${c.id}">${esc(c.name)}</option>`)
+          .join('');
+        bf('ent').innerHTML = SELLERS.map((id) => `<option value="${id}">${byId[id].name} (${byId[id].cur})</option>`).join('');
+        bf('wh').innerHTML = WAREHOUSES.map((w) => `<option value="${w.id}">${w.name}, ${w.country}</option>`).join('');
+        setCustomer('hausmann');
+        bLines.lines = [{ sku: 'HA-ONE', qty: 100, price: 0 }];
+        bLines.reprice();
+        $('[data-b-error]').textContent = '';
+        builder.showModal();
+        if (!Demo.mobile.matches) bf('cust').focus();
+      }
+
+      $('[data-new-invoice]').addEventListener('click', openBuilder);
+      $('[data-add-line]').addEventListener('click', () => bLines.add());
+      bForm.addEventListener('change', (e) => {
+        const n = e.target.name;
+        if (n === 'cust') {
+          setCustomer(e.target.value);
+          bLines.reprice();
+        } else if (n === 'ent') {
+          bf('wh').value = SHIPS_FROM[e.target.value];
+          bLines.reprice();
+        } else if (n === 'wh') bLines.refresh();
+        else if (n === 'terms') updateBuilder();
+        $('[data-b-error]').textContent = '';
+      });
+
+      bForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const send = e.submitter?.value === 'send';
+        const err = $('[data-b-error]');
+        const ent = byId[bf('ent').value];
+        const cust = custById[bf('cust').value];
+        const wh = whById[bf('wh').value];
+        const lines = bLines.lines.filter((l) => l.qty > 0).map((l) => ({ ...l }));
+        if (!lines.length) return (err.textContent = 'Add at least one item with a quantity.');
+        if (lines.some((l) => !(l.price > 0))) return (err.textContent = 'Every item needs a price above zero.');
+        const problem = stockProblem(lines, wh.id);
+        if (problem) return (err.textContent = problem);
+        const inv = {
+          no: nextInvoiceNo(ent),
+          ent: ent.id,
+          cust: cust.id,
+          wh: wh.id,
+          issued: 0,
+          terms: Number(bf('terms').value),
+          status: 'draft',
+          lines,
+          payments: [],
+          reminders: [],
+          created: 0,
+        };
+        invoices.unshift(inv);
+        if (send) shipInvoice(inv);
+        builder.close();
+        state.btab = 'all';
+        refreshAfterBilling();
+        flashRow(`[data-no="${inv.no}"]`);
+        const units = count(lines.reduce((s, l) => s + l.qty, 0));
+        Demo.toast(send ? `Sent ${inv.no} to ${cust.name}. ${units} units left ${wh.name}.` : `Saved ${inv.no} as a draft. ${units} units are held in ${wh.name}.`);
+      });
+
+      /* One invoice */
+
+      const invDlg = $('[data-dlg="invoice"]');
+
+      function openInvoice(no) {
+        const inv = invoices.find((i) => i.no === no);
+        if (!inv) return;
+        state.openInv = inv;
+        paintInvoice();
+        if (!invDlg.open) invDlg.showModal();
+        Demo.route(`/billing/${inv.no}`);
+      }
+
+      function paintInvoice() {
+        const inv = state.openInv;
+        if (!inv) return;
+        const ent = byId[inv.ent];
+        const cust = custById[inv.cust];
+        const cur = ent.cur;
+        const t = invTotals(inv);
+        const st = invState(inv);
+        const [label, cls] = INV_STATUS[st];
+        const wh = whById[inv.wh];
+        const units = count(inv.lines.reduce((s, l) => s + l.qty, 0));
+        const due = dueDay(inv);
+        const sent = inv.status !== 'draft';
+
+        const log = [];
+        if (!sent || inv.created < inv.issued) log.push({ day: inv.created, text: `Saved as a draft. ${units} units held in ${wh.name}.` });
+        if (sent) log.push({ day: inv.issued, text: `Sent to ${esc(cust.name)}. ${units} units shipped from ${wh.name}.` });
+        if (st === 'overdue') log.push({ day: due, text: 'Payment became overdue', cls: 'is-bad' });
+        inv.reminders.forEach((d) => log.push({ day: d, text: 'Reminder sent' }));
+        inv.payments.forEach((p) => log.push({ day: p.day, text: `Payment of ${money2(p.amt, cur)} received`, cls: 'is-ok' }));
+        log.sort((a, b) => a.day - b.day);
+
+        let actions = `<button class="btn btn--ghost" type="button" data-close>Close</button>`;
+        if (st === 'draft') actions = `<button class="btn btn--ghost" type="button" data-inv-act="delete">Delete draft</button><button class="btn" type="button" data-inv-act="send">Send invoice</button>`;
+        else if (st !== 'paid') actions = `<button class="btn btn--ghost" type="button" data-inv-act="remind">Send reminder</button><button class="btn" type="button" data-inv-act="pay">Record payment</button>`;
+
+        const dueText = !sent ? `${inv.terms} days after sending` : dayText(due, LONG);
+        $('[data-inv-body]').innerHTML = `
+          <div class="dlg__head">
+            <div><h2 id="invoice-title">${inv.no}<span class="status status--${cls}">${label}</span></h2><p class="dlg__sub">${esc(cust.name)}, ${money2(t.total, cur)}</p></div>
+            ${CLOSE_BTN}
+          </div>
+          <article class="paper">
+            <div class="paper__top">
+              <div class="paper__from"><b class="mark"></b><div><b>${ent.name}</b><small>${CITY[inv.ent]}, ${COUNTRY[ent.cc]}</small></div></div>
+              <div class="paper__no"><small>Invoice</small><b>${inv.no}</b></div>
+            </div>
+            <dl class="paper__meta">
+              <div><dt>Billed to</dt><dd>${esc(cust.name)}<small>${COUNTRY[cust.cc]}</small></dd></div>
+              <div><dt>Issued</dt><dd>${sent ? dayText(inv.issued, LONG) : 'Not sent yet'}</dd></div>
+              <div><dt>Due</dt><dd>${dueText}${st === 'overdue' ? `<small class="late">${plural(-due, 'day')} late</small>` : ''}</dd></div>
+              <div><dt>Ships from</dt><dd>${wh.name}<small>${wh.country}</small></dd></div>
+            </dl>
+            <table class="paper__lines">
+              <thead><tr><th>Item</th><th class="r c-q">Qty</th><th class="r c-p">Price</th><th class="r">Amount</th></tr></thead>
+              <tbody>${inv.lines
+                .map((l) => {
+                  const it = itemBySku[l.sku];
+                  return `<tr><td>${esc(it.name)}<small>${it.sku}<span class="on-phone-i">, ${count(l.qty)} at ${money2(l.price, cur)}</span></small></td><td class="r num c-q">${count(l.qty)}</td><td class="r num c-p">${money2(l.price, cur)}</td><td class="r num">${money2(l.qty * l.price, cur)}</td></tr>`;
+                })
+                .join('')}</tbody>
+            </table>
+            <div class="paper__foot">
+              <p class="paper__note">${t.tax.note} Payment is due within ${inv.terms} days.</p>
+              <div class="sum">
+                <div><span>Subtotal</span><b class="num">${money2(t.sub, cur)}</b></div>
+                <div><span>${t.tax.label}</span><b class="num">${money2(t.taxAmt, cur)}</b></div>
+                <div class="is-total"><span>Total</span><b class="num">${money2(t.total, cur)}</b></div>
+                ${t.paid ? `<div><span>Paid</span><b class="num">−${money2(t.paid, cur)}</b></div><div class="is-due"><span>Balance due</span><b class="num">${money2(t.balance, cur)}</b></div>` : ''}
+              </div>
+            </div>
+          </article>
+          <section class="sect"><h3>Activity</h3><ol class="log">${log.map((x) => `<li class="${x.cls || ''}"><span>${x.text}</span><time>${x.day === 0 ? 'Today' : dayText(x.day)}</time></li>`).join('')}</ol></section>
+          <p class="error" role="alert" data-inv-error></p>
+          <div class="dlg__foot dlg__foot--bar">${actions}</div>`;
+      }
+
+      invDlg.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-inv-act]');
+        if (!b) return;
+        const inv = state.openInv;
+        const cust = custById[inv.cust];
+        const act = b.dataset.invAct;
+        if (act === 'pay') return openPayment(inv);
+        if (act === 'remind') {
+          inv.reminders.push(0);
+          paintInvoice();
+          return Demo.toast(`Sent a reminder to ${cust.name} for ${money(invTotals(inv).balance, curOf(inv))}`);
+        }
+        if (act === 'delete') {
+          invoices.splice(invoices.indexOf(inv), 1);
+          invDlg.close();
+          refreshAfterBilling();
+          return Demo.toast(`Deleted the draft ${inv.no}. Its stock is free again.`);
+        }
+        if (act === 'send') {
+          const problem = stockProblem(inv.lines, inv.wh, inv);
+          if (problem) return ($('[data-inv-error]', invDlg).textContent = problem);
+          shipInvoice(inv);
+          paintInvoice();
+          refreshAfterBilling();
+          Demo.toast(`Sent ${inv.no} to ${cust.name}. Stock left ${whById[inv.wh].name}.`);
+        }
+      });
+
+      /* Record a payment */
+
+      const payDlg = $('[data-dlg="payment"]');
+      const payForm = $('form', payDlg);
+      const payInput = fld(payForm, 'amt');
+      let payInv = null;
+
+      function openPayment(inv) {
+        payInv = inv;
+        $('[data-p-sub]').textContent = `${inv.no}, ${custById[inv.cust].name}`;
+        $('[data-p-label]').textContent = `Amount received, in ${curOf(inv)}`;
+        payInput.value = fixed2(invTotals(inv).balance);
+        $('[data-p-error]').textContent = '';
+        updatePayNote();
+        payDlg.showModal();
+        if (!Demo.mobile.matches) payInput.select();
+      }
+
+      function updatePayNote() {
+        const t = invTotals(payInv);
+        const cur = curOf(payInv);
+        const amt = parseNum(payInput.value);
+        const left = Number.isFinite(amt) ? Math.max(0, round2(t.balance - amt)) : t.balance;
+        $('[data-p-note]').textContent = `Goes into ${byId[payInv.ent].name}’s ${cur} account. ${left > 0 ? `${money2(left, cur)} will still be owed.` : 'This settles the invoice.'}`;
+      }
+
+      payInput.addEventListener('input', () => {
+        $('[data-p-error]').textContent = '';
+        updatePayNote();
+      });
+      $$('[data-p-quick]', payDlg).forEach((b) =>
+        b.addEventListener('click', () => {
+          payInput.value = fixed2(invTotals(payInv).balance * Number(b.dataset.pQuick));
+          $('[data-p-error]').textContent = '';
+          updatePayNote();
+        })
+      );
+      payForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inv = payInv;
+        const t = invTotals(inv);
+        const cur = curOf(inv);
+        const amt = round2(parseNum(payInput.value));
+        const err = $('[data-p-error]');
+        if (!Number.isFinite(amt) || amt <= 0) return (err.textContent = 'Enter the amount you received, like 12,400.');
+        if (amt > t.balance) return (err.textContent = `That’s more than the ${money2(t.balance, cur)} still owed.`);
+        inv.payments.push({ amt, day: 0 });
+        const ent = byId[inv.ent];
+        ent.bal += amt;
+        syncToday(ent);
+        $('[data-synced]').textContent = 'just now';
+        payDlg.close();
+        paintInvoice();
+        renderBilling();
+        renderCash();
+        Demo.toast(`Recorded ${money(amt, cur)} from ${custById[inv.cust].name}. ${ent.name}’s cash is up.`);
+      });
+
+      /* Inventory */
+
+      function renderInventory() {
+        const wh = state.wh;
+        $$('[data-wh]').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.wh === wh)));
+        $$('[data-itab]').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.itab === state.itab)));
+
+        const value = items.reduce((s, it) => s + onHand(it, wh) * it.cost, 0);
+        const units = items.reduce((s, it) => s + onHand(it, wh), 0);
+        const sts = items.map((it) => stockStatus(it, wh));
+        const low = sts.filter((s) => s.l !== 'ok').length;
+        const out = sts.filter((s) => s.l === 'out').length;
+        const openPos = pos.filter((p) => p.status === 'open' && (wh === 'all' || p.wh === wh));
+        const latePos = openPos.filter((p) => p.expected < 0).length;
+        const share = wh === 'all' ? 1 : whById[wh].share;
+        const cover =
+          items.reduce((s, it) => s + Math.max(0, avail(it, wh)) * it.cost, 0) / items.reduce((s, it) => s + it.rate * share * it.cost, 0);
+
+        $('[data-ik="value"]').textContent = short(value, 'USD', 2);
+        $('[data-ik="value-n"]').textContent = `${count(units)} units, at cost`;
+        $('[data-ik="low"]').textContent = plural(low, 'item');
+        const lowNote = $('[data-ik="low-n"]');
+        lowNote.textContent = out ? `${out} out of stock${wh === 'all' ? ' somewhere' : ''}` : 'none out of stock';
+        lowNote.className = out ? 'down' : '';
+        $('[data-ik="order"]').textContent = short(openPos.reduce((s, p) => s + toUsd(poTotal(p), poCur(p)), 0), 'USD', 1);
+        const orderNote = $('[data-ik="order-n"]');
+        orderNote.textContent = `${plural(openPos.length, 'purchase order')}${latePos ? `, ${latePos} late` : ''}`;
+        orderNote.className = latePos ? 'down' : '';
+        $('[data-ik="cover"]').textContent = `${Math.round(cover)} days`;
+
+        $('[data-itab-n="stock"]').textContent = low || '';
+        $('[data-itab-n="po"]').textContent = openPos.length || '';
+
+        const panel = $('[data-ipanel]');
+        panel.innerHTML = state.itab === 'stock' ? stockTable(wh) : state.itab === 'po' ? poTable(wh) : movesTable(wh);
+        renderBadges();
+      }
+
+      function stockTable(wh) {
+        const rows = items.map((it) => {
+          const st = stockStatus(it, wh);
+          const res = reservedQty(it.sku, wh);
+          const target = st.where[0] ? st.where[0].id : wh;
+          const ord = st.l === 'ok' ? 0 : onOrder(it, target);
+          const reorder = st.l !== 'ok' && !ord;
+          return `<tr data-open="item" data-sku="${it.sku}" tabindex="0">
+            <td class="c-item"><div class="doc"><span><strong>${esc(it.name)}</strong><small>${it.sku}</small></span></div></td>
+            <td class="r num c-onhand">${count(onHand(it, wh))}</td>
+            <td class="r num c-res col-wide">${res ? count(res) : '<span class="muted">0</span>'}</td>
+            <td class="r num c-avail"><b>${count(Math.max(0, avail(it, wh)))}</b><span class="cell-sub on-phone">available</span></td>
+            <td class="r num c-reorder col-wide muted">${count(it.reorder)}</td>
+            <td class="c-status"><span class="status status--${LEVEL_CLASS[st.l]}">${st.label}</span>${ord ? `<span class="cell-sub">${count(ord)} on order</span>` : ''}</td>
+            <td class="r c-act">${reorder ? `<button class="linkish" type="button" data-reorder="${it.sku}" data-reorder-wh="${target}">Reorder</button>` : ''}</td>
+          </tr>`;
+        });
+        return `<table class="table stock-t">
+          <thead><tr><th>Item</th><th class="r">On hand</th><th class="r col-wide">Reserved</th><th class="r">Available</th><th class="r col-wide"${wh === 'all' ? ' title="Per warehouse"' : ''}>Reorder at</th><th>Status</th><th><span class="sr">Action</span></th></tr></thead>
+          <tbody>${rows.join('')}</tbody>
+        </table>`;
+      }
+
+      const PO_STATUS = { open: ['On the way', 'approved'], late: ['Late', 'attention'], received: ['Received', 'ok'] };
+      function poTable(wh) {
+        const list = pos
+          .filter((p) => wh === 'all' || p.wh === wh)
+          .sort((a, b) => (a.status === 'received') - (b.status === 'received') || a.expected - b.expected);
+        if (!list.length) return `<p class="empty">No purchase orders for ${whById[wh].name} yet.</p>`;
+        const rows = list.map((p) => {
+          const sup = SUPPLIERS[p.sup];
+          const key = p.status === 'received' ? 'received' : p.expected < 0 ? 'late' : 'open';
+          const [label, cls] = PO_STATUS[key];
+          const when = key === 'received' ? `Arrived ${dayText(p.received)}` : key === 'late' ? `${plural(-p.expected, 'day')} late` : `Due ${dayText(p.expected, WEEKDAY)}`;
+          const units = p.lines.reduce((s, l) => s + l.qty, 0);
+          return `<tr data-po="${p.no}">
+            <td class="c-po"><div class="doc"><span><strong>${p.no}</strong><small>${sup.name}, ${plural(units, 'unit')}<span class="on-phone-i">, to ${whById[p.wh].name}</span></small></span></div></td>
+            <td class="c-wh">${whById[p.wh].name}</td>
+            <td class="c-exp ${key === 'late' ? 'late' : ''}">${when}</td>
+            <td class="c-status"><span class="status status--${cls}">${label}</span></td>
+            <td class="r num c-total">${money(poTotal(p), poCur(p))}</td>
+            <td class="r c-act">${key === 'received' ? '' : `<button class="linkish" type="button" data-receive="${p.no}">Receive</button>`}</td>
+          </tr>`;
+        });
+        return `<table class="table po-t">
+          <thead><tr><th>Order</th><th>Deliver to</th><th>Expected</th><th>Status</th><th class="r">Total</th><th><span class="sr">Action</span></th></tr></thead>
+          <tbody>${rows.join('')}</tbody>
+        </table>`;
+      }
+
+      function movesTable(wh) {
+        const list = moves
+          .filter((m) => wh === 'all' || m.wh === wh)
+          .sort((a, b) => b.day - a.day || b.seq - a.seq)
+          .slice(0, 40);
+        const rows = list.map((m) => {
+          const it = itemBySku[m.sku];
+          const when = m.day === 0 ? 'Today' : dayText(m.day);
+          return `<tr>
+            <td class="c-when muted">${when}</td>
+            <td class="c-item"><div class="doc"><span><strong>${esc(it.name)}</strong><small><span class="off-phone">${it.sku}</span><span class="on-phone-i">${m.type}, ${whById[m.wh].name}, ${when.toLowerCase() === 'today' ? 'today' : when}</span></small></span></div></td>
+            <td class="c-type">${m.type}</td>
+            <td class="c-wh muted">${whById[m.wh].name}</td>
+            <td class="r num c-qty ${m.qty > 0 ? 'plus' : ''}">${m.qty > 0 ? '+' : '−'}${count(Math.abs(m.qty))}</td>
+            <td class="c-ref muted">${esc(m.ref)}</td>
+          </tr>`;
+        });
+        return `<table class="table moves-t">
+          <thead><tr><th>When</th><th>Item</th><th>Movement</th><th>Warehouse</th><th class="r">Change</th><th>Reference</th></tr></thead>
+          <tbody>${rows.join('')}</tbody>
+        </table>`;
+      }
+
+      function refreshAfterStock() {
+        renderInventory();
+        if (itemDlg.open) paintItem();
+      }
+
+      $$('[data-wh]').forEach((c) =>
+        c.addEventListener('click', () => {
+          state.wh = c.dataset.wh;
+          renderInventory();
+        })
+      );
+      $$('[data-itab]').forEach((t) =>
+        t.addEventListener('click', () => {
+          state.itab = t.dataset.itab;
+          renderInventory();
+          Demo.route({ stock: '/inventory', po: '/inventory/purchase-orders', moves: '/inventory/movements' }[state.itab]);
+        })
+      );
+      $('[data-ipanel]').addEventListener('click', (e) => {
+        const re = e.target.closest('[data-reorder]');
+        if (re) {
+          e.stopPropagation();
+          const it = itemBySku[re.dataset.reorder];
+          return openPo({ sup: it.sup, wh: re.dataset.reorderWh, sku: it.sku });
+        }
+        const rc = e.target.closest('[data-receive]');
+        if (rc) return openReceive(rc.dataset.receive);
+        const row = e.target.closest('tr[data-open="item"]');
+        if (row) openItem(row.dataset.sku);
+      });
+      $('[data-new-transfer]').addEventListener('click', () => openTransfer());
+      $('[data-new-po]').addEventListener('click', () => openPo());
+
+      /* One item */
+
+      const itemDlg = $('[data-dlg="item"]');
+
+      function openItem(sku) {
+        state.openItem = itemBySku[sku];
+        paintItem();
+        if (!itemDlg.open) itemDlg.showModal();
+        Demo.route(`/inventory/${sku}`);
+      }
+
+      function whRow(it, w) {
+        const a = avail(it, w.id);
+        const res = reservedQty(it.sku, w.id);
+        const ord = onOrder(it, w.id);
+        const l = level(it, w.id);
+        const extra = [`${count(it.stock[w.id])} on hand`];
+        if (res) extra.push(`${count(res)} reserved`);
+        if (ord) extra.push(`${count(ord)} on order`);
+        const fill = Math.min(1, Math.max(0, a) / (it.reorder * 4));
+        return `<div class="wh">
+          <div class="wh__name"><b>${w.name}</b><small>${w.country}</small></div>
+          <div class="lvl is-${l}" style="--p:${fill.toFixed(3)}" title="The mark is the reorder point, ${count(it.reorder)}"><i></i><b></b></div>
+          <div class="wh__n"><b class="num">${count(Math.max(0, a))}</b> available<small>${extra.join(', ')}</small></div>
+          <span class="status status--${LEVEL_CLASS[l]}">${LEVEL_LABEL[l]}</span>
+        </div>`;
+      }
+
+      function paintItem() {
+        const it = state.openItem;
+        if (!it) return;
+        const a = Math.max(0, avail(it, 'all'));
+        const margin = Math.round((1 - it.cost / it.price) * 100);
+        const list = moves
+          .filter((m) => m.sku === it.sku)
+          .sort((x, y) => y.day - x.day || y.seq - x.seq)
+          .slice(0, 6);
+        $('[data-item-body]').innerHTML = `
+          <div class="dlg__head">
+            <div><h2 id="item-title">${esc(it.name)}</h2><p class="dlg__sub">${it.sku}. Sells for ${money(it.price)} and costs ${money2(it.cost)}, a ${margin}% margin.</p></div>
+            ${CLOSE_BTN}
+          </div>
+          <div class="facts">
+            <div><small>On hand</small><b class="num">${count(onHand(it, 'all'))}</b></div>
+            <div><small>Available</small><b class="num">${count(a)}</b></div>
+            <div><small>On order</small><b class="num">${count(onOrder(it, 'all'))}</b></div>
+            <div><small>Lasts about</small><b class="num">${Math.round(a / it.rate)} days</b></div>
+          </div>
+          <section class="sect"><h3>By warehouse</h3><div class="whs">${WAREHOUSES.map((w) => whRow(it, w)).join('')}</div></section>
+          <section class="sect"><h3>Latest movements</h3><ul class="moves">${list
+            .map(
+              (m) =>
+                `<li><span><b>${m.type}</b>, ${whById[m.wh].name}<small>${esc(m.ref)}, ${m.day === 0 ? 'today' : dayText(m.day)}</small></span><b class="num ${m.qty > 0 ? 'plus' : ''}">${m.qty > 0 ? '+' : '−'}${count(Math.abs(m.qty))}</b></li>`
+            )
+            .join('')}</ul></section>
+          <div class="dlg__foot dlg__foot--bar">
+            <button class="btn btn--ghost" type="button" data-item-act="count">Count stock</button>
+            <button class="btn btn--ghost" type="button" data-item-act="transfer">Transfer</button>
+            <button class="btn" type="button" data-item-act="reorder">Reorder</button>
+          </div>`;
+      }
+
+      itemDlg.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-item-act]');
+        if (!b) return;
+        const it = state.openItem;
+        const st = stockStatus(it, 'all');
+        const focus = state.wh !== 'all' ? state.wh : st.where[0] ? st.where[0].id : 'reno';
+        const act = b.dataset.itemAct;
+        if (act === 'count') openCount(it, focus);
+        if (act === 'transfer') openTransfer(it, focus);
+        if (act === 'reorder') openPo({ sup: it.sup, wh: focus, sku: it.sku });
+      });
+
+      /* Count stock */
+
+      const countDlg = $('[data-dlg="count"]');
+      const cForm = $('form', countDlg);
+      let countItem = null;
+
+      function openCount(it, wh) {
+        countItem = it;
+        $('[data-c-sub]').textContent = `${it.name}, ${it.sku}`;
+        fld(cForm, 'wh').innerHTML = WAREHOUSES.map((w) => `<option value="${w.id}">${w.name}</option>`).join('');
+        fld(cForm, 'wh').value = wh;
+        fld(cForm, 'counted').value = it.stock[wh];
+        fld(cForm, 'reason').value = 'Cycle count';
+        $('[data-c-error]').textContent = '';
+        updateCountNote();
+        countDlg.showModal();
+        if (!Demo.mobile.matches) fld(cForm, 'counted').select();
+      }
+
+      function updateCountNote() {
+        const wh = fld(cForm, 'wh').value;
+        const sys = countItem.stock[wh];
+        const n = parseNum(fld(cForm, 'counted').value);
+        const note = $('[data-c-note]');
+        if (!Number.isFinite(n)) return (note.textContent = `Ledgerline shows ${count(sys)} in ${whById[wh].name}.`);
+        const d = Math.round(n) - sys;
+        note.textContent =
+          d === 0
+            ? `Ledgerline also shows ${count(sys)}, so nothing changes.`
+            : d < 0
+            ? `Ledgerline shows ${count(sys)}. Saving writes off ${plural(-d, 'unit')}, ${money(-d * countItem.cost)} at cost.`
+            : `Ledgerline shows ${count(sys)}. Saving adds ${plural(d, 'unit')}, ${money(d * countItem.cost)} at cost.`;
+      }
+
+      cForm.addEventListener('change', (e) => {
+        if (e.target.name === 'wh') fld(cForm, 'counted').value = countItem.stock[e.target.value];
+        updateCountNote();
+      });
+      cForm.addEventListener('input', () => {
+        $('[data-c-error]').textContent = '';
+        updateCountNote();
+      });
+      cForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const it = countItem;
+        const wh = fld(cForm, 'wh').value;
+        const n = parseNum(fld(cForm, 'counted').value);
+        if (!Number.isInteger(n) || n < 0) return ($('[data-c-error]').textContent = 'Enter the number of units you counted, like 120.');
+        const d = n - it.stock[wh];
+        countDlg.close();
+        if (d === 0) return Demo.toast(`${whById[wh].name} matches the count. Nothing changed.`);
+        it.stock[wh] = n;
+        logMove({ day: 0, sku: it.sku, wh, qty: d, type: 'Count', ref: fld(cForm, 'reason').value });
+        refreshAfterStock();
+        Demo.toast(`Saved the count. ${whById[wh].name} now has ${count(n)} ${it.name}.`);
+      });
+
+      /* Transfer stock */
+
+      const trDlg = $('[data-dlg="transfer"]');
+      const tForm = $('form', trDlg);
+
+      function openTransfer(it = items[0], to) {
+        fld(tForm, 'sku').innerHTML = itemOptions(items, it.sku);
+        const opts = WAREHOUSES.map((w) => `<option value="${w.id}">${w.name}</option>`).join('');
+        fld(tForm, 'from').innerHTML = opts;
+        fld(tForm, 'to').innerHTML = opts;
+        const dest = to || (state.wh !== 'all' ? state.wh : 'lds');
+        fld(tForm, 'to').value = dest;
+        fld(tForm, 'from').value = bestOther(it, dest).w.id;
+        fld(tForm, 'qty').value = '';
+        $('[data-t-error]').textContent = '';
+        updateTransferNote();
+        trDlg.showModal();
+        if (!Demo.mobile.matches) fld(tForm, 'qty').focus();
+      }
+
+      function updateTransferNote() {
+        const it = itemBySku[fld(tForm, 'sku').value];
+        const from = whById[fld(tForm, 'from').value];
+        const to = whById[fld(tForm, 'to').value];
+        const q = parseNum(fld(tForm, 'qty').value);
+        const note = $('[data-t-note]');
+        if (from === to) return (note.textContent = 'Pick two different warehouses.');
+        const fa = Math.max(0, avail(it, from.id));
+        const ta = Math.max(0, avail(it, to.id));
+        note.textContent =
+          Number.isInteger(q) && q > 0
+            ? `${from.name} has ${count(fa)} available. ${to.name} goes from ${count(ta)} to ${count(ta + q)}.`
+            : `${from.name} has ${count(fa)} available. ${to.name} has ${count(ta)}.`;
+      }
+
+      tForm.addEventListener('input', () => {
+        $('[data-t-error]').textContent = '';
+        updateTransferNote();
+      });
+      tForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const it = itemBySku[fld(tForm, 'sku').value];
+        const from = whById[fld(tForm, 'from').value];
+        const to = whById[fld(tForm, 'to').value];
+        const q = parseNum(fld(tForm, 'qty').value);
+        const err = $('[data-t-error]');
+        if (from === to) return (err.textContent = 'Choose a different warehouse to move stock to.');
+        if (!Number.isInteger(q) || q <= 0) return (err.textContent = 'Enter how many units to move, like 100.');
+        const fa = avail(it, from.id);
+        if (q > fa) return (err.textContent = `${from.name} has ${count(Math.max(0, fa))} available to move.`);
+        it.stock[from.id] -= q;
+        it.stock[to.id] += q;
+        logMove({ day: 0, sku: it.sku, wh: from.id, qty: -q, type: 'Transfer', ref: `To ${to.name}` });
+        logMove({ day: 0, sku: it.sku, wh: to.id, qty: q, type: 'Transfer', ref: `From ${from.name}` });
+        trDlg.close();
+        refreshAfterStock();
+        Demo.toast(`Moved ${count(q)} ${it.name} from ${from.name} to ${to.name}`);
+      });
+
+      /* New purchase order */
+
+      const poDlg = $('[data-dlg="po"]');
+      const pForm = $('form', poDlg);
+      const pf = (n) => fld(pForm, n);
+
+      const pLines = lineEditor($('[data-lines="buy"]', poDlg), {
+        priceLabel: 'Unit cost',
+        items: () => items.filter((it) => it.sup === pf('sup').value),
+        cur: () => whCur(pf('wh').value),
+        price: (it) => costIn(it, whCur(pf('wh').value)),
+        qty: (it) => suggestQty(it, pf('wh').value),
+        hint: (l) => {
+          const it = itemBySku[l.sku];
+          const wh = pf('wh').value;
+          const ord = onOrder(it, wh);
+          return { text: `${count(Math.max(0, avail(it, wh)))} available in ${whById[wh].name}, reorder at ${count(it.reorder)}${ord ? `, ${count(ord)} already on order` : ''}` };
+        },
+        change: updatePo,
+      });
+
+      function updatePo() {
+        const sup = SUPPLIERS[pf('sup').value];
+        const ent = byId[whById[pf('wh').value].ent];
+        const total = pLines.total();
+        $('[data-po-sum]').innerHTML = sumHtml([], ['Total', money2(total, ent.cur)], ent.cur !== 'USD' ? `About ${money(toUsd(total, ent.cur))}` : '');
+        $('[data-po-note]').textContent = `${nextPoNo()}. ${sup.name} usually delivers in ${sup.lead} days, so expect it ${dayText(sup.lead, WEEKDAY)}. ${ent.name} pays in ${CUR_NAME[ent.cur]} on ${sup.terms}-day terms.`;
+      }
+
+      function openPo({ sup = 'kestrel', wh, sku } = {}) {
+        pf('sup').innerHTML = Object.entries(SUPPLIERS)
+          .map(([id, s]) => `<option value="${id}">${s.name}</option>`)
+          .join('');
+        pf('wh').innerHTML = WAREHOUSES.map((w) => `<option value="${w.id}">${w.name}, ${w.country}</option>`).join('');
+        pf('sup').value = sup;
+        pf('wh').value = wh || (state.wh !== 'all' ? state.wh : 'rtm');
+        const it = sku ? itemBySku[sku] : items.find((x) => x.sup === sup);
+        pLines.lines = [{ sku: it.sku, qty: suggestQty(it, pf('wh').value), price: 0 }];
+        pLines.reprice();
+        $('[data-po-error]').textContent = '';
+        poDlg.showModal();
+      }
+
+      $('[data-add-po-line]').addEventListener('click', () => pLines.add());
+      pForm.addEventListener('change', (e) => {
+        if (e.target.name === 'sup') {
+          const sup = e.target.value;
+          pLines.lines = pLines.lines.filter((l) => itemBySku[l.sku].sup === sup);
+          if (!pLines.lines.length) {
+            const it = items.find((x) => x.sup === sup);
+            pLines.lines.push({ sku: it.sku, qty: suggestQty(it, pf('wh').value), price: 0 });
+          }
+          pLines.reprice();
+        } else if (e.target.name === 'wh') pLines.reprice();
+        $('[data-po-error]').textContent = '';
+      });
+      pForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const err = $('[data-po-error]');
+        const lines = pLines.lines.filter((l) => l.qty > 0).map((l) => ({ sku: l.sku, qty: l.qty, cost: l.price }));
+        if (!lines.length) return (err.textContent = 'Add at least one item with a quantity.');
+        if (lines.some((l) => !(l.cost > 0))) return (err.textContent = 'Every item needs a unit cost above zero.');
+        const sup = SUPPLIERS[pf('sup').value];
+        const p = { no: nextPoNo(), sup: pf('sup').value, wh: pf('wh').value, lines, expected: sup.lead, status: 'open' };
+        pos.unshift(p);
+        poDlg.close();
+        state.itab = 'po';
+        refreshAfterStock();
+        flashRow(`[data-po="${p.no}"]`);
+        Demo.toast(`Sent ${p.no} to ${sup.name}. Expect it ${dayText(sup.lead, WEEKDAY)}.`);
+      });
+
+      /* Receive a purchase order: stock goes up and the supplier's bill lands in Payables */
+
+      const rcDlg = $('[data-dlg="receive"]');
+      const rForm = $('form', rcDlg);
+      let recvPo = null;
+      let billSeq = 4810;
+
+      function openReceive(no) {
+        recvPo = pos.find((p) => p.no === no);
+        const p = recvPo;
+        $('[data-r-title]').textContent = `Receive ${p.no}`;
+        $('[data-r-sub]').textContent = `${SUPPLIERS[p.sup].name} into ${whById[p.wh].name}`;
+        $('[data-r-lines]').innerHTML = p.lines
+          .map((l, i) => {
+            const it = itemBySku[l.sku];
+            return `<div class="recv__row"><div><b>${esc(it.name)}</b><small>${count(l.qty)} ordered at ${money2(l.cost, poCur(p))}</small></div><label class="recv__in"><span>Received</span><input class="in num" name="got${i}" inputmode="numeric" autocomplete="off" value="${l.qty}" /></label></div>`;
+          })
+          .join('');
+        $('[data-r-error]').textContent = '';
+        updateReceiveNote();
+        rcDlg.showModal();
+      }
+
+      const receivedQty = () => recvPo.lines.map((_, i) => parseNum(fld(rForm, 'got' + i).value));
+
+      function updateReceiveNote() {
+        const p = recvPo;
+        const got = receivedQty();
+        const amt = p.lines.reduce((s, l, i) => s + (Number.isFinite(got[i]) ? got[i] : 0) * l.cost, 0);
+        const shortBy = p.lines.reduce((s, l, i) => s + Math.max(0, l.qty - (Number.isFinite(got[i]) ? got[i] : 0)), 0);
+        $('[data-r-note]').textContent = `Stock goes up in ${whById[p.wh].name} when you confirm, and the ${SUPPLIERS[p.sup].name} bill for ${money(amt, poCur(p))} goes to Payables for approval.${
+          shortBy ? ` You’re ${plural(shortBy, 'unit')} short, so the bill covers only what arrived.` : ''
+        }`;
+      }
+
+      rForm.addEventListener('input', () => {
+        $('[data-r-error]').textContent = '';
+        updateReceiveNote();
+      });
+      rForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const p = recvPo;
+        const got = receivedQty();
+        const err = $('[data-r-error]');
+        if (got.some((g, i) => !Number.isInteger(g) || g < 0 || g > p.lines[i].qty)) return (err.textContent = 'Enter what arrived for each item, up to the amount ordered.');
+        if (!got.some((g) => g > 0)) return (err.textContent = 'Enter what came in. If nothing has arrived yet, close this.');
+        const wh = whById[p.wh];
+        const sup = SUPPLIERS[p.sup];
+        p.lines.forEach((l, i) => {
+          if (!got[i]) return;
+          itemBySku[l.sku].stock[p.wh] += got[i];
+          logMove({ day: 0, sku: l.sku, wh: p.wh, qty: got[i], type: 'Received', ref: p.no });
+        });
+        p.status = 'received';
+        p.received = 0;
+        const amt = round2(p.lines.reduce((s, l, i) => s + got[i] * l.cost, 0));
+        bills.push({ vendor: sup.name, inv: `${sup.prefix}-${billSeq++}`, ent: wh.ent, amt, due: sup.terms, status: 'due', id: bills.length, po: p.no });
+        rcDlg.close();
+        refreshAfterStock();
+        renderPayables();
+        renderClose();
+        Demo.toast(`Received ${plural(got.reduce((s, g) => s + g, 0), 'unit')} into ${wh.name}. The ${sup.name} bill is waiting in Payables.`);
+      });
+
+      /* Dialogs: the close button, or a click on the backdrop, closes them */
+
+      $$('dialog[data-dlg]').forEach((d) =>
+        d.addEventListener('click', (e) => {
+          if (e.target === d || e.target.closest('[data-close]')) d.close();
+        })
+      );
+      invDlg.addEventListener('close', () => {
+        state.openInv = null;
+        Demo.route('/' + state.view);
+      });
+      itemDlg.addEventListener('close', () => {
+        state.openItem = null;
+        Demo.route('/' + state.view);
+      });
+
       /* Close */
 
       function autoDone(t) {
         if (t.auto === 'recon') return entities.every((e) => e.status === 'ok');
         if (t.auto === 'bills') return !bills.some((b) => b.status === 'due');
+        if (t.auto === 'drafts') return !invoices.some((i) => i.status === 'draft');
         return t.done;
       }
 
@@ -1854,6 +4349,10 @@
         if (t.auto === 'recon') {
           const n = entities.filter((e) => e.status === 'ok').length;
           return `${n} of ${entities.length} entities reconciled`;
+        }
+        if (t.auto === 'drafts') {
+          const n = invoices.filter((i) => i.status === 'draft').length;
+          return n ? `${plural(n, 'draft invoice')} still to send` : 'Every invoice is sent';
         }
         const n = bills.filter((b) => b.status === 'due').length;
         return n ? `${n} bill${n === 1 ? '' : 's'} waiting for approval` : 'Every bill is approved';
@@ -1912,9 +4411,13 @@
         $('[data-badge="payables"]').textContent = due || '';
         const left = tasks.filter((t) => !autoDone(t)).length;
         $('[data-badge="close"]').textContent = state.locked ? '' : left || '';
+        $('[data-badge="billing"]').textContent = invoices.filter((i) => invState(i) === 'overdue').length || '';
+        $('[data-badge="inventory"]').textContent = items.filter((it) => stockStatus(it, 'all').l !== 'ok').length || '';
       }
 
       renderCash();
+      renderBilling();
+      renderInventory();
       renderPayables();
       renderClose();
       Demo.route('/cash');

@@ -2,7 +2,8 @@
  * Page behaviour outside the intro: smooth scrolling, headings that rise into
  * view, the marquee band, the stacking case studies with their tilting product
  * screens and their live demos, the process steps, the video testimonials,
- * magnetic buttons and the pixel cursor.
+ * the brief form, magnetic buttons, the pixel cursor and the background
+ * pixels that light up around it.
  * Everything waits for the intro to hand the page over.
  */
 (function () {
@@ -30,11 +31,25 @@
   /* Smooth scrolling */
 
   let lenis = null;
+
+  // A text field with more text than fits keeps the wheel until it reaches its end, then the page
+  // scrolls on smoothly. An empty or short field never takes the wheel, so it can't stall the page.
+  function fieldTakesWheel(node, dy) {
+    const field = node instanceof Element && node.closest('textarea');
+    if (!field || field.scrollHeight <= field.clientHeight) return false;
+    const room = dy > 0 ? field.scrollHeight - field.clientHeight - field.scrollTop : field.scrollTop;
+    return room > 1;
+  }
+
   function initScroll() {
     if (reduced) return;
     import('lenis')
       .then(({ default: Lenis }) => {
-        lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+        lenis = new Lenis({
+          lerp: 0.09,
+          smoothWheel: true,
+          virtualScroll: ({ deltaY, event }) => !fieldTakesWheel(event.target, deltaY),
+        });
         const raf = (t) => {
           lenis.raf(t);
           requestAnimationFrame(raf);
@@ -105,7 +120,8 @@
 
   function initWork() {
     const cases = [...document.querySelectorAll('.case')];
-    const stacking = window.matchMedia('(min-width: 1101px)');
+    // Cards stack only when a whole one fits on screen (styles.css matches this).
+    const stacking = window.matchMedia('(min-width: 1101px) and (min-height: 700px)');
     const update = () => {
       cases.forEach((c, i) => {
         const card = c.querySelector('.case__card');
@@ -128,17 +144,18 @@
     // Product screens keep their design width and scale to fit the card.
     const DESIGN_WIDTH = 680;
     const screens = [...document.querySelectorAll('.case__shot .ui')];
-    const fitScreens = () =>
+    const fitScreens = () => {
       screens.forEach((ui) => {
         const room = ui.parentElement.clientWidth;
         ui.style.setProperty('--fit', String(Math.min(1.1, room / DESIGN_WIDTH)));
       });
+    };
     new ResizeObserver(fitScreens).observe(document.querySelector('.stack'));
     fitScreens();
 
     // Screens lean toward the cursor and catch the light.
     document.querySelectorAll('.case__shot').forEach((shot) => {
-      const screen = shot.querySelector('.ui, .phone');
+      const screen = shot.querySelector('.ui');
       const glare = screen.querySelector('.ui__glare');
       shot.addEventListener('pointermove', (e) => {
         const r = shot.getBoundingClientRect();
@@ -164,7 +181,7 @@
   /*
    * Process: whichever step sits at the reading line is active. Progress runs
    * from 0 at the first step to 4 at the last; the stage's 3D mark (gl.js)
-   * reads it from data-p, and the week counter and rail follow it here.
+   * reads it from data-p, and the step counter and rail follow it here.
    */
   function initBuild() {
     const build = document.querySelector('.build');
@@ -172,10 +189,10 @@
     const stage = build.querySelector('.build__stage');
     const list = build.querySelector('.build__steps');
     const steps = [...list.querySelectorAll('.step')];
-    const week = build.querySelector('[data-week]');
-    const STARTS = [1, 2, 4, 11, 12]; // the week each step begins
+    const count = build.querySelector('[data-step]');
     const last = steps.length - 1;
-    const stacked = window.matchMedia('(max-width: 900px)');
+    // The stage sits on top of the steps on narrow screens, unless the screen is short (styles.css matches this).
+    const stacked = window.matchMedia('(max-width: 900px) and (min-height: 561px)');
 
     const update = () => {
       // Where a step counts as "being read": mid-screen, or mid-way below the stage when it sits on top.
@@ -199,9 +216,7 @@
         s.classList.toggle('is-reached', i <= active);
       });
       list.style.setProperty('--fill', String(p / last));
-      const i = Math.min(last - 1, Math.floor(p));
-      const w = Math.round(STARTS[i] + (STARTS[i + 1] - STARTS[i]) * (p - i));
-      week.textContent = String(w).padStart(2, '0') + (p > last - 0.15 ? '+' : '');
+      count.textContent = String(active + 1).padStart(2, '0');
     };
 
     // The rail runs from the first step's centre to the last's.
@@ -228,7 +243,7 @@
     ledgerline: { name: 'Ledgerline', host: 'app.ledgerline.com', bg: '#ffffff', chrome: '#f6f7f9', status: '#ffffff', ink: '#14141c', accent: '#0a4dff', glow: 'rgba(10, 77, 255, 0.55)' },
     quillon: { name: 'Quillon', host: 'app.quillon.ai', bg: '#0f1016', chrome: '#16171f', status: '#13141c', ink: '#e9e9f0', accent: '#8f7bff', glow: 'rgba(143, 123, 255, 0.55)' },
     dockyard: { name: 'Dockyard', host: 'dockyard.app', bg: '#ffffff', chrome: '#f6f7f9', status: '#ffffff', ink: '#14141c', accent: '#12b5ad', glow: 'rgba(18, 181, 173, 0.5)' },
-    orra: { name: 'Orra', host: 'app.orra.health', bg: '#0d0c1d', chrome: '#151330', status: '#1b1840', ink: '#ecebff', accent: '#9f94ff', glow: 'rgba(116, 104, 255, 0.6)' },
+    keystone: { name: 'Keystone', host: 'keystone.brixt.in', bg: '#ffffff', chrome: '#f6f7f9', status: '#ffffff', ink: '#15151b', accent: '#d97706', glow: 'rgba(217, 119, 6, 0.5)' },
   };
   const PHONE = { w: 414, h: 868 };
 
@@ -373,7 +388,7 @@
       el.addEventListener('click', () => {
         const card = el.closest('.case');
         const shot = card && card.querySelector('[data-demo-shot]');
-        open(el.dataset.demo, (shot && shot.querySelector('.ui, .phone')) || el, el.matches('button') ? el : card.querySelector('.case__try'));
+        open(el.dataset.demo, (shot && shot.querySelector('.ui')) || el, el.matches('button') ? el : card.querySelector('.case__try'));
       });
     });
   }
@@ -383,7 +398,7 @@
   function initMagnets() {
     if (!fine || reduced) return;
     document.querySelectorAll('[data-magnetic]').forEach((btn) => {
-      btn.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.3s ease';
+      btn.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease';
       btn.addEventListener('pointermove', (e) => {
         const r = btn.getBoundingClientRect();
         const dx = e.clientX - (r.left + r.width / 2);
@@ -396,7 +411,21 @@
     });
   }
 
+  /* Buttons: a light follows the pointer across the face (styles.css draws it from --mx/--my). */
+  function initButtonLight() {
+    if (!fine) return;
+    document.querySelectorAll('.btn, .case__try').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        btn.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        btn.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+  }
+
   /* The pixel cursor */
+
+  const TEXT_FIELDS = 'textarea, select, input:not([type="radio"], [type="checkbox"], [type="button"], [type="submit"], [type="file"])';
 
   function initCursor() {
     if (!fine || reduced) return;
@@ -418,6 +447,8 @@
     );
     document.addEventListener('pointerover', (e) => {
       el.classList.toggle('is-link', !!e.target.closest('a, button, [data-magnetic], [data-demo]'));
+      // Over a text field the normal text cursor shows where the caret will land.
+      el.classList.toggle('is-text', !!e.target.closest(TEXT_FIELDS));
     });
     const tick = () => {
       rx = ease(rx, x, 0.2);
@@ -618,6 +649,363 @@
     cards.forEach((card) => card.addEventListener('click', () => open(card)));
   }
 
+  /* The brief: written or as a voice note, then a call */
+
+  function initBrief() {
+    const box = document.querySelector('.brief');
+    if (!box) return;
+    const form = box.querySelector('.brief__form');
+    const done = box.querySelector('.brief__done');
+    const status = box.querySelector('.brief__status');
+    const submit = form.querySelector('[type="submit"]');
+    const submitLabel = submit.querySelector('[data-label]') || submit;
+    const steps = box.querySelectorAll('.brief__progress li');
+    const MAX_SECONDS = 300;
+    const MAX_BYTES = 20 * 1024 * 1024;
+    const email = 'hello@pixelsandco.in';
+
+    const mode = () => form.querySelector('[name="mode"]:checked').value;
+    const errorFor = (name) => form.querySelector(`[data-error="${name}"]`);
+    const setError = (name, text) => {
+      const slot = errorFor(name);
+      if (slot) slot.textContent = text || '';
+      const input = form.querySelector(`[name="${name}"]`);
+      if (input) input.setAttribute('aria-invalid', text ? 'true' : 'false');
+    };
+
+    // Write it, or say it.
+    form.querySelectorAll('[name="mode"]').forEach((radio) =>
+      radio.addEventListener('change', () => {
+        form.querySelectorAll('[data-panel]').forEach((panel) => (panel.hidden = panel.dataset.panel !== mode()));
+      })
+    );
+
+    /* Voice note: record in the browser, or upload a file */
+    const rec = form.querySelector('[data-rec]');
+    const toggle = form.querySelector('[data-rec-toggle]');
+    const toggleText = toggle.querySelector('span');
+    const time = form.querySelector('[data-rec-time]');
+    const bars = [...form.querySelectorAll('.rec__meter i')];
+    const take = form.querySelector('[data-rec-take]');
+    const player = form.querySelector('[data-rec-audio]');
+    const fileName = form.querySelector('[data-rec-name]');
+    const alt = form.querySelector('[data-rec-alt]');
+    const fileInput = form.querySelector('[data-rec-file]');
+    let recorder = null;
+    let stream = null;
+    let audioCtx = null;
+    let raf = 0;
+    let ticker = 0;
+    let audio = null; // the recorded or uploaded File
+    let starting = false;
+    let url = '';
+
+    const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const pickType = () =>
+      ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg;codecs=opus'].find(
+        (t) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)
+      ) || '';
+
+    player.addEventListener('loadedmetadata', () => {
+      if (player.duration !== Infinity) return;
+      player.addEventListener('durationchange', () => (player.currentTime = 0), { once: true });
+      player.currentTime = 1e9;
+    });
+
+    const showTake = (file, label) => {
+      audio = file;
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(file);
+      player.src = url;
+      fileName.textContent = label || '';
+      rec.hidden = true;
+      alt.hidden = true;
+      take.hidden = false;
+      setError('audio', '');
+      recount();
+    };
+
+    const resetTake = () => {
+      audio = null;
+      if (url) URL.revokeObjectURL(url);
+      url = '';
+      player.removeAttribute('src');
+      player.load();
+      fileInput.value = '';
+      take.hidden = true;
+      rec.hidden = false;
+      alt.hidden = false;
+      time.textContent = '0:00';
+    };
+
+    const stopMeter = () => {
+      cancelAnimationFrame(raf);
+      clearInterval(ticker);
+      bars.forEach((b) => b.style.removeProperty('--l'));
+      if (audioCtx) audioCtx.close().catch(() => {});
+      audioCtx = null;
+      if (stream) stream.getTracks().forEach((t) => t.stop());
+      stream = null;
+    };
+
+    async function startRecording() {
+      if (starting) return;
+      setError('audio', '');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+        setError('audio', 'This browser can’t record audio. Upload a voice note from your phone instead.');
+        return;
+      }
+      starting = true;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (err) {
+        setError('audio', 'We couldn’t use your microphone. Allow microphone access in your browser, or upload an audio file instead.');
+        return;
+      } finally {
+        starting = false;
+      }
+      const type = pickType();
+      const chunks = [];
+      // Speech needs far less than music: 64 kbps keeps five minutes near 2.4 MB, so it sends quickly.
+      recorder = new MediaRecorder(stream, { ...(type && { mimeType: type }), audioBitsPerSecond: 64000 });
+      recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+      recorder.onstop = () => {
+        const kind = (recorder.mimeType || type || 'audio/webm').split(';')[0];
+        const ext = kind.includes('mp4') ? 'm4a' : kind.includes('ogg') ? 'ogg' : 'webm';
+        recorder = null;
+        stopMeter();
+        rec.classList.remove('is-recording');
+        toggleText.textContent = 'Start recording';
+        if (chunks.length) showTake(new File(chunks, `voice-brief.${ext}`, { type: kind }), '');
+      };
+      recorder.start(1000);
+      rec.classList.add('is-recording');
+      toggleText.textContent = 'Stop recording';
+
+      // The bars follow the voice.
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        audioCtx = new AC();
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        audioCtx.createMediaStreamSource(stream).connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        const draw = () => {
+          analyser.getByteFrequencyData(data);
+          const step = Math.floor(data.length / bars.length) || 1;
+          bars.forEach((b, i) => b.style.setProperty('--l', String(Math.max(0.12, Math.min(1, data[i * step] / 200)))));
+          raf = requestAnimationFrame(draw);
+        };
+        draw();
+      }
+      const t0 = Date.now();
+      ticker = setInterval(() => {
+        const s = (Date.now() - t0) / 1000;
+        time.textContent = clock(s);
+        if (s >= MAX_SECONDS && recorder) recorder.stop();
+      }, 250);
+    }
+
+    toggle.addEventListener('click', () => {
+      if (recorder && recorder.state === 'recording') recorder.stop();
+      else startRecording();
+    });
+    form.querySelector('[data-rec-redo]').addEventListener('click', resetTake);
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('audio/')) {
+        fileInput.value = '';
+        setError('audio', 'That file isn’t audio. Choose a voice note or audio recording.');
+        return;
+      }
+      if (file.size > MAX_BYTES) {
+        fileInput.value = '';
+        setError('audio', 'That file is over 20 MB. Send a shorter recording, or write your brief instead.');
+        return;
+      }
+      const mb = file.size / (1024 * 1024);
+      showTake(file, `${file.name}, ${mb < 1 ? Math.max(1, Math.round(file.size / 1024)) + ' KB' : mb.toFixed(1) + ' MB'}`);
+    });
+
+    /* Checking and sending */
+    const value = (name) => (form.elements[name] ? String(form.elements[name].value || '').trim() : '');
+
+    function check() {
+      const problems = [];
+      const flag = (name, text) => {
+        setError(name, text);
+        if (text) problems.push(name);
+      };
+      if (mode() === 'text') {
+        flag('message', value('message').length >= 10 ? '' : 'Tell us a little about what you’d like to fix or build.');
+        setError('audio', '');
+      } else {
+        setError('message', '');
+        if (recorder) flag('audio', 'Stop the recording first, then send.');
+        else flag('audio', audio ? '' : 'Record a voice note or upload an audio file.');
+      }
+      flag('name', value('name') ? '' : 'Tell us your name.');
+      flag('company', value('company') ? '' : 'Tell us your company’s name.');
+      flag('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value('email')) ? '' : 'Enter an email address, like name@company.com.');
+      flag('phone', value('phone').replace(/\D/g, '').length >= 8 ? '' : 'Enter a phone number we can call or WhatsApp.');
+      return problems;
+    }
+
+    // Fix-as-you-go: an error clears as soon as the field is corrected.
+    const recount = () => {
+      if (!status.classList.contains('is-error')) return;
+      const left = [...form.querySelectorAll('.field__error')].filter((el) => el.textContent && el.offsetParent).length;
+      status.textContent = left ? (left === 1 ? 'One thing to fix above.' : `${left} things to fix above.`) : '';
+      if (!left) status.classList.remove('is-error');
+    };
+    form.addEventListener('input', (e) => {
+      const name = e.target.name;
+      if (name && errorFor(name) && errorFor(name).textContent) setError(name, '');
+      recount();
+    });
+    form.addEventListener('change', recount);
+
+    const local = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+
+    // The voice note travels as base64 text inside the brief, which Google Apps Script reads reliably.
+    const toBase64 = (file) =>
+      new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+
+    /*
+     * Sends the brief to data-endpoint: the Google Sheets web app in setup/brief-to-google-sheets.gs.
+     * It goes as JSON in a plain-text body, which needs no CORS preflight, and the reply says whether it was saved.
+     */
+    async function send(brief) {
+      const endpoint = box.dataset.endpoint;
+      if (endpoint) {
+        const body = { ...brief };
+        if (brief.mode === 'voice') body.audio = { name: audio.name, type: audio.type || 'audio/webm', data: await toBase64(audio) };
+        const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+        const reply = await res.json().catch(() => null);
+        if (!res.ok || !reply || !reply.ok) throw new Error((reply && reply.error) || `HTTP ${res.status}`);
+        return;
+      }
+      if (local) {
+        // Not connected yet: show the flow without sending anything.
+        console.info('[brief] No data-endpoint set, so nothing was sent.', { ...brief, ...(brief.mode === 'voice' && { audio: `${audio.name} (${audio.size} bytes)` }) });
+        await new Promise((r) => setTimeout(r, 700));
+        return;
+      }
+      // Live but not connected: a written brief can still go by email.
+      if (brief.mode === 'text') {
+        const body = `${brief.message}\n\n${brief.name}, ${brief.company}\n${brief.email} | ${brief.phone}${brief.scale ? `\nScale: ${brief.scale}` : ''}`;
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(`Brief from ${brief.company}`)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      throw new Error('not-connected');
+    }
+
+    function finish() {
+      const first = value('name').split(/\s+/)[0];
+      done.querySelector('[data-done-name]').textContent = first ? `, ${first}` : '';
+      const link = done.querySelector('[data-booking-link]');
+      const booking = box.dataset.booking;
+      if (booking) {
+        const u = new URL(booking, location.href);
+        u.searchParams.set('name', value('name'));
+        u.searchParams.set('email', value('email'));
+        link.href = u.toString();
+        link.hidden = false;
+      } else {
+        const fallback = done.querySelector('[data-booking-fallback]');
+        if (fallback) fallback.hidden = false;
+      }
+      steps[0].classList.remove('is-current');
+      steps[0].classList.add('is-done');
+      steps[0].removeAttribute('aria-current');
+      steps[1].classList.add('is-current');
+      steps[1].setAttribute('aria-current', 'step');
+      form.hidden = true;
+      done.hidden = false;
+      if (!reduced) done.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+      done.querySelector('h3').focus({ preventScroll: true });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.classList.remove('is-error');
+      status.textContent = '';
+      const problems = check();
+      if (problems.length) {
+        const first = problems[0] === 'audio' ? toggle : form.elements[problems[0]];
+        if (first) first.focus();
+        status.classList.add('is-error');
+        status.textContent = problems.length === 1 ? 'One thing to fix above.' : `${problems.length} things to fix above.`;
+        return;
+      }
+      const brief = { mode: mode(), website: value('website') };
+      ['name', 'company', 'email', 'phone', 'scale'].forEach((k) => (brief[k] = value(k)));
+      if (brief.mode === 'text') brief.message = value('message');
+
+      submit.disabled = true;
+      submitLabel.textContent = 'Sending…';
+      try {
+        await send(brief);
+        finish();
+      } catch (err) {
+        status.classList.add('is-error');
+        status.textContent =
+          err.message === 'not-connected'
+            ? 'Voice notes can’t be sent from here yet. Write your brief instead.'
+            : 'Your brief didn’t send. Check your connection and try again.';
+      } finally {
+        submit.disabled = false;
+        submitLabel.textContent = 'Send brief';
+      }
+    });
+  }
+
+  /* Atmosphere: the grid's pixels light up around the cursor */
+
+  function initAtmos() {
+    const layer = document.querySelector('.atmos');
+    const spot = layer && layer.querySelector('.atmos__spot');
+    if (!spot || reduced || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const half = spot.offsetWidth / 2;
+    let x = -1000;
+    let y = -1000;
+    let tx = x;
+    let ty = y;
+    let raf = 0;
+    const tick = () => {
+      x += (tx - x) * 0.14;
+      y += (ty - y) * 0.14;
+      const left = x - half;
+      const top = y - half;
+      spot.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+      // Keep the lit pixels on the same grid as the faint ones.
+      spot.style.backgroundPosition = `${-left}px ${-top}px, 0 0`;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(tick) : 0;
+    };
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse') return;
+        tx = e.clientX;
+        ty = e.clientY;
+        if (x < -900) {
+          x = tx;
+          y = ty;
+        }
+        layer.classList.add('is-lit');
+        if (!raf) raf = requestAnimationFrame(tick);
+      },
+      { passive: true }
+    );
+    document.documentElement.addEventListener('pointerleave', () => layer.classList.remove('is-lit'));
+  }
+
   /* Wiring */
 
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
@@ -628,9 +1016,12 @@
   initBuild();
   initDemos();
   initReels();
+  initBrief();
   initMagnets();
+  initButtonLight();
   afterIntro(() => {
     initScroll();
     initCursor();
+    initAtmos();
   });
 })();

@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pixels&amp;Co | Product and creative marketing studio for SaaS</title>
+    <title>Pixels&amp;Co | Custom software for growing businesses</title>
     <meta
       name="description"
-      content="Pixels&amp;Co designs and builds SaaS products, then the brand, website and launch that sell them. One senior team from the first sketch to launch day."
+      content="Pixels&amp;Co builds custom software, dashboards, automation and apps for growing businesses, replacing spreadsheets and manual work with one system your team actually uses."
     />
     <meta name="theme-color" content="#fdf8f1" />
-    <meta property="og:title" content="Pixels&amp;Co | Product and creative marketing studio for SaaS" />
+    <meta property="og:title" content="Pixels&amp;Co | Custom software for growing businesses" />
     <meta
       property="og:description"
-      content="Software built to be chosen. Product design and engineering, brand, websites and launches for SaaS companies."
+      content="Run your business, not your spreadsheets. Custom software, automation and apps built around how your team works."
     />
     <meta property="og:type" content="website" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Instrument+Sans:wght@400..700&family=Mona+Sans:wght@400..700&display=swap"
     />
     <link rel="stylesheet" href="assets/css/styles.css" />
     <script>
@@ -53,6 +53,8 @@
     <script src="assets/js/intro.js" defer></script>
   </head>
   <body>
+    <!-- A faint pixel grid and soft light behind the cream sections. Decorative only. -->
+    <div class="atmos" aria-hidden="true"><i class="atmos__grid"></i><i class="atmos__spot"></i></div>
     <!-- Gradients for the intro's tiles. Each uses its own cell's box. -->
     <svg class="defs" aria-hidden="true" focusable="false">
       <defs>
@@ -93,7 +95,6 @@
       </defs>
     </svg>
 
-    <div class="grain" aria-hidden="true"></div>
     <div class="cursor" aria-hidden="true"><i class="cursor__dot"></i><i class="cursor__ring"></i></div>
 
     <a class="skip" href="#main">Skip to content</a>
@@ -103,23 +104,25 @@
         <img class="brand-logo" src="assets/img/pixelsco-logo.png" width="784" height="192" alt="" />
       </a>
       <nav class="nav__links" aria-label="Main">
-        <a href="#work" data-reveal="1">Work</a>
         <a href="#services" data-reveal="1">Services</a>
+        <a href="#work" data-reveal="1">Work</a>
         <a href="#process" data-reveal="1">Process</a>
-        <a href="#contact" data-reveal="1">Contact</a>
+        <a href="#pricing" data-reveal="1">Pricing</a>
+        <a href="#faq" data-reveal="1">FAQ</a>
       </nav>
-      <a class="btn btn--small nav__cta" href="#contact" data-reveal="2">Start a project</a>
+      <a class="btn btn--small nav__cta" href="#contact" data-reveal="2">Send your brief<span class="btn__px" aria-hidden="true"></span></a>
       <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-reveal="2">Menu</button>
     </header>
 
     <div class="menu" id="menu" hidden>
       <nav aria-label="Mobile">
-        <a href="#work">Work</a>
         <a href="#services">Services</a>
+        <a href="#work">Work</a>
         <a href="#process">Process</a>
-        <a href="#contact">Contact</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn" href="#contact">Start a project</a>
+      <a class="btn" href="#contact">Send your brief<span class="btn__px" aria-hidden="true"></span></a>
     </div>
 
 
@@ -128,28 +131,79 @@
         <!-- The logo mark as a 3D object, drawn by gl.js -->
         <canvas class="hero__gl" aria-hidden="true" data-reveal="7"></canvas>
         <div class="wrap hero__inner">
-          <h1 class="hero__title" data-reveal="3">Software built to be chosen.</h1>
+          <h1 class="hero__title" data-reveal="3">Run your business, not your spreadsheets.</h1>
           <p class="hero__lede" data-reveal="4">
-            Pixels&amp;Co is a product and creative marketing studio for SaaS. We design and build the product, then
-            the brand, website and launch that sell it. One senior team from first sketch to launch day, so nothing is
-            lost between handovers.
+            We build custom software for growing businesses. It replaces the spreadsheets, paper forms and WhatsApp
+            follow-ups, so work moves faster, errors drop and every number is a click away.
           </p>
           <div class="hero__actions" data-reveal="5">
-            <a class="btn" href="#contact" data-magnetic>Start a project</a>
-            <a class="link" href="#work">See the work</a>
+            <a class="btn" href="#contact" data-magnetic>Send us your brief<span class="btn__px" aria-hidden="true"></span></a>
+            <a class="link" href="#work">See what we’ve built</a>
+            <!-- Placeholder figure: replace with the real count. -->
+            <p class="hero__proof"><i></i>Trusted by 40+ businesses in manufacturing, distribution, retail and finance</p>
           </div>
         </div>
-        <p class="hero__scroll" aria-hidden="true" data-reveal="6"><span>Scroll</span><i></i></p>
       </section>
 
       <section class="band" aria-label="What we do">
         <div class="band__track" aria-hidden="true">
-          <span>Product design</span><i></i><span>Product engineering</span><i></i><span>Brand identity</span><i></i>
-          <span>Marketing websites</span><i></i><span>Launch and growth</span><i></i>
-          <span>Product design</span><i></i><span>Product engineering</span><i></i><span>Brand identity</span><i></i>
-          <span>Marketing websites</span><i></i><span>Launch and growth</span><i></i>
+          <span>Custom business software</span><i></i><span>Dashboards and reporting</span><i></i><span>Automation and AI</span><i></i><span>Portals and apps</span><i></i><span>Brand and growth</span><i></i>
+          <span>Custom business software</span><i></i><span>Dashboards and reporting</span><i></i><span>Automation and AI</span><i></i><span>Portals and apps</span><i></i><span>Brand and growth</span><i></i>
         </div>
-        <p class="sr-only">Product design, product engineering, brand identity, marketing websites, launch and growth.</p>
+        <p class="sr-only">Custom business software, dashboards and reporting, automation and AI, portals and apps, brand and growth.</p>
+      </section>
+
+      <section class="pains" id="why" aria-labelledby="pains-title">
+        <div class="wrap">
+          <header class="section-head">
+            <h2 class="rise" id="pains-title">Where growing businesses lose time</h2>
+            <p>
+              As a business grows, the workarounds that got it here start costing more than they save. These are the
+              ones we replace most often.
+            </p>
+          </header>
+          <table class="pains__table">
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Area</span></th>
+                <th scope="col">Today</th>
+                <th scope="col">With your own system</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Orders</th>
+                <td data-label="Today">Orders arrive on WhatsApp, email and calls, then someone types them into Excel.</td>
+                <td data-label="With your own system">Every order lands in one system, and stock and dispatch update on their own.</td>
+              </tr>
+              <tr>
+                <th scope="row">Reports</th>
+                <td data-label="Today">The numbers you need are a week old by the time someone pulls them together.</td>
+                <td data-label="With your own system">A live dashboard shows sales, stock and cash whenever you open it.</td>
+              </tr>
+              <tr>
+                <th scope="row">Approvals</th>
+                <td data-label="Today">Every approval waits on one person’s phone.</td>
+                <td data-label="With your own system">Approvals follow rules you set. You only see the exceptions.</td>
+              </tr>
+              <tr>
+                <th scope="row">Data</th>
+                <td data-label="Today">The same figures are typed into Tally, Excel and three other tools, and mistakes creep in.</td>
+                <td data-label="With your own system">Your tools talk to each other, so data is entered once and stays right.</td>
+              </tr>
+              <tr>
+                <th scope="row">Customers</th>
+                <td data-label="Today">Customers call your office to ask where their order is.</td>
+                <td data-label="With your own system">Customers track orders, download invoices and reorder from their own portal.</td>
+              </tr>
+              <tr>
+                <th scope="row">Growth</th>
+                <td data-label="Today">Growing means hiring more people to do the same manual work.</td>
+                <td data-label="With your own system">The system takes the extra load, so new hires work on what grows the business.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section class="services on-dark" id="services">
@@ -157,52 +211,46 @@
         <canvas class="services__gl" aria-hidden="true"></canvas>
         <div class="wrap services__inner">
           <header class="section-head">
-            <h2 class="rise">Everything between idea and revenue</h2>
+            <h2 class="rise">What we build</h2>
             <p>
-              Most SaaS companies brief three agencies, then spend a year stitching the work together. We are one
-              team for the product, the brand around it and the engine that sells it. Start with one, or hand us all
-              five.
+              Software that takes the manual work out of running a business. Most clients start with the one process
+              that hurts most, then add the next once the first is paying for itself.
             </p>
           </header>
           <ul class="offer">
             <li class="offer__item">
-              <h3 class="offer__name">Product design</h3>
+              <h3 class="offer__name">Custom business software</h3>
               <div class="offer__detail">
-                <p>Research, UX and interface design that turns a complicated product into an obvious one, from the first flows to a design system your team can grow.</p>
-                <ul class="offer__list"><li>User research</li><li>Flows and prototypes</li><li>Interface design</li><li>Design systems</li></ul>
-                <p class="offer__time">4–8 weeks</p>
+                <p>Systems built around how your team already works: orders, inventory, production, finance, HR. Everything in one place, nothing you’ll never use.</p>
+                <ul class="offer__list"><li>Order and inventory</li><li>Production tracking</li><li>Finance and approvals</li><li>HR and field teams</li></ul>
               </div>
             </li>
             <li class="offer__item">
-              <h3 class="offer__name">Product engineering</h3>
+              <h3 class="offer__name">Dashboards and reporting</h3>
               <div class="offer__detail">
-                <p>Production web apps, fast and secure from day one, on a stack your future engineering team will be glad to inherit.</p>
-                <ul class="offer__list"><li>MVP builds</li><li>Next.js and Node</li><li>Auth, billing and roles</li><li>Integrations and dashboards</li></ul>
-                <p class="offer__time">8–16 weeks</p>
+                <p>Live numbers from every part of the business on one screen, so decisions stop waiting for the month-end report.</p>
+                <ul class="offer__list"><li>Live dashboards</li><li>MIS reports</li><li>Alerts</li><li>Owner’s view on mobile</li></ul>
               </div>
             </li>
             <li class="offer__item">
-              <h3 class="offer__name">Brand identity</h3>
+              <h3 class="offer__name">Automation and AI</h3>
               <div class="offer__detail">
-                <p>Positioning, naming and an identity with a point of view, built to hold from the favicon to the billboard.</p>
-                <ul class="offer__list"><li>Positioning</li><li>Naming</li><li>Logo and type</li><li>Brand guidelines</li></ul>
-                <p class="offer__time">6–8 weeks</p>
+                <p>Connect the tools you already use, like Tally, Zoho, Shopify and WhatsApp, and let routine work run itself. AI only where it truly saves time.</p>
+                <ul class="offer__list"><li>Tool integrations</li><li>WhatsApp and email flows</li><li>AI document reading</li><li>Automatic reports</li></ul>
               </div>
             </li>
             <li class="offer__item">
-              <h3 class="offer__name">Marketing websites</h3>
+              <h3 class="offer__name">Portals and apps</h3>
               <div class="offer__detail">
-                <p>Sites that make the product clear in the first scroll and earn the demo by the last. Your team can edit every page without us.</p>
-                <ul class="offer__list"><li>Messaging and structure</li><li>Design and build</li><li>CMS setup</li><li>Analytics</li></ul>
-                <p class="offer__time">6–10 weeks</p>
+                <p>Apps where customers, dealers and field staff place orders, track deliveries and find answers without calling your office.</p>
+                <ul class="offer__list"><li>Dealer portals</li><li>Customer self-service</li><li>Field staff apps</li><li>Android and iOS</li></ul>
               </div>
             </li>
             <li class="offer__item">
-              <h3 class="offer__name">Launch and growth</h3>
+              <h3 class="offer__name">Brand and growth</h3>
               <div class="offer__detail">
-                <p>A launch the market notices, then paid, organic and lifecycle programs measured in pipeline, not impressions.</p>
-                <ul class="offer__list"><li>Launch campaigns</li><li>Paid social and search</li><li>Content and SEO</li><li>Lifecycle email</li></ul>
-                <p class="offer__time">Monthly</p>
+                <p>When operations are ready for more, we bring the customers: a brand and website worthy of the business, and marketing measured in leads, not likes.</p>
+                <ul class="offer__list"><li>Brand identity</li><li>Website</li><li>Performance marketing</li><li>SEO and content</li></ul>
               </div>
             </li>
           </ul>
@@ -212,24 +260,24 @@
       <section class="work on-dark" id="work">
         <div class="wrap">
           <header class="section-head">
-            <h2 class="rise">Selected work</h2>
-            <p>Four products, each designed, built and brought to market by one team. Open any of them and use it yourself.</p>
+            <h2 class="rise">Systems we’ve built</h2>
+            <p>Each one built around how a real team works. Open any of them and use it yourself, with sample data. <span class="section-head__more">These four are examples, not the limit. If any part of your business runs on spreadsheets or software that doesn’t fit, we can build it.</span></p>
           </header>
         </div>
 
-        <!-- Placeholder projects and results: replace with real case studies before launch. -->
+        <!-- Placeholder clients and results: replace with real projects before launch. The demos in demos/ match these four. -->
         <div class="stack">
           <article class="case" style="--tint-a: rgba(10, 77, 255, 0.55); --tint-b: #0a1636; --tint-c: rgba(44, 185, 255, 0.18)">
             <div class="case__card">
               <div class="case__info">
-                <p class="case__meta"><span>Fintech</span><span>2026</span></p>
+                <p class="case__meta"><span>Built for Halden Group</span><span>Finance and inventory</span></p>
                 <h3 class="case__name">Ledgerline</h3>
-                <p class="case__what">One view of cash, bills and month-end close, for finance teams running a dozen entities.</p>
-                <ul class="case__tags"><li>Product redesign</li><li>Rebrand</li><li>Series B launch</li></ul>
+                <p class="case__what">Fourteen companies, four warehouses and a month-end close that took nine days of spreadsheets. Now one system runs billing, stock, cash and the close.</p>
+                <ul class="case__tags"><li>Custom ERP</li><li>Billing and inventory</li><li>Bank integrations</li></ul>
                 <button class="case__try" type="button" data-demo="ledgerline" data-magnetic>
                   <span class="case__try-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Try the live demo
                 </button>
-                <p class="case__stat"><b>2.4×</b><span>more demo requests in the quarter after the relaunch</span></p>
+                <p class="case__stat"><b>9→3</b><span>days to close the books each month</span></p>
               </div>
               <div class="case__shot" data-demo="ledgerline" data-demo-shot>
                 <span class="case__open" aria-hidden="true">Open the live demo</span>
@@ -238,7 +286,7 @@
                   <div class="ledger">
                     <aside class="ledger__side">
                       <b class="ledger__logo"></b>
-                      <span class="is-on">Cash</span><span>Entities</span><span>Payables</span><span>Close</span><span>Reports</span>
+                      <span class="is-on">Cash</span><span>Billing</span><span>Inventory</span><span>Payables</span><span>Close</span>
                     </aside>
                     <div class="ledger__main">
                       <div class="ledger__head"><h4>Consolidated cash</h4><span class="pill">Last 90 days</span></div>
@@ -261,9 +309,9 @@
                       </svg>
                       <div class="ledger__table">
                         <div class="row"><span>Entity</span><span>Region</span><span>Balance</span><span>Status</span></div>
-                        <div class="row"><span>Ledgerline Inc.</span><span>US</span><span>$21.4M</span><span class="status status--ok">Reconciled</span></div>
-                        <div class="row"><span>Ledgerline GmbH</span><span>DE</span><span>€9.8M</span><span class="status status--ok">Reconciled</span></div>
-                        <div class="row"><span>Ledgerline Ltd</span><span>UK</span><span>£6.1M</span><span class="status status--wait">In review</span></div>
+                        <div class="row"><span>Halden Inc.</span><span>US</span><span>$21.4M</span><span class="status status--ok">Reconciled</span></div>
+                        <div class="row"><span>Halden GmbH</span><span>DE</span><span>€9.8M</span><span class="status status--ok">Reconciled</span></div>
+                        <div class="row"><span>Halden Ltd</span><span>UK</span><span>£6.1M</span><span class="status status--wait">In review</span></div>
                       </div>
                     </div>
                   </div>
@@ -273,39 +321,53 @@
             </div>
           </article>
 
-          <article class="case" style="--tint-a: rgba(143, 123, 255, 0.45); --tint-b: #140f2e; --tint-c: rgba(44, 185, 255, 0.14); --glow: rgba(143, 123, 255, 0.55)">
+          <article class="case" style="--tint-a: rgba(217, 119, 6, 0.4); --tint-b: #24160a; --tint-c: rgba(10, 77, 255, 0.14); --glow: rgba(217, 119, 6, 0.45)">
             <div class="case__card">
               <div class="case__info">
-                <p class="case__meta"><span>AI, customer support</span><span>2025</span></p>
-                <h3 class="case__name">Quillon</h3>
-                <p class="case__what">An AI that drafts every support reply in your team’s own voice, ready to check and send.</p>
-                <ul class="case__tags"><li>MVP build</li><li>Naming</li><li>Product Hunt launch</li></ul>
-                <button class="case__try" type="button" data-demo="quillon" data-magnetic>
+                <p class="case__meta"><span>Built for Brixt</span><span>Sales and CRM</span></p>
+                <h3 class="case__name">Keystone</h3>
+                <p class="case__what">Enquiries from IndiaMART, WhatsApp and 300 dealers, and an off-the-shelf CRM nobody kept up to date. Now one system runs leads, GST quotes, approvals and follow-ups.</p>
+                <ul class="case__tags"><li>Custom CRM</li><li>IndiaMART and WhatsApp</li><li>Tally sync</li></ul>
+                <button class="case__try" type="button" data-demo="keystone" data-magnetic>
                   <span class="case__try-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Try the live demo
                 </button>
-                <p class="case__stat"><b>4,100</b><span>sign-ups in launch week, from a product that didn’t have a name in January</span></p>
+                <p class="case__stat"><b>2d→1h</b><span>from enquiry to a quotation with GST</span></p>
               </div>
-              <div class="case__shot" data-demo="quillon" data-demo-shot>
+              <div class="case__shot" data-demo="keystone" data-demo-shot>
                 <span class="case__open" aria-hidden="true">Open the live demo</span>
-                <div class="ui ui--dark" style="--glow: rgba(143, 123, 255, 0.55)">
-                  <div class="ui__bar"><i></i><i></i><i></i><span>app.quillon.ai/inbox</span></div>
-                  <div class="quill">
-                    <aside class="quill__list">
-                      <div class="quill__item is-on"><b class="avatar">MK</b><span><strong>Maria K.</strong><small>CSV export keeps spinning</small></span><time>2m</time></div>
-                      <div class="quill__item"><b class="avatar">TO</b><span><strong>Tom O.</strong><small>Add a seat to our plan</small></span><time>9m</time></div>
-                      <div class="quill__item"><b class="avatar">AS</b><span><strong>Aiko S.</strong><small>SSO with Okta</small></span><time>21m</time></div>
-                      <div class="quill__item"><b class="avatar">RB</b><span><strong>Rui B.</strong><small>Refund for March</small></span><time>1h</time></div>
-                      <div class="quill__item"><b class="avatar">LD</b><span><strong>Lena D.</strong><small>Webhook retries</small></span><time>2h</time></div>
+                <div class="ui ui--light" style="--glow: rgba(217, 119, 6, 0.45)">
+                  <div class="ui__bar"><i></i><i></i><i></i><span>keystone.brixt.in/pipeline</span></div>
+                  <div class="crm">
+                    <aside class="crm__side">
+                      <b class="crm__logo"></b>
+                      <span>Home</span><span>Leads<em>4</em></span><span class="is-on">Pipeline</span><span>Quotes<em>2</em></span><span>Customers</span><span>Reports</span>
                     </aside>
-                    <div class="quill__thread">
-                      <div class="quill__msg">
-                        <b class="avatar">MK</b>
-                        <p>Hi! Since this morning the CSV export on the invoices page just spins. We need it for month-end today.</p>
-                      </div>
-                      <div class="quill__draft">
-                        <p class="quill__label"><i></i>Draft by Quillon <span>Matches your team’s tone</span></p>
-                        <p>Hi Maria, thanks for flagging it. We shipped a fix for the export queue at 10:14, so a refresh should do it. If it still spins, reply here and I’ll send the file over myself<span class="caret"></span></p>
-                        <div class="quill__actions"><span class="send">Send</span><span>Edit</span><span>Shorter</span></div>
+                    <div class="crm__main">
+                      <div class="crm__head"><h4>Pipeline</h4><span class="pill">₹1.65 Cr open</span></div>
+                      <div class="crm__board">
+                        <div class="crm__col">
+                          <p>New enquiry <span>₹15.7 L</span></p>
+                          <div class="crm__deal"><b>Trimurti Developers</b><small>Podium waterproofing</small><span><em class="src-web">Website</em><strong>₹9.5 L</strong></span></div>
+                          <div class="crm__deal"><b>Navkar Ceramics</b><small>Restock: T2 and grout</small><span><em class="src-wa">WhatsApp</em><strong>₹3.2 L</strong></span></div>
+                          <div class="crm__deal"><b>Om Sai Interiors</b><small>Showroom flooring</small><span><em>IndiaMART</em><strong>₹1.8 L</strong></span></div>
+                        </div>
+                        <div class="crm__col">
+                          <p>Qualified <span>₹25.4 L</span></p>
+                          <div class="crm__deal"><b>Patel &amp; Sons Builders</b><small>Tower B tiling</small><span><em>IndiaMART</em><strong>₹11.2 L</strong></span></div>
+                          <div class="crm__deal is-lifted"><b>Skyline Tilers</b><small>Annual rate contract</small><span><em class="src-fair">Trade fair</em><strong>₹7.8 L</strong></span></div>
+                          <div class="crm__deal"><b>Coastal Homes</b><small>Villa project, Porvorim</small><span><em class="src-fair">Trade fair</em><strong>₹6.4 L</strong></span></div>
+                        </div>
+                        <div class="crm__col is-over">
+                          <p>Quotation sent <span>₹49.6 L</span></p>
+                          <div class="crm__deal"><b>Mehta Infra Projects</b><small>Shivalik Greens, 320 flats</small><i class="crm__flag">Waiting for approval</i><span><em class="src-fair">Trade fair</em><strong>₹24.5 L</strong></span></div>
+                          <div class="crm__deal"><b>Vastu Realty LLP</b><small>Thane West tower</small><i class="crm__flag crm__flag--ok">Quote opened 2×</i><span><em>IndiaMART</em><strong>₹16.2 L</strong></span></div>
+                          <div class="crm__slot"></div>
+                        </div>
+                        <div class="crm__col">
+                          <p>Negotiation <span>₹47.2 L</span></p>
+                          <div class="crm__deal"><b>Trimurti Developers</b><small>Phase 1 tiling package</small><i class="crm__flag crm__flag--ok">Quote opened 5×</i><span><em class="src-web">Website</em><strong>₹31.3 L</strong></span></div>
+                          <div class="crm__deal"><b>Om Sai Interiors</b><small>Office fit-out, BKC</small><span><em>Referral</em><strong>₹9.8 L</strong></span></div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -318,14 +380,14 @@
           <article class="case" style="--tint-a: rgba(18, 181, 173, 0.4); --tint-b: #06232a; --tint-c: rgba(10, 77, 255, 0.16); --glow: rgba(18, 181, 173, 0.5)">
             <div class="case__card">
               <div class="case__info">
-                <p class="case__meta"><span>Logistics</span><span>2025</span></p>
+                <p class="case__meta"><span>Built for Kiln &amp; Loom</span><span>Shipping</span></p>
                 <h3 class="case__name">Dockyard</h3>
-                <p class="case__what">Shipping software that gives independent shops the rates and tracking of a big retailer.</p>
-                <ul class="case__tags"><li>Marketing site</li><li>Lifecycle email</li></ul>
+                <p class="case__what">Three warehouses, five couriers and labels written by hand. Now one screen compares rates, prints labels and tracks every parcel.</p>
+                <ul class="case__tags"><li>Operations software</li><li>Courier integrations</li></ul>
                 <button class="case__try" type="button" data-demo="dockyard" data-magnetic>
                   <span class="case__try-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Try the live demo
                 </button>
-                <p class="case__stat"><b>9→15%</b><span>trial-to-paid conversion after the new site and onboarding emails</span></p>
+                <p class="case__stat"><b>Same day</b><span>dispatch, down from two days, at 18% lower shipping cost</span></p>
               </div>
               <div class="case__shot" data-demo="dockyard" data-demo-shot>
                 <span class="case__open" aria-hidden="true">Open the live demo</span>
@@ -363,41 +425,43 @@
             </div>
           </article>
 
-          <article class="case" style="--tint-a: rgba(116, 104, 255, 0.45); --tint-b: #0e0c26; --tint-c: rgba(44, 185, 255, 0.12)">
+          <article class="case" style="--tint-a: rgba(143, 123, 255, 0.45); --tint-b: #140f2e; --tint-c: rgba(44, 185, 255, 0.14); --glow: rgba(143, 123, 255, 0.55)">
             <div class="case__card">
               <div class="case__info">
-                <p class="case__meta"><span>Health, employee benefits</span><span>2024</span></p>
-                <h3 class="case__name">Orra</h3>
-                <p class="case__what">Sleep coaching for employees, with results their benefits team can actually measure.</p>
-                <ul class="case__tags"><li>Web app</li><li>Brand system</li><li>Sales deck</li></ul>
-                <button class="case__try" type="button" data-demo="orra" data-magnetic>
+                <p class="case__meta"><span>Built for Paywise</span><span>Customer support</span></p>
+                <h3 class="case__name">Quillon</h3>
+                <p class="case__what">Twelve agents answering 900 tickets a week by hand. Now AI drafts every reply in the team’s own voice, ready to check and send.</p>
+                <ul class="case__tags"><li>AI automation</li><li>Helpdesk integration</li><li>Knowledge base</li></ul>
+                <button class="case__try" type="button" data-demo="quillon" data-magnetic>
                   <span class="case__try-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Try the live demo
                 </button>
-                <p class="case__stat"><b>−3 wks</b><span>off the average enterprise sales cycle</span></p>
+                <p class="case__stat"><b>4h→9m</b><span>first reply time, with the same twelve people</span></p>
               </div>
-              <div class="case__shot" data-demo="orra" data-demo-shot>
+              <div class="case__shot" data-demo="quillon" data-demo-shot>
                 <span class="case__open" aria-hidden="true">Open the live demo</span>
-                <div class="phone">
-                  <div class="phone__screen">
-                    <p class="orra__date">Tuesday night</p>
-                    <div class="orra__ring">
-                      <svg viewBox="0 0 120 120" aria-hidden="true">
-                        <defs><linearGradient id="orra-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2cb9ff" /><stop offset="1" stop-color="#9f94ff" /></linearGradient></defs>
-                        <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9" />
-                        <circle cx="60" cy="60" r="50" fill="none" stroke="url(#orra-ring)" stroke-width="9" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="44" />
-                      </svg>
-                      <div><b>86</b><small>Sleep score</small></div>
+                <div class="ui ui--dark" style="--glow: rgba(143, 123, 255, 0.55)">
+                  <div class="ui__bar"><i></i><i></i><i></i><span>app.quillon.ai/inbox</span></div>
+                  <div class="quill">
+                    <aside class="quill__list">
+                      <div class="quill__item is-on"><b class="avatar">MK</b><span><strong>Maria K.</strong><small>CSV export keeps spinning</small></span><time>2m</time></div>
+                      <div class="quill__item"><b class="avatar">TO</b><span><strong>Tom O.</strong><small>Add a seat to our plan</small></span><time>9m</time></div>
+                      <div class="quill__item"><b class="avatar">AS</b><span><strong>Aiko S.</strong><small>SSO with Okta</small></span><time>21m</time></div>
+                      <div class="quill__item"><b class="avatar">RB</b><span><strong>Rui B.</strong><small>Refund for March</small></span><time>1h</time></div>
+                      <div class="quill__item"><b class="avatar">LD</b><span><strong>Lena D.</strong><small>Webhook retries</small></span><time>2h</time></div>
+                    </aside>
+                    <div class="quill__thread">
+                      <div class="quill__msg">
+                        <b class="avatar">MK</b>
+                        <p>Hi! Since this morning the CSV export on the invoices page just spins. We need it for month-end today.</p>
+                      </div>
+                      <div class="quill__draft">
+                        <p class="quill__label"><i></i>Draft by Quillon <span>Matches your team’s tone</span></p>
+                        <p>Hi Maria, thanks for flagging it. We shipped a fix for the export queue at 10:14, so a refresh should do it. If it still spins, reply here and I’ll send the file over myself<span class="caret"></span></p>
+                        <div class="quill__actions"><span class="send">Send</span><span>Edit</span><span>Shorter</span></div>
+                      </div>
                     </div>
-                    <div class="orra__stats">
-                      <div><b>7h 42m</b><small>Asleep</small></div>
-                      <div><b>23:10</b><small>Bedtime</small></div>
-                      <div><b>94%</b><small>Efficiency</small></div>
-                    </div>
-                    <div class="orra__week">
-                      <i style="--h: 0.62"></i><i style="--h: 0.74"></i><i style="--h: 0.58"></i><i style="--h: 0.81"></i><i style="--h: 0.69"></i><i style="--h: 0.77"></i><i style="--h: 0.86"></i>
-                    </div>
-                    <div class="orra__card"><b>Wind down at 22:30</b><small>Your team’s sleep challenge starts Monday</small></div>
                   </div>
+                  <i class="ui__glare"></i>
                 </div>
               </div>
             </div>
@@ -408,64 +472,59 @@
       <section class="process" id="process">
         <div class="wrap">
           <header class="section-head process__head">
-            <h2 class="rise">Eleven weeks to launch</h2>
+            <h2 class="rise">From first call to live software</h2>
             <p>
-              One team from the first call to launch day, with something real to review every week. Growth work
-              carries on monthly after that.
+              A clear plan before you commit, working software to review at every milestone, and a team that stays after
+              launch.
             </p>
           </header>
 
-          <!-- As the steps go by, the stage builds the logo mark tile by tile (gl.js) and counts the weeks (site.js). -->
+          <!-- As the steps go by, the stage builds the logo mark tile by tile (gl.js) and counts the steps (site.js). -->
           <div class="build">
             <div class="build__stage">
               <canvas class="build__gl" aria-hidden="true"></canvas>
-              <p class="build__week" aria-hidden="true"><span>Week</span><b data-week>01</b></p>
+              <p class="build__count" aria-hidden="true"><span>Step</span><b data-step>01</b></p>
             </div>
 
             <ol class="build__steps">
               <li class="step is-active">
                 <p class="step__num">01</p>
                 <div class="step__body">
-                  <h3 class="step__name">Diagnose</h3>
-                  <p class="step__when">Weeks 1–2</p>
-                  <p class="step__text">We interview your customers, study your funnel and take apart the competitors your buyers weigh you against.</p>
-                  <ul class="step__list"><li>Customer interviews</li><li>Funnel audit</li><li>Competitive teardown</li></ul>
+                  <h3 class="step__name">Understand</h3>
+                  <p class="step__text">We sit with the people who will use the system, map how work really flows today and find where time and money leak.</p>
+                  <ul class="step__list"><li>On-site visits</li><li>Process mapping</li><li>Data audit</li></ul>
                 </div>
               </li>
               <li class="step">
                 <p class="step__num">02</p>
                 <div class="step__body">
-                  <h3 class="step__name">Position</h3>
-                  <p class="step__when">Weeks 2–3</p>
-                  <p class="step__text">We find the one sentence that says who it’s for and why it wins, then test it with real prospects before a single pixel is designed.</p>
-                  <ul class="step__list"><li>Positioning</li><li>Messaging</li><li>Prospect testing</li></ul>
+                  <h3 class="step__name">Plan and quote</h3>
+                  <p class="step__text">You get a written plan: what we’ll build, in what order, by when and for how much. Nothing starts until you agree.</p>
+                  <ul class="step__list"><li>Scope</li><li>Timeline</li><li>Proposal and quote</li></ul>
                 </div>
               </li>
               <li class="step">
                 <p class="step__num">03</p>
                 <div class="step__body">
                   <h3 class="step__name">Design and build</h3>
-                  <p class="step__when">Weeks 4–10</p>
-                  <p class="step__text">Product, identity, site and campaign take shape together, and you review them with us every Thursday. No big reveal, no surprises.</p>
-                  <ul class="step__list"><li>Weekly reviews</li><li>Design system</li><li>Production build</li></ul>
+                  <p class="step__text">We build in short cycles and show you working software at every milestone, so you can steer while changes are still cheap.</p>
+                  <ul class="step__list"><li>Regular demos</li><li>Early testing by your team</li><li>Production build</li></ul>
                 </div>
               </li>
               <li class="step">
                 <p class="step__num">04</p>
                 <div class="step__body">
-                  <h3 class="step__name">Launch</h3>
-                  <p class="step__when">Week 11</p>
-                  <p class="step__text">We run launch day beside your team, with every asset ready, the schedule set and engineers on hand for same-day fixes.</p>
-                  <ul class="step__list"><li>Launch plan</li><li>Live monitoring</li><li>Same-day fixes</li></ul>
+                  <h3 class="step__name">Go live</h3>
+                  <p class="step__text">We move your data across, train your team and stay close while everyone settles in.</p>
+                  <ul class="step__list"><li>Data migration</li><li>Team training</li><li>Go-live support</li></ul>
                 </div>
               </li>
               <li class="step">
                 <p class="step__num">05</p>
                 <div class="step__body">
-                  <h3 class="step__name">Grow</h3>
-                  <p class="step__when">Week 12 onward</p>
-                  <p class="step__text">Monthly experiments across ads, pages and email, reported in pipeline and revenue rather than impressions.</p>
-                  <ul class="step__list"><li>Monthly experiments</li><li>Pipeline reporting</li></ul>
+                  <h3 class="step__name">Support and grow</h3>
+                  <p class="step__text">We keep the system fast, safe and up to date, and add what the business needs next.</p>
+                  <ul class="step__list"><li>Monitoring and backups</li><li>Fixes and updates</li><li>New features</li></ul>
                 </div>
               </li>
             </ol>
@@ -473,15 +532,35 @@
         </div>
       </section>
 
+      <section class="pricing on-dark" id="pricing" aria-labelledby="pricing-title">
+        <div class="wrap pricing__inner">
+          <h2 class="pricing__title rise" id="pricing-title">Why we don’t sell packages</h2>
+          <div class="pricing__body">
+            <p class="pricing__lede">
+              No two businesses run the same way, so why would one fixed package, at one fixed price, fit them all? We
+              quote only after we understand how your business works and what the software has to do. You pay for
+              exactly what you need, and nothing you don’t.
+            </p>
+            <ul class="pricing__list">
+              <li><b>Scope in plain language</b>Every screen, report and integration, written down before work starts.</li>
+              <li><b>A timeline you can hold us to</b>Clear milestones, with working software to review at each one.</li>
+              <li><b>One agreed price</b>Set for the agreed scope. If the scope changes, you see the new price before anything is built.</li>
+            </ul>
+            <a class="btn" href="#contact" data-magnetic>Get a quote for your business<span class="btn__px" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </section>
+
       <!--
         Testimonials, in two blocks that stand alone: delete either one and the other still works.
         Placeholder people, videos and logos: replace them with real ones before launch.
+        Hidden for now: remove the hidden attribute below (and restore the footer's Clients link) to show it.
       -->
-      <section class="proof" id="clients" aria-labelledby="proof-title">
+      <section class="proof" id="clients" aria-labelledby="proof-title" hidden>
         <div class="wrap">
           <header class="section-head">
             <h2 class="rise" id="proof-title">In their words</h2>
-            <p>Founders and growth leads on what changed when one team owned the product, the brand and the launch.</p>
+            <p>Owners and managers on what changed once their business ran on software built for it.</p>
           </header>
 
           <!--
@@ -497,97 +576,246 @@
                 class="reel-card__play"
                 type="button"
                 data-reel
-                data-src="assets/video/quillon-maya.mp4"
-                data-name="Maya Okafor"
-                data-role="Co-founder, Quillon"
-                aria-label="Play Maya Okafor’s video, 14 seconds"
+                data-src="assets/video/halden-elliot.mp4"
+                data-name="Elliot Brandt"
+                data-role="CFO, Halden Group"
+                aria-label="Play Elliot Brandt’s video, 14 seconds"
               >
-                <video class="reel-card__preview" src="assets/video/quillon-maya.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-                <img class="reel-card__poster" src="assets/video/quillon-maya.jpg" alt="" width="720" height="900" loading="lazy" />
+                <video class="reel-card__preview" src="assets/video/halden-elliot.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+                <img class="reel-card__poster" src="assets/video/halden-elliot.jpg" alt="" width="720" height="900" loading="lazy" />
                 <span class="reel-card__bar">
                   <span class="reel-card__icon" aria-hidden="true"></span>
-                  <span class="reel-card__cta">Watch Maya</span>
+                  <span class="reel-card__cta">Watch Elliot</span>
                   <span class="reel-card__time num">0:14</span>
                 </span>
                 <span class="reel-card__progress" aria-hidden="true"></span>
               </button>
-              <blockquote><p>“It was one team the whole way, so it feels like one thing, and our customers notice.”</p></blockquote>
-              <figcaption><i></i><span><b>Maya Okafor</b>Co-founder, Quillon</span></figcaption>
+              <blockquote><p>“Month-end used to take nine days. Now it takes three, and I can check our cash any morning I like.”</p></blockquote>
+              <figcaption><i></i><span><b>Elliot Brandt</b>CFO, Halden Group</span></figcaption>
             </figure>
             <figure class="reel-card">
               <button
                 class="reel-card__play"
                 type="button"
                 data-reel
-                data-src="assets/video/ledgerline-elliot.mp4"
-                data-name="Elliot Brandt"
-                data-role="CEO, Ledgerline"
-                aria-label="Play Elliot Brandt’s video, 13 seconds"
-              >
-                <video class="reel-card__preview" src="assets/video/ledgerline-elliot.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-                <img class="reel-card__poster" src="assets/video/ledgerline-elliot.jpg" alt="" width="720" height="900" loading="lazy" />
-                <span class="reel-card__bar">
-                  <span class="reel-card__icon" aria-hidden="true"></span>
-                  <span class="reel-card__cta">Watch Elliot</span>
-                  <span class="reel-card__time num">0:13</span>
-                </span>
-                <span class="reel-card__progress" aria-hidden="true"></span>
-              </button>
-              <blockquote><p>“We came for a redesign and left with a brand that finally matches the product.”</p></blockquote>
-              <figcaption><i></i><span><b>Elliot Brandt</b>CEO, Ledgerline</span></figcaption>
-            </figure>
-            <figure class="reel-card">
-              <button
-                class="reel-card__play"
-                type="button"
-                data-reel
-                data-src="assets/video/dockyard-hana.mp4"
+                data-src="assets/video/kiln-hana.mp4"
                 data-name="Hana Ito"
-                data-role="Head of Growth, Dockyard"
-                aria-label="Play Hana Ito’s video, 10 seconds"
+                data-role="Operations Director, Kiln &amp; Loom"
+                aria-label="Play Hana Ito’s video, 12 seconds"
               >
-                <video class="reel-card__preview" src="assets/video/dockyard-hana.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-                <img class="reel-card__poster" src="assets/video/dockyard-hana.jpg" alt="" width="720" height="900" loading="lazy" />
+                <video class="reel-card__preview" src="assets/video/kiln-hana.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+                <img class="reel-card__poster" src="assets/video/kiln-hana.jpg" alt="" width="720" height="900" loading="lazy" />
                 <span class="reel-card__bar">
                   <span class="reel-card__icon" aria-hidden="true"></span>
                   <span class="reel-card__cta">Watch Hana</span>
-                  <span class="reel-card__time num">0:10</span>
+                  <span class="reel-card__time num">0:12</span>
                 </span>
                 <span class="reel-card__progress" aria-hidden="true"></span>
               </button>
-              <blockquote><p>“Every experiment was tied to revenue. Trial-to-paid went from nine to fifteen percent.”</p></blockquote>
-              <figcaption><i></i><span><b>Hana Ito</b>Head of Growth, Dockyard</span></figcaption>
+              <blockquote><p>“They spent two days in our warehouse before designing a single screen. That’s why our team actually uses it.”</p></blockquote>
+              <figcaption><i></i><span><b>Hana Ito</b>Operations Director, Kiln &amp; Loom</span></figcaption>
+            </figure>
+            <figure class="reel-card">
+              <button
+                class="reel-card__play"
+                type="button"
+                data-reel
+                data-src="assets/video/paywise-maya.mp4"
+                data-name="Maya Okafor"
+                data-role="Head of Support, Paywise"
+                aria-label="Play Maya Okafor’s video, 11 seconds"
+              >
+                <video class="reel-card__preview" src="assets/video/paywise-maya.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+                <img class="reel-card__poster" src="assets/video/paywise-maya.jpg" alt="" width="720" height="900" loading="lazy" />
+                <span class="reel-card__bar">
+                  <span class="reel-card__icon" aria-hidden="true"></span>
+                  <span class="reel-card__cta">Watch Maya</span>
+                  <span class="reel-card__time num">0:11</span>
+                </span>
+                <span class="reel-card__progress" aria-hidden="true"></span>
+              </button>
+              <blockquote><p>“We answer twice the tickets with the same twelve people, and customers say we sound more human, not less.”</p></blockquote>
+              <figcaption><i></i><span><b>Maya Okafor</b>Head of Support, Paywise</span></figcaption>
             </figure>
           </div>
 
           <!-- Block 2: client logos. Add or remove list items; the logos live in assets/img/clients. -->
           <div class="logos">
-            <p class="logos__title">Teams we’ve built and launched with</p>
+            <p class="logos__title">Businesses that run on our software</p>
             <ul class="logos__grid">
-            <li><img src="assets/img/clients/ledgerline.svg" alt="Ledgerline" width="178" height="48" loading="lazy" /></li>
-            <li><img src="assets/img/clients/quillon.svg" alt="Quillon" width="146" height="48" loading="lazy" /></li>
-            <li><img src="assets/img/clients/dockyard.svg" alt="Dockyard" width="196" height="48" loading="lazy" /></li>
-            <li><img src="assets/img/clients/orra.svg" alt="Orra" width="120" height="48" loading="lazy" /></li>
-            <li><img src="assets/img/clients/halden.svg" alt="Halden" width="150" height="48" loading="lazy" /></li>
-            <li><img src="assets/img/clients/tidewell.svg" alt="Tidewell" width="166" height="48" loading="lazy" /></li>
-            <li><img src="assets/img/clients/fernway.svg" alt="Fernway" width="164" height="48" loading="lazy" /></li>
-            <li><img src="assets/img/clients/marlo.svg" alt="Marlo" width="128" height="48" loading="lazy" /></li>
+              <li><img src="assets/img/clients/halden.svg" alt="Halden Group" width="150" height="48" loading="lazy" /></li>
+              <li><img src="assets/img/clients/paywise.svg" alt="Paywise" width="150" height="48" loading="lazy" /></li>
+              <li><img src="assets/img/clients/kiln-loom.svg" alt="Kiln &amp; Loom" width="204" height="48" loading="lazy" /></li>
+              <li><img src="assets/img/clients/tidewell.svg" alt="Tidewell" width="166" height="48" loading="lazy" /></li>
+              <li><img src="assets/img/clients/fernway.svg" alt="Fernway" width="164" height="48" loading="lazy" /></li>
+              <li><img src="assets/img/clients/marlo.svg" alt="Marlo" width="128" height="48" loading="lazy" /></li>
+              <li><img src="assets/img/clients/velmora.svg" alt="Velmora" width="160" height="48" loading="lazy" /></li>
+              <li><img src="assets/img/clients/brixt.svg" alt="Brixt" width="118" height="48" loading="lazy" /></li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section class="cta on-dark" id="contact">
+      <section class="faq" id="faq" aria-labelledby="faq-title">
+        <div class="wrap faq__inner">
+          <header class="faq__head">
+            <h2 class="rise" id="faq-title">Questions owners ask us</h2>
+            <p>Something else on your mind? Put it in your brief, or ask us on the call.</p>
+          </header>
+          <div class="faq__list">
+            <details class="faq__item">
+              <summary>How much will it cost?<i aria-hidden="true"></i></summary>
+              <p>It depends on what your business needs, which is why we don’t publish packages. Once we understand how you work, you get a written proposal with the scope, timeline and price, before you commit to anything.</p>
+            </details>
+            <details class="faq__item">
+              <summary>How long does it take?<i aria-hidden="true"></i></summary>
+              <p>It depends on the scope, so we don’t guess before we understand it. Your proposal sets out the timeline milestone by milestone, and you review working software at each one.</p>
+            </details>
+            <details class="faq__item">
+              <summary>Will it work with the tools we already use?<i aria-hidden="true"></i></summary>
+              <p>Usually, yes. We connect to tools like Tally, Zoho, Shopify, WhatsApp Business, payment gateways and banks. If something can’t be connected, we’ll tell you on the first call, not halfway through the project.</p>
+            </details>
+            <details class="faq__item">
+              <summary>Do we need our own tech team?<i aria-hidden="true"></i></summary>
+              <p>No. We design, build, host and look after the software for you. If you hire engineers later, they inherit clean, documented code.</p>
+            </details>
+            <details class="faq__item">
+              <summary>What if my team doesn’t take to it?<i aria-hidden="true"></i></summary>
+              <p>We design it with them, not just for them. The people who will use it test it from the first demos, and we train everyone before go-live.</p>
+            </details>
+            <details class="faq__item">
+              <summary>Who owns the software?<i aria-hidden="true"></i></summary>
+              <p>You do. The code, the designs and your data are yours, and we hand everything over at the end of the project.</p>
+            </details>
+            <details class="faq__item">
+              <summary>Is our data safe?<i aria-hidden="true"></i></summary>
+              <p>We sign an NDA before you share anything. Your system runs on your own cloud account, with encrypted backups and access controls, so each person sees only what their role needs.</p>
+            </details>
+            <details class="faq__item">
+              <summary>What happens after launch?<i aria-hidden="true"></i></summary>
+              <p>We stay. We look after the system with monitoring, fixes and updates, and add new features as the business grows.</p>
+            </details>
+            <details class="faq__item">
+              <summary>Can we start small?<i aria-hidden="true"></i></summary>
+              <p>Yes, and we often recommend it. Fix the process that hurts most, see the results, then expand from there.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta on-dark" id="contact" aria-labelledby="contact-title">
         <div class="wrap">
-          <h2 class="cta__title rise">Let’s make yours the one they choose.</h2>
-          <div class="cta__body">
-            <p>
-              Tell us what you’re making and when it needs to ship. Within one working day you’ll hear back from the
-              people who would do the work, with a first plan and an honest timeline.
-            </p>
-            <div class="cta__actions">
-              <a class="btn" href="mailto:hello@pixelsandco.in?subject=New%20project" data-magnetic>Start a project</a>
-              <a class="link" href="mailto:hello@pixelsandco.in">hello@pixelsandco.in</a>
+          <h2 class="cta__title rise" id="contact-title">Tell us what’s slowing you down.</h2>
+          <div class="cta__grid">
+            <div class="next">
+              <p class="next__lede">Write it down or send a voice note, whichever is quicker.</p>
+              <h3 class="next__title">What happens next</h3>
+              <ol class="next__steps">
+                <li><b>We read your brief</b>and look into your business. You’ll hear from us within one working day.</li>
+                <li><b>A 30-minute call</b>with a senior lead, not a salesperson, to understand how your business runs.</li>
+                <li><b>A written proposal</b>with the scope, timeline and price, usually within a week of the call.</li>
+              </ol>
+              <p class="next__note">Everything you share stays confidential, and we’re happy to sign an NDA first.</p>
+              <!-- Hidden for now. To show it: <p class="next__mail">Prefer email? <a class="link" href="mailto:hello@pixelsandco.in">hello@pixelsandco.in</a></p> -->
+            </div>
+
+            <!--
+              The brief form. Before launch, set:
+                data-endpoint  the web app link of the Google Sheets script in setup/brief-to-google-sheets.gs.
+                               Each brief becomes a row in the sheet; voice notes are saved to Google Drive.
+                data-booking   your scheduling link (Cal.com, Calendly and so on). Switched off for now: when set, a
+                               "Choose a time" button appears once the brief is sent. Also show the steps list below
+                               and reword the paragraph in .brief__done.
+              Setup steps are in README.md, under "The brief form".
+            -->
+            <div class="brief" data-endpoint="https://script.google.com/macros/s/AKfycbzbhXVgpdzUYblI5X1GR-EGdCm5TBv1CZk7_amYBzupiOQ6wukT1E1a_BnPRTIdSwtj/exec" data-booking="">
+              <ol class="brief__progress" aria-label="Steps" hidden>
+                <li class="is-current" aria-current="step"><i>1</i>Send your brief</li>
+                <li><i>2</i>Book a call</li>
+              </ol>
+
+              <form class="brief__form" novalidate>
+                <fieldset class="brief__mode">
+                  <legend class="sr-only">How would you like to send your brief?</legend>
+                  <label><input type="radio" name="mode" value="text" checked />Write it</label>
+                  <label><input type="radio" name="mode" value="voice" />Voice note</label>
+                </fieldset>
+
+                <div class="brief__panel" data-panel="text">
+                  <label class="field">
+                    <span class="field__label">What would you like to fix or build?</span>
+                    <textarea
+                      name="message"
+                      rows="5"
+                      placeholder="For example: orders come in on WhatsApp and get typed into Excel, and we never know what’s in stock."
+                    ></textarea>
+                    <span class="field__error" data-error="message"></span>
+                  </label>
+                </div>
+
+                <div class="brief__panel" data-panel="voice" hidden>
+                  <p class="field__label" id="rec-label">Tell us in your own words, up to five minutes.</p>
+                  <div class="rec" data-rec>
+                    <button class="rec__btn" type="button" data-rec-toggle aria-describedby="rec-label"><i aria-hidden="true"></i><span>Start recording</span></button>
+                    <span class="rec__meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="rec__time num" data-rec-time>0:00</span>
+                  </div>
+                  <div class="rec__take" data-rec-take hidden>
+                    <audio controls preload="metadata" data-rec-audio></audio>
+                    <p class="rec__file" data-rec-name></p>
+                    <button class="rec__redo" type="button" data-rec-redo>Remove and start again</button>
+                  </div>
+                  <p class="rec__alt" data-rec-alt>
+                    Or <label class="rec__upload">upload an audio file<input class="sr-only" type="file" accept="audio/*" data-rec-file /></label>
+                  </p>
+                  <span class="field__error" data-error="audio"></span>
+                </div>
+
+                <div class="brief__fields">
+                  <label class="field">
+                    <span class="field__label">Your name</span>
+                    <input name="name" autocomplete="name" required />
+                    <span class="field__error" data-error="name"></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">Company</span>
+                    <input name="company" autocomplete="organization" required />
+                    <span class="field__error" data-error="company"></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">Work email</span>
+                    <input name="email" type="email" autocomplete="email" required />
+                    <span class="field__error" data-error="email"></span>
+                  </label>
+                  <label class="field">
+                    <span class="field__label">Phone or WhatsApp</span>
+                    <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+                    <span class="field__error" data-error="phone"></span>
+                  </label>
+                </div>
+
+                <fieldset class="brief__size">
+                  <legend class="field__label">Scale of your business <span>(optional)</span></legend>
+                  <label><input type="radio" name="scale" value="Small business" />Small</label>
+                  <label><input type="radio" name="scale" value="Growing business" />Growing</label>
+                  <label><input type="radio" name="scale" value="Established business" />Established</label>
+                  <label><input type="radio" name="scale" value="Enterprise" />Enterprise</label>
+                </fieldset>
+
+                <!-- A field only spam bots fill in; briefs that have it are dropped. -->
+                <label class="brief__trap" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+
+                <div class="brief__submit">
+                  <button class="btn" type="submit"><span data-label>Send brief</span><span class="btn__px" aria-hidden="true"></span></button>
+                  <p class="brief__status" role="status" aria-live="polite"></p>
+                </div>
+              </form>
+
+              <div class="brief__done" hidden>
+                <h3 tabindex="-1">Brief received<span data-done-name></span>.</h3>
+                <p>We’ll read it and get back to you within one working day.</p>
+                <a class="btn" href="#" target="_blank" rel="noopener" data-booking-link hidden>Choose a time<span class="btn__px" aria-hidden="true"></span></a>
+              </div>
             </div>
           </div>
         </div>
@@ -599,24 +827,17 @@
       <canvas class="footer__gl" role="img" aria-label="Pixels&amp;Co"></canvas>
       <div class="wrap">
         <div class="footer__row">
-          <p class="footer__about">Product and creative marketing studio for SaaS. Software built to be chosen.</p>
+          <p class="footer__about">Custom software, automation and growth for businesses that have outgrown spreadsheets.</p>
           <nav class="footer__col" aria-label="Footer">
             <p class="footer__label">Studio</p>
-            <a href="#work">Work</a>
             <a href="#services">Services</a>
-            <a href="#process">Process</a>
-            <a href="#clients">Clients</a>
-            <a href="#contact">Contact</a>
-          </nav>
-          <nav class="footer__col" aria-label="Social">
-            <p class="footer__label">Elsewhere</p>
-            <a href="#">LinkedIn</a>
-            <a href="#">Instagram</a>
-            <a href="#">Dribbble</a>
+            <a href="#work">Work</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Send a brief</a>
           </nav>
           <div class="footer__col">
-            <p class="footer__label">Say hello</p>
-            <a href="mailto:hello@pixelsandco.in">hello@pixelsandco.in</a>
+            <!-- Email hidden for now. To show it: <p class="footer__label">Say hello</p> <a href="mailto:hello@pixelsandco.in">hello@pixelsandco.in</a> -->
             <p class="footer__copy">© <span data-year>2026</span> Pixels&amp;Co</p>
           </div>
         </div>
